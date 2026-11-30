@@ -1,6 +1,9 @@
 name: Contract
 
-# Runs only when files this workflow checks have changed (saves Actions minutes).
+# Runs only when files this workflow checks have changed (saves Actions minutes). On main
+# the paths filter skips the run; on pull requests it always starts, and `changes` skips
+# the job instead: a skipped job counts as passed, so the required check doesn't block
+# pull requests that don't touch these files (e.g. docs only).
 on:
   push:
     branches: [main]
@@ -11,12 +14,6 @@ on:
       - "package.json"
       - ".github/workflows/contract.yml"
   pull_request:
-    paths:
-      - "backend/**"
-      - "frontend/**"
-      - "scripts/check-clean.ts"
-      - "package.json"
-      - ".github/workflows/contract.yml"
 
 permissions:
   contents: read
@@ -27,8 +24,27 @@ concurrency:
 
 # Actions are pinned to commit SHAs (tags can be moved); Dependabot keeps them current.
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      run: ${{ steps.files.outputs.run }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')
+          if grep -qE '^backend/|^frontend/|^scripts/check-clean\.ts$|^package\.json$|^\.github/workflows/contract\.yml$' <<< "$files"; then run=true; else run=false; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   # The committed OpenAPI spec, generated client and i18n types must match the code.
   contract:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

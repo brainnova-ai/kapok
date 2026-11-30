@@ -1,7 +1,7 @@
 {
   "name": "kapok-frontend",
   "private": true,
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "version": "0.0.1",
   "type": "module",
   "scripts": {

@@ -1,6 +1,9 @@
 name: Backend
 
-# Runs only when files this workflow checks have changed (saves Actions minutes).
+# Runs only when files this workflow checks have changed (saves Actions minutes). On main
+# the paths filter skips the run; on pull requests it always starts, and `changes` skips
+# the job instead: a skipped job counts as passed, so the required check doesn't block
+# pull requests that don't touch these files (e.g. docs only).
 on:
   push:
     branches: [main]
@@ -10,11 +13,6 @@ on:
       - "docker-compose.yml"
       - ".github/workflows/backend.yml"
   pull_request:
-    paths:
-      - "backend/**"
-      - "docker/**"
-      - "docker-compose.yml"
-      - ".github/workflows/backend.yml"
 
 permissions:
   contents: read
@@ -25,7 +23,26 @@ concurrency:
 
 # Actions are pinned to commit SHAs (tags can be moved); Dependabot keeps them current.
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      run: ${{ steps.files.outputs.run }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')
+          if grep -qE '^backend/|^docker/|^docker-compose\.yml$|^\.github/workflows/backend\.yml$' <<< "$files"; then run=true; else run=false; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   backend:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     env:
       # Read by docker-compose.yml; same Postgres image and init script as local development.

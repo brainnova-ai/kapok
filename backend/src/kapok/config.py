@@ -95,8 +95,8 @@ class Settings(BaseSettings):
     # project then gets a "Jour fixe" task to book its share on. Off by default.
     jour_fixe: bool = False
 
-    # Where this installation's source code is (shown in the user menu). The AGPL asks
-    # whoever runs a changed kapok to offer its users that changed code: point this at it.
+    # Where this installation's source code is (shown in the user menu); a fork can point
+    # this at its own code.
     source_url: str = "https://github.com/brainnova-ai/kapok"
 
     # Local development only: every request runs as this user (see users/deps.py).
