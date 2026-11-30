@@ -1,0 +1,660 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "./brand/fonts.css";
+@import "./brand/tokens/colors.css";
+
+/* Class-based dark mode (shadcn default). Without this, the dark: styles in components/ui
+   followed the OS setting. */
+@custom-variant dark (&:is(.dark *));
+/* The System Teal sidebar (Appearance setting), e.g. for the light wordmark. */
+@custom-variant sidebar-teal (&:is(.sidebar-teal *));
+
+/* kapok's theme for shadcn/ui. Brand values live in brand/tokens/colors.css (--bn-*);
+   this file only maps them onto shadcn's variables.
+   Light mode only. */
+
+@theme {
+  /* Teal-tinted shadows from the design system; the brand is flat, so these are for
+     floating UI (menus, dialogs, toasts) only. */
+  --shadow-sm: 0 1px 2px rgb(0 36 50 / 0.08);
+  --shadow-md: 0 6px 20px -6px rgb(0 36 50 / 0.18);
+  --shadow-lg: 0 24px 60px -20px rgb(0 36 50 / 0.35);
+
+  /* Inter runs larger than Oxygen at the same size, so the workhorse size (tables,
+     controls, menus) is 13px instead of 14px. */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+
+  --ease-flow: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  /* Inter everywhere in the app: Oxygen has no medium weight, so it made half the
+     interface bold, and next to Inter it looked mismatched in headings. The brand's
+     Oxygen lives on in the wordmark. */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  /* Times, dates and amounts: Inter with tabular figures instead of a typewriter face.
+     Real monospace (code in Markdown) is font-code. */
+  --font-mono: var(--font-sans);
+  --font-code: "Oxygen Mono", ui-monospace, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-chart-billable: var(--chart-billable);
+  --color-chart-non-billable: var(--chart-non-billable);
+  --color-chart-estimate-logged: var(--chart-estimate-logged);
+  --color-chart-estimate-over: var(--chart-estimate-over);
+  --color-chart-estimate-open: var(--chart-estimate-open);
+  --color-chart-project-1: var(--chart-project-1);
+  --color-chart-project-2: var(--chart-project-2);
+  --color-chart-project-3: var(--chart-project-3);
+  --color-chart-project-4: var(--chart-project-4);
+  --color-chart-project-other: var(--chart-project-other);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary: var(--primary);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-hover-foreground: var(--cta-hover-foreground);
+  --color-google: var(--google);
+  --color-google-hover: var(--google-hover);
+  --color-google-border: var(--google-border);
+  --color-google-foreground: var(--google-foreground);
+  --color-heading: var(--heading);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Task statuses and project colors. */
+  --color-status-not-started: var(--status-not-started);
+  --color-status-not-started-bg: var(--status-not-started-bg);
+  --color-status-in-progress: var(--status-in-progress);
+  --color-status-in-progress-bg: var(--status-in-progress-bg);
+  --color-status-paused: var(--status-paused);
+  --color-status-paused-bg: var(--status-paused-bg);
+  --color-status-done: var(--status-done);
+  --color-status-done-bg: var(--status-done-bg);
+  --color-status-closed: var(--status-closed);
+  --color-status-closed-bg: var(--status-closed-bg);
+  --color-absence: var(--absence);
+  --color-gantt-today: var(--gantt-today);
+  --color-project-teal: var(--project-teal);
+  --color-project-orange: var(--project-orange);
+  --color-project-mint: var(--project-mint);
+  --color-project-blue: var(--project-blue);
+  --color-project-berry: var(--project-berry);
+  --color-project-violet: var(--project-violet);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+
+  /* Fauli, the mascot (features/mascot): one color per sprite letter. */
+  --color-fauli-outline: var(--fauli-outline);
+  --color-fauli-eyes: var(--fauli-eyes);
+  --color-fauli-stripe: var(--fauli-stripe);
+  --color-fauli-fur: var(--fauli-fur);
+  --color-fauli-fur-shade: var(--fauli-fur-shade);
+  --color-fauli-face: var(--fauli-face);
+  --color-fauli-blush: var(--fauli-blush);
+  --color-fauli-accent: var(--fauli-accent);
+
+  /* One small radius: controls, badges and menus 6px (rounded-lg), cards and dialogs
+     10px (rounded-xl). Tables and page sections are square. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: 0.625rem;
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  --background: var(--bn-clear-white);
+  --foreground: var(--bn-system-teal);
+  --heading: var(--bn-cipher-navy);
+  --card: var(--bn-clear-white);
+  --card-foreground: var(--bn-system-teal);
+  --popover: var(--bn-clear-white);
+  --popover-foreground: var(--bn-system-teal);
+
+  --primary: var(--bn-system-teal);
+  --primary-hover: var(--bn-cipher-navy);
+  --primary-foreground: var(--bn-cloud-mint);
+  --cta: var(--bn-pulse-orange);
+  --cta-foreground: var(--bn-cipher-navy);
+  --cta-hover: var(--bn-orange-dark);
+  --cta-hover-foreground: var(--bn-clear-white);
+  /* "Sign in with Google": Google's colors, not ours (developers.google.com/identity/branding-guidelines). */
+  --google: #ffffff;
+  --google-hover: color-mix(in srgb, #1f1f1f 8%, #ffffff);
+  --google-border: #747775;
+  --google-foreground: #1f1f1f;
+
+  --secondary: var(--bn-teal-05);
+  --secondary-foreground: var(--bn-system-teal);
+  --muted: var(--bn-teal-05);
+  --muted-foreground: var(--bn-teal-70);
+  /* shadcn's accent is the hover/selected background in menus and ghost buttons. */
+  --accent: var(--bn-teal-08);
+  --accent-foreground: var(--bn-system-teal);
+  --destructive: var(--bn-signal-red);
+
+  /* Hairlines: close to neutral, just a trace of teal. */
+  --border: var(--bn-teal-10);
+  --input: var(--bn-teal-15);
+  --ring: var(--bn-pulse-orange);
+
+  --chart-1: var(--bn-system-teal);
+  --chart-2: var(--bn-syntax-mint);
+  --chart-3: var(--bn-pulse-orange);
+  --chart-4: var(--bn-spectrum-sky);
+  --chart-5: var(--bn-spectrum-blue);
+  /* Billable vs. not billable. System Teal and Syntax Mint hues, moved into the chart
+     lightness/chroma band (OKLCH L 0.55/0.75, C 0.10/0.11) so they pass the dataviz
+     palette checks on white (CVD dE 21.8); the brand originals read too dark/grey. */
+  --chart-billable: #017e9a;
+  --chart-non-billable: #51c5ad;
+  /* Logged vs. estimate: the billable teal, Signal Red for time over the estimate
+     (the pair passes the dataviz checks on white, CVD dE 14.6), and a light teal
+     for what's still open (a track, not a series of its own). */
+  --chart-estimate-logged: var(--chart-billable);
+  --chart-estimate-over: var(--bn-signal-red);
+  --chart-estimate-open: color-mix(
+    in oklch,
+    var(--chart-billable) 22%,
+    var(--card)
+  );
+  /* Projects, in this order (most hours first). System Teal, Spectrum Orange, Syntax Mint
+     and Spectrum Blue moved into the chart band; the four pass the dataviz checks on
+     white for every pair (worst CVD dE 12.0, normal vision 15.2), so any two can sit
+     next to each other in a stack. Further projects fold into a neutral "other". */
+  --chart-project-1: #017e9a;
+  --chart-project-2: #e8904e;
+  --chart-project-3: #51c5ad;
+  --chart-project-4: #2a4a9f;
+  --chart-project-other: var(--bn-teal-30);
+
+  /* A quiet cool grey sets the sidebar apart from the white canvas. */
+  --sidebar: var(--bn-teal-05);
+  --sidebar-foreground: var(--bn-system-teal);
+  --sidebar-primary: var(--bn-system-teal);
+  --sidebar-primary-foreground: var(--bn-cloud-mint);
+  --sidebar-accent: var(--bn-teal-08);
+  --sidebar-accent-foreground: var(--bn-system-teal);
+  --sidebar-border: var(--bn-teal-10);
+  --sidebar-ring: var(--bn-pulse-orange);
+
+  /* Task statuses: text/icon color on a tinted background, every pair at least 4.5:1.
+     The icon shapes differ too, so status never depends on color alone. */
+  --status-not-started: var(--bn-teal-70);
+  --status-not-started-bg: var(--bn-teal-05);
+  --status-in-progress: var(--bn-spectrum-blue);
+  --status-in-progress-bg: var(--bn-sky-20);
+  --status-paused: oklch(from var(--bn-spectrum-orange) 0.5 0.11 h);
+  --status-paused-bg: color-mix(in oklch, var(--bn-spectrum-orange) 18%, white);
+  --status-done: oklch(from var(--bn-syntax-mint) 0.48 0.08 h);
+  --status-done-bg: var(--bn-mint-20);
+  --status-closed: var(--bn-teal-70);
+  --status-closed-bg: var(--bn-teal-05);
+  /* Days an assignee is away, hatched over a task's bar in the Gantt chart (with the
+     hatched utility, at reduced opacity so the bar's status color still shows). */
+  --absence: var(--bn-teal-70);
+  /* Today's column in the Gantt chart: a quiet Syntax Mint band through the whole chart. */
+  --gantt-today: color-mix(in oklch, var(--bn-syntax-mint) 25%, var(--card));
+  /* Project colors (projects.color), for the dot next to a project's name and its bars. */
+  --project-teal: var(--bn-accent-teal);
+  --project-orange: var(--bn-accent-orange);
+  --project-mint: var(--bn-accent-mint);
+  --project-blue: var(--bn-accent-blue);
+  --project-berry: var(--bn-accent-berry);
+  --project-violet: var(--bn-accent-violet);
+  /* The active sidebar item; hover stays on sidebar-accent. */
+  --sidebar-active: var(--bn-mint-40);
+  --sidebar-active-foreground: var(--bn-cipher-navy);
+
+  /* Fauli, the mascot: the sprite's palette from the design. */
+  --fauli-outline: var(--bn-system-teal);
+  --fauli-eyes: var(--bn-cipher-navy);
+  --fauli-stripe: var(--bn-muted-teal);
+  --fauli-fur: var(--bn-syntax-mint);
+  --fauli-fur-shade: var(--bn-fauli-fur-shade);
+  --fauli-face: var(--bn-warm-white);
+  --fauli-blush: var(--bn-fauli-blush);
+  --fauli-accent: var(--bn-pulse-orange);
+  /* The outline on dark grounds (dark mode, the teal sidebar). */
+  --fauli-outline-lifted: color-mix(
+    in oklch,
+    var(--bn-syntax-mint) 50%,
+    var(--bn-cipher-navy)
+  );
+}
+
+/* Dark mode (Appearance setting). Grounds are Cipher Navy, darkened for the page; text is
+   Cloud Mint; Syntax Mint takes over as the primary, because System Teal disappears on
+   navy. Chart colors are re-stepped for the dark band and validated against the card
+   surface (billable pair CVD dE 16.3, projects 12.5); project dots are lifted to 3:1. */
+.dark {
+  --background: color-mix(in oklch, var(--bn-cipher-navy) 72%, black);
+  --foreground: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 88%,
+    var(--bn-cipher-navy)
+  );
+  --heading: var(--bn-cloud-mint);
+  --card: var(--bn-cipher-navy);
+  --card-foreground: var(--foreground);
+  --popover: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 5%,
+    var(--bn-cipher-navy)
+  );
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--bn-syntax-mint);
+  --primary-hover: color-mix(in oklch, var(--bn-syntax-mint) 75%, white);
+  --primary-foreground: var(--bn-cipher-navy);
+  --cta-hover: color-mix(in oklch, var(--bn-pulse-orange) 75%, white);
+  --cta-hover-foreground: var(--bn-cipher-navy);
+  --google: #131314;
+  --google-hover: color-mix(in srgb, #e3e3e3 8%, #131314);
+  --google-border: #8e918f;
+  --google-foreground: #e3e3e3;
+
+  --secondary: color-mix(in oklch, var(--bn-cloud-mint) 7%, var(--background));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in oklch, var(--bn-cloud-mint) 7%, var(--background));
+  --muted-foreground: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 62%,
+    var(--bn-cipher-navy)
+  );
+  --accent: color-mix(in oklch, var(--bn-cloud-mint) 10%, var(--background));
+  --accent-foreground: var(--bn-cloud-mint);
+  --destructive: oklch(0.7 0.15 30);
+
+  /* Mixed onto the card (the lighter navy that dialogs, popovers and cards sit on), so
+     fields and lines stay visible there as well as on the darker page. */
+  --border: color-mix(in oklch, var(--bn-cloud-mint) 16%, var(--card));
+  --input: color-mix(in oklch, var(--bn-cloud-mint) 30%, var(--card));
+
+  --chart-billable: #2aa1c1;
+  --chart-non-billable: #007a5f;
+  /* The dark destructive (L 0.70) is too light for the chart band; L 0.66 passes
+     next to the teal on Cipher Navy (CVD dE 13.1). */
+  --chart-estimate-over: #df6a59;
+  --chart-estimate-open: color-mix(
+    in oklch,
+    var(--chart-billable) 30%,
+    var(--card)
+  );
+  --chart-project-1: #007f9e;
+  --chart-project-2: #cb7227;
+  --chart-project-3: #25a28b;
+  --chart-project-4: #466cc8;
+  --chart-project-other: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 25%,
+    var(--background)
+  );
+
+  --sidebar: color-mix(in oklch, var(--bn-cipher-navy) 55%, black);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--bn-syntax-mint);
+  --sidebar-primary-foreground: var(--bn-cipher-navy);
+  --sidebar-accent: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 8%,
+    var(--sidebar)
+  );
+  --sidebar-accent-foreground: var(--bn-cloud-mint);
+  --sidebar-border: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 9%,
+    var(--sidebar)
+  );
+  --sidebar-active: color-mix(
+    in oklch,
+    var(--bn-syntax-mint) 16%,
+    var(--sidebar)
+  );
+  --sidebar-active-foreground: var(--bn-syntax-mint);
+
+  --status-not-started: var(--muted-foreground);
+  --status-not-started-bg: var(--muted);
+  --status-in-progress: oklch(from var(--bn-spectrum-sky) 0.84 c h);
+  --status-in-progress-bg: color-mix(
+    in oklch,
+    var(--bn-spectrum-sky) 18%,
+    var(--background)
+  );
+  --status-paused: oklch(from var(--bn-spectrum-orange) 0.82 c h);
+  --status-paused-bg: color-mix(
+    in oklch,
+    var(--bn-spectrum-orange) 16%,
+    var(--background)
+  );
+  --status-done: var(--bn-syntax-mint);
+  --status-done-bg: color-mix(
+    in oklch,
+    var(--bn-syntax-mint) 15%,
+    var(--background)
+  );
+  --status-closed: var(--muted-foreground);
+  --status-closed-bg: var(--muted);
+  --absence: var(--muted-foreground);
+  --gantt-today: color-mix(in oklch, var(--bn-syntax-mint) 14%, var(--card));
+  --project-teal: var(--bn-accent-teal-lifted);
+  --project-orange: var(--bn-accent-orange-lifted);
+  --project-mint: var(--bn-accent-mint-lifted);
+  --project-blue: var(--bn-accent-blue-lifted);
+  --project-berry: var(--bn-accent-berry-lifted);
+  --project-violet: var(--bn-accent-violet-lifted);
+
+  /* System Teal vanishes on navy: a lighter teal keeps Fauli's silhouette visible and
+     still sets the mint fur apart. Eyes and stripes sit on the light face, so they stay. */
+  --fauli-outline: var(--fauli-outline-lifted);
+}
+
+/* The System Teal sidebar (Appearance setting), the same in light and dark mode. After
+   .dark so it wins when both classes sit on <html>. */
+.sidebar-teal {
+  --sidebar: var(--bn-system-teal);
+  --sidebar-foreground: var(--text-on-dark);
+  --sidebar-primary: var(--bn-syntax-mint);
+  --sidebar-primary-foreground: var(--bn-cipher-navy);
+  --sidebar-accent: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 10%,
+    var(--bn-system-teal)
+  );
+  --sidebar-accent-foreground: var(--bn-cloud-mint);
+  --sidebar-border: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 12%,
+    var(--bn-system-teal)
+  );
+  --sidebar-active: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 16%,
+    var(--bn-system-teal)
+  );
+  --sidebar-active-foreground: var(--bn-clear-white);
+}
+/* Project dots and Fauli's outline in the teal sidebar need the lifted hues, as in dark mode. */
+.sidebar-teal [data-slot="sidebar"] {
+  --project-teal: var(--bn-accent-teal-lifted);
+  --project-orange: var(--bn-accent-orange-lifted);
+  --project-mint: var(--bn-accent-mint-lifted);
+  --project-blue: var(--bn-accent-blue-lifted);
+  --project-berry: var(--bn-accent-berry-lifted);
+  --project-violet: var(--bn-accent-violet-lifted);
+  --fauli-outline: var(--fauli-outline-lifted);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Picking the area feedback is about (features/feedback): everything is a target. */
+  body[data-feedback-picking] *:not([data-feedback-ui], [data-feedback-ui] *) {
+    cursor: crosshair;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-heading;
+  }
+  ::selection {
+    background: var(--bn-syntax-mint);
+    color: var(--bn-cipher-navy);
+  }
+  /* Times and amounts line up in tables. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Tailwind v4 gives buttons the default arrow; the hand shows what can be clicked.
+     Menu items and select options keep shadcn's arrow (cursor-default), like native menus. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([data-disabled]),
+  [role="switch"]:not([data-disabled]),
+  [role="radio"]:not([data-disabled]),
+  /* A checkbox's or switch's label toggles it too. */
+  [data-slot="field"]:has(
+    [role="checkbox"]:not([data-disabled]),
+    [role="switch"]:not([data-disabled]),
+    [role="radio"]:not([data-disabled])
+  ) [data-slot="field-label"] {
+    cursor: pointer;
+  }
+}
+
+/* Wherever something scrolls, a thin scrollbar shows there is more, also where shadcn
+   hides it (no-scrollbar, e.g. the sidebar and pickers). Unlayered, so it wins over the
+   utility. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent)
+    transparent;
+}
+
+/* Reserved time in the planning page's bars: the part's own color (a project's, or grey)
+   striped with the page background. A pattern, not a color gradient. Not named bg-*,
+   so cn() keeps it next to the bg-* color. */
+@utility hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 2px,
+    var(--background) 2px 4px
+  );
+}
+
+/* Fauli, the mascot (features/mascot/animations.ts has ready-made animation values). */
+@keyframes fauli-blink {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  91%,
+  95% {
+    opacity: 1;
+  }
+}
+@keyframes fauli-swap-a {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fauli-swap-b {
+  0%,
+  49.9% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes fauli-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -46px);
+  }
+}
+@keyframes fauli-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes fauli-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes fauli-rise {
+  0%,
+  15% {
+    transform: translateY(100%);
+  }
+  35%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes fauli-peek {
+  0%,
+  30% {
+    transform: translateY(100%);
+  }
+  45%,
+  85% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes fauli-crawl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(170px);
+  }
+}
+@keyframes fauli-drop {
+  0% {
+    transform: translateY(-360px);
+  }
+  24% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-360px);
+  }
+}
+@keyframes fauli-bubble {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  32%,
+  74% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes fauli-toast {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  6%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes fauli-leaf {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(760px) rotate(200deg);
+    opacity: 0;
+  }
+}
+@keyframes fauli-tick {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* Still under "reduce motion": the sprite shows its base frame, wrappers rest in place. */
+@media (prefers-reduced-motion: reduce) {
+  .fauli-motion,
+  .fauli-motion * {
+    /* biome-ignore lint/complexity/noImportantStyles: the animations are inline styles. */
+    animation: none !important;
+  }
+}

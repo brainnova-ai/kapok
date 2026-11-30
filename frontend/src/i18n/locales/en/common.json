@@ -1,0 +1,2070 @@
+{
+  "absences": {
+    "add": "Add absence",
+    "form": {
+      "createTitle": "Add absence",
+      "dateRequired": "Pick a date.",
+      "editTitle": "Edit absence",
+      "endBeforeStart": "The end is before the start.",
+      "from": "From",
+      "hours": "Only some hours (optional)",
+      "hoursAdd": "Times for one day",
+      "hoursDate": "Day",
+      "hoursDescription": "Without any, every day is off entirely. For days you're away for only some hours, enter the times here.",
+      "hoursEndBeforeStart": "To must be after From.",
+      "hoursFrom": "From",
+      "hoursInvalid": "Enter a time.",
+      "hoursOutOfRange": "Every day with hours must be within the range.",
+      "hoursRemove": "Remove row",
+      "hoursTo": "To",
+      "hoursTwice": "Each day can appear only once.",
+      "kind": "Type",
+      "note": "Note",
+      "notePlaceholder": "Optional, e.g. training",
+      "noteTooLong": "The note can be at most {{max}} characters.",
+      "overlapHint": "Change the days or times, or change that absence first (e.g. shorten the vacation for days you were sick). Other people may be away at the same time.",
+      "overlapTitle": "{{name}} is already away at that time",
+      "person": "Person",
+      "personRequired": "Pick a person.",
+      "to": "To"
+    },
+    "kind": {
+      "other": "Other",
+      "sick": "Sick",
+      "vacation": "Vacation"
+    },
+    "short": "Absence",
+    "toast": {
+      "created": "Absence added.",
+      "deleted": "Absence deleted.",
+      "updated": "Absence saved."
+    }
+  },
+  "actions": {
+    "add": "Add",
+    "cancel": "Cancel",
+    "create": "Create",
+    "delete": "Delete",
+    "edit": "Edit",
+    "retry": "Try again",
+    "save": "Save",
+    "undo": "Undo"
+  },
+  "activity": {
+    "archived": "{{name}} archived the task",
+    "assigneesAdded": "{{name}} assigned {{users}}",
+    "assigneesChanged": "{{name}} assigned {{added}} and unassigned {{removed}}",
+    "assigneesRemoved": "{{name}} unassigned {{users}}",
+    "billable": "{{name}} set “Billable” to {{value}}",
+    "billableInherit": "project default",
+    "blockersAdded_one": "{{name}} added {{tasks}} as a blocker",
+    "blockersAdded_other": "{{name}} added {{tasks}} as blockers",
+    "blockersChanged_one": "{{name}} added {{added}} as a blocker and removed {{removed}}",
+    "blockersChanged_other": "{{name}} added {{added}} as blockers and removed {{removed}}",
+    "blockersRemoved_one": "{{name}} removed the blocker {{tasks}}",
+    "blockersRemoved_other": "{{name}} removed the blockers {{tasks}}",
+    "categoryCleared": "{{name}} removed the category",
+    "categorySet": "{{name}} set the category to {{value}}",
+    "created": "{{name}} created the task",
+    "createdByImport": "{{name}} created the task (imported)",
+    "createdByRepeat": "Created automatically (repeating task)",
+    "description": "{{name}} changed the description",
+    "dueCleared": "{{name}} removed the due date",
+    "dueSet": "{{name}} set the due date to {{date}}",
+    "estimateCleared": "{{name}} removed the estimate",
+    "estimateSet": "{{name}} set the estimate to {{value}}",
+    "followUpCleared": "{{name}} removed the follow-up date",
+    "followUpSet": "{{name}} set the follow-up to {{date}}",
+    "movedProject": "{{name}} moved the task from {{from}} to {{to}} (was {{key}})",
+    "movedProjectUnder": "{{name}} moved the task from {{from}} to {{to}}, under {{parent}} (was {{key}})",
+    "movedTopLevel": "{{name}} made the task a task of its own",
+    "movedUnder": "{{name}} moved the task under {{parent}}",
+    "movedUnknown": "{{name}} moved the task",
+    "repeatMonthly": "{{name}} set the task to repeat monthly",
+    "repeatStopped": "{{name}} stopped the repetition",
+    "repeatWeekly": "{{name}} set the task to repeat weekly",
+    "restored": "{{name}} restored the task",
+    "startCleared": "{{name}} removed the start date",
+    "startSet": "{{name}} set the start date to {{date}}",
+    "status": "{{name}} changed the status from {{from}} to {{to}}",
+    "statusUnknown": "{{name}} changed the status",
+    "title": "{{name}} renamed the task to “{{value}}”",
+    "viaClaude": "{{name}} (via Claude)",
+    "viaGithub": "{{name}} (via GitHub)",
+    "waitingEnded": "{{name}} ended the waiting on the customer or an internal answer",
+    "waitingNote": "{{name}} changed the waiting note: {{note}}",
+    "waitingNoteCleared": "{{name}} removed the waiting note",
+    "waitingStarted": "{{name}} marked it as waiting on the customer or an internal answer",
+    "waitingStartedNote": "{{name}} marked it as waiting on the customer or an internal answer: {{note}}"
+  },
+  "allocations": {
+    "add": "Add reservation",
+    "columns": {
+      "note": "Note",
+      "period": "Period",
+      "person": "Person",
+      "perWeek": "Per week"
+    },
+    "description": "Planned time for work that has no tasks yet. Estimated tasks fill it up as they come; nothing counts twice.",
+    "form": {
+      "createTitle": "Add reservation",
+      "dateRequired": "Pick a date.",
+      "editTitle": "Edit reservation",
+      "endBeforeStart": "The end is before the start.",
+      "from": "From",
+      "hours": "Hours per week",
+      "hoursInvalid": "Enter a duration, e.g. 16, 7:30 or 7,5.",
+      "hoursOutOfRange": "Enter more than 0 and at most {{max}} a week.",
+      "hoursPlaceholder": "e.g. 16, 7:30 or 7,5",
+      "hoursRequired": "Enter the hours per week.",
+      "note": "Note",
+      "notePlaceholder": "Optional, e.g. relaunch, phase 2",
+      "noteTooLong": "The note can be at most {{max}} characters long.",
+      "person": "Person",
+      "personDescription": "Pick “Someone” while it's still open who'll do the work.",
+      "to": "To"
+    },
+    "loadError": "The reservations could not be loaded.",
+    "menu": "Actions for the reservation: {{person}}, {{period}}",
+    "someone": "Someone",
+    "title": "Reservations",
+    "toast": {
+      "created": "Reservation added.",
+      "deleted": "Reservation deleted.",
+      "updated": "Reservation saved."
+    }
+  },
+  "app": {
+    "error": {
+      "description": "Reload the page. If it keeps happening, please let the team know.",
+      "newBuild": "There's a new version of kapok.",
+      "newBuildDescription": "Reload the page to carry on.",
+      "reload": "Reload",
+      "title": "Something went wrong."
+    },
+    "loading": "Loading …",
+    "product": "kapok",
+    "unavailable": "The app can't be reached right now."
+  },
+  "appearance": {
+    "label": "Appearance",
+    "mode": {
+      "dark": "Dark",
+      "label": "Mode",
+      "light": "Light",
+      "system": "Match system"
+    },
+    "sidebar": {
+      "label": "Sidebar",
+      "light": "Light",
+      "teal": "Teal"
+    }
+  },
+  "appointments": {
+    "actions": "Actions",
+    "appointment": "Appointment",
+    "book": "Book",
+    "booked": "Booked",
+    "createTask": "Create task",
+    "none": "No appointments this week.",
+    "notConnected": "Connect your Google Calendar to book the week's appointments here.",
+    "readFailed": "Your appointments couldn't be loaded. Try again in a moment.",
+    "reconnectHint": "Connect it again, then your appointments show up again.",
+    "summary_one": "{{count}} appointment, {{open}} open",
+    "summary_other": "{{count}} appointments, {{open}} open",
+    "task": {
+      "book": "Book the appointment's time on the task right away",
+      "create": "Create task",
+      "created": "{{key}} created",
+      "name": "Title",
+      "noProjects": "No project found.",
+      "open": "Open",
+      "project": "Project",
+      "projectPlaceholder": "Search project …",
+      "projectRequired": "Pick a project.",
+      "title": "Task from appointment",
+      "titleRequired": "Enter a title.",
+      "titleTooLong": "At most {{max}} characters."
+    },
+    "time": "Time",
+    "title": "Current appointments in Google Calendar",
+    "untitled": "(no title)"
+  },
+  "auth": {
+    "description": "With your Google account at {{domain}}.",
+    "descriptionAnyDomain": "With your Google account.",
+    "signIn": "Sign in with Google",
+    "signOut": "Sign out",
+    "title": "Sign in"
+  },
+  "billing": {
+    "chooseMonth": "Choose a single month to mark it as invoiced and lock it.",
+    "column": "Invoicing",
+    "dialog": {
+      "dateRequired": "Enter the invoice date.",
+      "description": "Afterwards this customer's time in this month can't be changed until an admin unlocks the month.",
+      "invoicedOn": "Invoice date",
+      "note": "Note",
+      "noteDescription": "Optional, such as the invoice number.",
+      "notePlaceholder": "e.g. RE-2026-042",
+      "noteTooLong": "At most {{max}} characters.",
+      "title": "Invoice {{customer}}, {{month}}"
+    },
+    "entryLocked": "Invoiced: this entry is locked.",
+    "formLocked": "{{month}} is invoiced for {{customer}} (on {{date}}). Time in this month is locked; an admin can unlock it in the reports.",
+    "invoicedOn": "Invoiced on {{date}}",
+    "lock": "Mark as invoiced",
+    "locked": "Invoiced, time locked",
+    "toast": {
+      "locked": "{{customer}}, {{month}} is invoiced and locked.",
+      "unlocked": "{{customer}}, {{month}} is unlocked again."
+    },
+    "unavailable": {
+      "filtered": "Remove the project and person filters: invoicing and unlocking always cover all of the customer's time in the month.",
+      "monthNotOver": "A month can be marked as invoiced once it's over."
+    },
+    "unlock": "Unlock",
+    "unlockDialog": {
+      "description": "This customer's time in this month can then be changed again. The invoice date ({{date}}) and note will be lost.",
+      "title": "Unlock {{customer}}, {{month}}?"
+    }
+  },
+  "calendar": {
+    "connect": "Connect with Google",
+    "connectedAs": "Connected with {{email}}",
+    "description": "Connect your Google Calendar: your absences from kapok show there as \"Out of office\", and Google declines new invitations during that time. Vacation is called \"Urlaub\", everything else only \"Abwesend\", without reason or note.",
+    "disconnect": "Disconnect",
+    "errors": {
+      "cancelled": "Connecting cancelled.",
+      "failed": "The calendar couldn't be connected. Try again.",
+      "hint": "Connect it again; kapok then adds your coming absences again.",
+      "reconnect": "kapok no longer has access to your calendar",
+      "syncFailed": "Your calendar couldn't be updated last time",
+      "wrongAccount": "Please connect the calendar of the Google account you sign in with here."
+    },
+    "menu": "Google Calendar",
+    "notConnected": "Not connected yet. Google asks you once whether kapok may see and add events in your own calendars.",
+    "reconnect": "Connect again",
+    "title": "Google Calendar",
+    "toast": {
+      "connected": "Google Calendar connected",
+      "disconnected": "Google Calendar disconnected"
+    },
+    "unavailable": "The calendar connection isn't set up on this kapok yet."
+  },
+  "capacity": {
+    "noSchedule": "No working hours are set for this person.",
+    "noScheduleMine": "Without working hours there's no target and no overtime.",
+    "overtime": "Overtime total",
+    "setSchedule": "Set working hours",
+    "target": "Target",
+    "weekDifference": "Week",
+    "weekLogged": "Logged",
+    "weekTarget": "Target"
+  },
+  "categories": {
+    "add": "Add category",
+    "adminsOnly": "Only admins manage categories.",
+    "archive": "Archive {{name}}",
+    "archived": "Archived",
+    "archivedName": "{{name}} (archived)",
+    "empty": "No categories yet",
+    "emptyHint": "Add e.g. Sales or R&D, then you can sort tasks by them and report their hours.",
+    "form": {
+      "createTitle": "Add category",
+      "editTitle": "Rename category",
+      "name": "Name",
+      "namePlaceholder": "e.g. R&D Automation",
+      "nameRequired": "Enter a name.",
+      "nameTooLong": "At most {{max}} characters."
+    },
+    "loadError": "The categories couldn't be loaded.",
+    "name": "Category",
+    "none": "None",
+    "rename": "Rename {{name}}",
+    "restore": "Restore {{name}}",
+    "subtitle": "What kind of work a task is (Sales, R&D …), apart from billable. Only for your reports; customers don't see them.",
+    "title": "Categories",
+    "toast": {
+      "archived": "{{name}} archived. Tasks keep it.",
+      "created": "{{name}} added.",
+      "restored": "{{name}} restored.",
+      "updated": "{{name}} saved."
+    }
+  },
+  "claudeAccess": {
+    "can": "Can: log time, start and stop the timer, create tasks and change their status, read tasks and report hours.",
+    "connector": "Without a token: in claude.ai, Claude Desktop or Claude Code",
+    "connectorHint": "Add a connector with this address there. Claude sends you here to sign in; the connection then shows in this list.",
+    "copied": "Copied.",
+    "copy": "Copy token",
+    "copyCommand": "Copy command",
+    "copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+    "create": "Create token",
+    "createdOn": "created {{date}}",
+    "description": "With a personal access token, Claude (e.g. Claude Code) can do a few things on your behalf. Changes show in the history with “via Claude”.",
+    "lastUsed": "last used {{date}}",
+    "menu": "Claude access",
+    "name": "Name of the token",
+    "namePlaceholder": "e.g. Claude Code laptop",
+    "never": "Never: comments and chats, customer details, hourly and cost rates.",
+    "neverUsed": "never used",
+    "none": "No token yet.",
+    "onlyNow": "Only visible now. Copy it now; afterwards it can only be revoked.",
+    "revoke": "Revoke “{{name}}”",
+    "revokeConfirm": "Revoke",
+    "revoked": "“{{name}}” was revoked.",
+    "revokeDescription": "Claude can't use this token anymore. This can't be undone; for new access, just create a new token.",
+    "revokeTitle": "Revoke “{{name}}”?",
+    "sees": "Sees for that: tasks with description, people and time, projects, customer names, and hours and amounts (internal costs for admins only).",
+    "setup": "Set up in Claude Code",
+    "title": "Claude access",
+    "token": "Your token",
+    "yours": "Your tokens"
+  },
+  "comments": {
+    "actions": "Actions for this comment",
+    "edited": "(edited)",
+    "empty": "No comments yet.",
+    "enterKey": "Enter",
+    "hideHistory": "Hide history",
+    "jumpToLatest": "Jump to latest",
+    "mentionSomeone": "Mention someone",
+    "newLineHint": "new line",
+    "placeholder": "Write a comment … (@ mentions someone)",
+    "reactions": {
+      "add": "React",
+      "toggle": "{{emoji}} from {{names}}"
+    },
+    "send": "Send",
+    "sendHint": "to send",
+    "shiftKey": "Shift",
+    "showHistory_one": "Show history ({{count}})",
+    "showHistory_other": "Show history ({{count}})",
+    "title": "Activity",
+    "toast": {
+      "deleted": "Comment deleted"
+    }
+  },
+  "costRates": {
+    "adminsOnly": {
+      "description": "Only admins see internal rates and margins.",
+      "title": "Admins only"
+    },
+    "costRate": "Internal rate",
+    "dialog": {
+      "dateRequired": "Enter a date.",
+      "description": "What an hour of this person costs internally. A new rate applies from its date; earlier hours keep the old one.",
+      "from": "from {{date}}",
+      "newDescription": "A new rate from this date on.",
+      "rate": "€ per hour",
+      "rateInvalid": "Enter an amount like 55 or 55,50 (at most {{max}}).",
+      "ratePlaceholder": "e.g. 55,00",
+      "remove": "Delete the rate from {{date}}",
+      "replaces": "Replaces the rate from this date on.",
+      "title": "{{name}}'s internal rate",
+      "validFrom": "Valid from"
+    },
+    "edit": "Edit {{name}}'s rate",
+    "left": "Former",
+    "loadError": "The cost rates couldn't be loaded.",
+    "noRate": "None yet",
+    "perHour": "{{amount}}/h",
+    "person": "Person",
+    "removeConfirm": {
+      "description": "The rate of {{amount}} from {{date}} goes away. Its period falls back to the rate before it (or to none), so cost and margins for those hours change, past reports included.",
+      "title": "Delete this rate?"
+    },
+    "since": "Valid since",
+    "subtitle": "The team's internal hourly costs: the reports compute cost and margin from them. Admins only.",
+    "title": "Internal cost rates",
+    "toast": {
+      "removed": "Rate deleted.",
+      "saved": "Rate saved."
+    }
+  },
+  "costs": {
+    "cost": "Cost",
+    "margin": "Margin",
+    "marginShare": "Margin %",
+    "uncosted": "{{duration}} without an internal rate"
+  },
+  "customers": {
+    "actions": {
+      "archive": "Archive",
+      "edit": "Edit",
+      "menu": "Actions for {{name}}",
+      "reportLastMonth": "Report (last month)",
+      "restore": "Restore"
+    },
+    "columns": {
+      "actions": "Actions",
+      "name": "Name",
+      "rate": "Hourly rate",
+      "status": "Status"
+    },
+    "empty": {
+      "description": "Create your first customer to assign projects and time to them.",
+      "title": "No customers yet"
+    },
+    "form": {
+      "createTitle": "New customer",
+      "editTitle": "Edit customer",
+      "name": "Name",
+      "namePlaceholder": "e.g. ACME GmbH",
+      "nameRequired": "Please enter a name.",
+      "nameTooLong": "The name can be at most {{max}} characters long.",
+      "rate": "Default hourly rate",
+      "rateDescription": "In euros per hour. Projects use it unless they set their own.",
+      "rateInvalid": "Please enter an amount like 95,00.",
+      "rateOutOfRange": "The hourly rate must be between 0 and {{max}}.",
+      "ratePlaceholder": "e.g. 95,00",
+      "website": "Website",
+      "websiteDescription": "Optional. kapok fetches the site's icon once as the logo.",
+      "websiteInvalid": "Please enter an address like acme.com.",
+      "websitePlaceholder": "e.g. acme.com"
+    },
+    "loadError": "Customers could not be loaded.",
+    "logo": {
+      "alt": "Logo of {{name}}",
+      "description": "The website's icon, or an image of your own: PNG, JPG, GIF or WebP, at most 10 MB (no SVG). Shows next to the name.",
+      "label": "Logo",
+      "refresh": "Fetch from website",
+      "remove": "Remove",
+      "tooLarge": "The image is too large: at most 10 MB.",
+      "unsupported": "The logo can only be PNG, JPG, GIF or WebP (no SVG).",
+      "upload": "Upload image",
+      "uploadedDescription": "Your own image: it stays even when the website changes. PNG, JPG, GIF or WebP, at most 10 MB (no SVG)."
+    },
+    "new": "New customer",
+    "noRate": "No rate",
+    "ratePerHour": "{{amount}}/h",
+    "showArchived": "Show archived",
+    "status": {
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "subtitle": "All customers we assign projects and time to.",
+    "title": "Customers",
+    "toast": {
+      "archived": "{{name}} was archived.",
+      "created": "{{name}} was created.",
+      "restored": "{{name}} was restored.",
+      "updated": "{{name}} was saved."
+    }
+  },
+  "dayPlan": {
+    "appointments": "Appointments {{duration}}",
+    "continues": "Goes on the next working day",
+    "late": "Done only after it's due",
+    "legend": {
+      "appointments": "Appointments",
+      "continued": "from the day before",
+      "late": "after the due date",
+      "load": "planned / free",
+      "order": "Suggestion: earliest due date first",
+      "overdue": "overdue",
+      "repeat": "Repeat, not created yet"
+    },
+    "loadTitle": "{{planned}} planned of {{free}} free",
+    "logged": "{{duration}} logged",
+    "noProjects": "No work planned this week.",
+    "noSchedule": "no weekly hours",
+    "unplannable_one": "{{count}} can't be planned",
+    "unplannable_other": "{{count}} can't be planned"
+  },
+  "editor": {
+    "applyLink": "Apply",
+    "bold": "Bold",
+    "bulletList": "Bulleted list",
+    "checkboxLabel": "Done: {{text}}",
+    "code": "Code",
+    "codeBlock": "Code block",
+    "heading": "Heading",
+    "italic": "Italic",
+    "link": "Link",
+    "linkPlaceholder": "https://…",
+    "linkUrl": "Link address",
+    "orderedList": "Numbered list",
+    "quote": "Quote",
+    "strike": "Strikethrough",
+    "subheading": "Subheading",
+    "taskList": "Checklist",
+    "toolbar": "Formatting",
+    "unlink": "Remove"
+  },
+  "errors": {
+    "absence_dates_invalid": "The end is before the start, a time is invalid or outside the range, or a day appears twice.",
+    "absence_not_found": "This absence no longer exists.",
+    "absence_overlaps": "That person is already away at that time. Change the days, or change their other absence first.",
+    "admin_required": "Only admins can do that.",
+    "allocation_dates_invalid": "The reservation ends before it starts.",
+    "allocation_not_found": "This reservation no longer exists.",
+    "allocation_project_invalid": "Templates and archived projects take no reservations.",
+    "allocation_user_invalid": "This person doesn't exist or is no longer active.",
+    "auth_cancelled": "Signing in was cancelled.",
+    "auth_domain": "Sign in with your team's Google account, not a personal one.",
+    "auth_failed": "Signing in didn't work. Please try again.",
+    "auth_origin_invalid": "This change came from another site and was refused.",
+    "auth_required": "You are no longer signed in.",
+    "auth_unknown_user": "This account has no access here. An admin can add you.",
+    "billing_forbidden": "Only admins can mark months as invoiced or unlock them.",
+    "billing_month_locked": "This month is already invoiced for the customer.",
+    "billing_month_not_over": "This month isn't over yet. You can mark it as invoiced once it is.",
+    "billing_period_not_found": "This invoicing record no longer exists.",
+    "billing_timer_running": "A timer is still running on this customer's time in this month. It has to be stopped before you mark the month as invoiced.",
+    "calendar_range_too_long": "Appointments load for at most six weeks at a time.",
+    "capacity_forbidden": "Only you or an admin can change this.",
+    "capacity_user_invalid": "This person doesn't exist or is no longer active.",
+    "category_invalid": "This category doesn't exist anymore or is archived.",
+    "category_name_taken": "There's already a category with this name.",
+    "category_not_found": "This category doesn't exist anymore.",
+    "comment_forbidden": "You can only change your own comments.",
+    "comment_not_found": "This comment no longer exists.",
+    "comment_target_invalid": "The task or project for this comment doesn't exist.",
+    "cost_rate_archived": "This rate has been deleted in the meantime. Add a new one if you need it.",
+    "cost_rate_date_taken": "There's already a rate for this date.",
+    "cost_rate_not_found": "This rate no longer exists.",
+    "cost_rate_user_invalid": "This person doesn't exist.",
+    "customer_logo_invalid": "This image can't be the logo.",
+    "customer_logo_not_found": "No icon was found on the website.",
+    "customer_name_taken": "A customer with this name already exists.",
+    "customer_not_found": "This customer no longer exists.",
+    "file_filter_missing": "Give a task or a project.",
+    "file_not_found": "This file doesn't exist (anymore).",
+    "file_too_large": "The file is too large: images in text up to 10 MB, attachments 25 MB.",
+    "file_type_unsupported": "Only images go into text: PNG, JPEG, GIF or WebP. Attach other files under “Files”.",
+    "files_unavailable": "Files can't be stored right now.",
+    "github_not_set_up": "The GitHub connection isn't set up.",
+    "github_signature_invalid": "This message doesn't come from GitHub.",
+    "health_database_unavailable": "The database can't be reached right now. Try again in a moment.",
+    "network": "No connection to the server. Is the backend running?",
+    "notification_not_found": "This notification no longer exists.",
+    "oauth_client_unknown": "This request comes from an app kapok doesn't know. Start connecting in Claude again.",
+    "oauth_redirect_invalid": "This request would send you to an address that isn't Claude's. It wasn't carried out.",
+    "oauth_request_invalid": "This request is incomplete or invalid. Start connecting in Claude again.",
+    "project_customer_required": "A project needs a customer; only templates have none.",
+    "project_github_repo_taken": "Another project already takes issues from this repository.",
+    "project_month_locked": "The project can't move to another customer: it has time in a month that is invoiced for the current or the new customer.",
+    "project_name_taken": "This customer already has a project with this name.",
+    "project_not_found": "This project no longer exists.",
+    "project_note_not_found": "This note no longer exists.",
+    "project_owner_invalid": "At least one responsible person doesn't exist or is no longer active.",
+    "rate_missing": "There's no hourly rate here yet.",
+    "task_assignee_invalid": "At least one assignee doesn't exist or is no longer active.",
+    "task_blocker_invalid": "This task can't be a blocker: it must be in the same project, not archived, and not itself waiting (even through others) on this task.",
+    "task_date_out_of_range": "Dates must be between 2000 and 2099.",
+    "task_dates_invalid": "The start date can't be after the due date.",
+    "task_estimate_over_parent": "Together the subtasks would have more hours than their parent task's estimate. Raise the parent's estimate first.",
+    "task_move_has_subtasks": "A task with subtasks (archived ones too) can't become a subtask.",
+    "task_move_invalid": "Archived tasks, templates and archived projects can't be moved.",
+    "task_move_repeats": "A repeating task can't become a subtask. Stop the repetition first.",
+    "task_not_found": "This task no longer exists.",
+    "task_parent_invalid": "Subtasks can only sit under a task in the same project, one level deep.",
+    "task_repeat_invalid": "Only tasks (not subtasks) can repeat, a repeating task needs a due date, and only the newest task of a series can be changed.",
+    "template_dates_invalid": "With this start, some dates would fall outside 2000 to 2099.",
+    "template_invalid": "This only works with a template that isn't archived (or one of its tasks), into a project that is neither a template nor archived.",
+    "template_name_taken": "A template with this name already exists.",
+    "time_entry_forbidden": "You can only change your own time entries.",
+    "time_entry_jour_fixe_off": "Jour fixe isn't switched on here.",
+    "time_entry_jour_fixe_over": "The shares are more than the jour fixe's length.",
+    "time_entry_jour_fixe_rest_missing": "Choose where the rest goes.",
+    "time_entry_jour_fixe_task_invalid": "One of the tasks isn't a jour fixe task (any more).",
+    "time_entry_locked": "This month is invoiced and locked for the customer. An admin can unlock it in the reports.",
+    "time_entry_no_running_timer": "No timer is running.",
+    "time_entry_not_found": "This time entry no longer exists.",
+    "time_entry_running": "Stop the timer before changing its duration or date.",
+    "time_entry_task_invalid": "This task doesn't exist (anymore).",
+    "time_entry_task_template": "Time can't be logged on a template's tasks.",
+    "time_entry_user_invalid": "This person doesn't exist or is no longer active.",
+    "token_not_found": "This token doesn't exist (anymore).",
+    "token_revoked": "A revoked token can't be restored.",
+    "unknown": "Something went wrong. Please try again.",
+    "users_change_self": "Only another admin can change your own role and access.",
+    "users_email_domain": "Only accounts of your team's Google domain can sign in.",
+    "users_email_taken": "This address is already here. Someone deactivated can be reactivated in the list.",
+    "users_github_login_taken": "This GitHub name already belongs to someone else in kapok.",
+    "users_not_found": "This person no longer exists.",
+    "view_name_taken": "There's already a favorite with this name here.",
+    "view_not_found": "This favorite doesn't exist (anymore).",
+    "view_project_invalid": "Favorites can't be saved for this project.",
+    "view_task_invalid": "This task can't be added to favorites.",
+    "work_schedule_date_taken": "There are already working hours from this day.",
+    "work_schedule_not_found": "These working hours no longer exist.",
+    "workload_date_out_of_range": "The plan reaches at most a year ahead or back.",
+    "workload_range_too_long": "The plan covers at most 26 weeks."
+  },
+  "feedback": {
+    "area": "Area",
+    "areas": {
+      "row": "Row “{{name}}”",
+      "table": "Table ({{columns}})",
+      "topbar": "Top bar"
+    },
+    "button": "Feedback",
+    "dialog": {
+      "aboutArea": "{{area}} on the page {{page}}. It becomes a task in the project “kapok Feedback”.",
+      "aboutPage": "On the page {{page}}. It becomes a task in the project “kapok Feedback”.",
+      "attachScreenshot": "Send a screenshot",
+      "kind": "Kind",
+      "screenshotAlt": "Screenshot of the page, the picked area outlined",
+      "send": "Send",
+      "text": "What did you notice?",
+      "textPlaceholder": "Briefly describe what happened or what you'd like.",
+      "textRequired": "Say briefly what it's about.",
+      "textTooLong": "At most {{max}} characters.",
+      "title": "Give feedback"
+    },
+    "general": "General feedback",
+    "give": "Give feedback on kapok",
+    "kind": {
+      "bug": "Bug",
+      "change": "Change request",
+      "praise": "Like it",
+      "question": "Question"
+    },
+    "page": {
+      "all": "All",
+      "anyKind": "All kinds",
+      "empty": "Nothing here",
+      "emptyHint": "Give feedback with “Feedback” at the top right, right where it's about.",
+      "feedback": "Feedback",
+      "from": "From",
+      "loadError": "The feedback couldn't be loaded.",
+      "open": "Open",
+      "shown": "Show",
+      "status": "Status",
+      "subtitle": "What the team reports about kapok. Each feedback is a task in the project “kapok Feedback”: its status, assignees and chat are the task's.",
+      "title": "Feedback",
+      "where": "Where",
+      "wholePage": "Whole page"
+    },
+    "pickHint": "Pick an area",
+    "task": {
+      "screenshot": "Screenshot",
+      "whereArea": "Feedback ({{kind}}) on {{area}} on the page {{page}}, via the feedback function.",
+      "wherePage": "Feedback ({{kind}}) on the page {{page}}, via the feedback function."
+    },
+    "toast": {
+      "open": "Open",
+      "sent": "Thanks! It's now the task {{key}}."
+    }
+  },
+  "files": {
+    "archive": "Archive file",
+    "attach": "Attach file",
+    "columns": {
+      "name": "Name",
+      "size": "Size",
+      "task": "Task",
+      "uploaded": "Uploaded"
+    },
+    "download": "Download",
+    "dropHint": "or drop here (up to 25 MB)",
+    "fromTasksEmpty": "No files are attached to this project's tasks yet.",
+    "fromTasksHeading": "From tasks",
+    "heading": "Files",
+    "link": {
+      "action": "Add a Drive link",
+      "add": "Add",
+      "description": "A link, e.g. to a file in Google Drive. The file stays in Drive, with the access rights it has there.",
+      "name": "Name (optional)",
+      "namePlaceholder": "e.g. Concept",
+      "nameTooLong": "The name can be at most {{max}} characters.",
+      "title": "Add a link",
+      "url": "Address",
+      "urlInvalid": "The address must start with https://.",
+      "urlRequired": "Enter an address."
+    },
+    "openLink": "Open link",
+    "projectHeading": "Project files",
+    "toast": {
+      "archived": "“{{name}}” archived"
+    },
+    "uploaded": "{{name}}, {{date}}"
+  },
+  "forecast": {
+    "atRisk": "Probably won't be done by the due date (approx. {{date}})",
+    "atRiskCount_one": "{{count}} probably late",
+    "atRiskCount_other": "{{count}} probably late",
+    "atRiskLater": "Probably won't be done by the due date (only after {{date}})",
+    "atRiskLine": "due {{due}}, done approx. {{finish}}",
+    "atRiskLineLater": "due {{due}}, done only after {{until}}",
+    "atRiskList": "Probably not done by the due date",
+    "finishColumn": "Done approx.",
+    "finishShortLater": "after {{week}}",
+    "weekOfYear": "Week {{number}}/{{year}}"
+  },
+  "github": {
+    "form": {
+      "description": "Pull requests, branches and commits that name a task key like INT-23 show on the task. If the key is in a pull request's title or branch name, opening it sets the task to In progress and merging it to Done, in your name.",
+      "login": "GitHub user name",
+      "loginDescription": "Without it, your pull requests are only linked. Leave it empty to remove it.",
+      "loginInvalid": "Only letters, digits and single hyphens, at most 39 characters.",
+      "loginPlaceholder": "e.g. octocat",
+      "title": "GitHub"
+    },
+    "heading": "GitHub",
+    "menu": "GitHub …",
+    "repos": {
+      "add": "Connect repo",
+      "connect": "Connect",
+      "description": "Every new issue in these repos becomes a task in this project; closing the issue sets it to done.",
+      "input": "GitHub repo",
+      "remove": "Disconnect {{repo}}",
+      "title": "GitHub repos"
+    },
+    "state": {
+      "closed": "Closed",
+      "deleted": "Deleted",
+      "draft": "Draft",
+      "merged": "Merged",
+      "open": "Open"
+    },
+    "toast": {
+      "removed": "GitHub name removed",
+      "saved": "GitHub name saved"
+    }
+  },
+  "images": {
+    "openInTab": "Open in a new tab",
+    "preview": "Image preview"
+  },
+  "jourFixe": {
+    "button": "Jour fixe",
+    "confirm": {
+      "back": "Back",
+      "description": "The remaining {{rest}} will be booked on {{task}}.",
+      "title": "{{split}} of {{total}} split"
+    },
+    "description": "Split a meeting's time across the projects it was about. Booked for you, without a note.",
+    "filter": "Search project …",
+    "hint": "What isn't split is booked on the task under “Rest goes to”.",
+    "hintRest": "Not split yet: {{rest}}. Will be booked on {{task}}.",
+    "none": "No jour fixe task found.",
+    "over": "The shares ({{split}}) are more than the length ({{total}}).",
+    "projects": "Shares per project",
+    "restTo": "Rest goes to",
+    "save": "Book",
+    "saved": "Jour fixe booked ({{total}})",
+    "split": "{{split}} of {{total}} split",
+    "title": "Book a jour fixe",
+    "total": "Total length",
+    "totalPlaceholder": "e.g. 0:30",
+    "totalRequired": "Enter the length, e.g. 0:30 or 45m."
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English",
+    "label": "Language"
+  },
+  "mascot": {
+    "alt": "Fauli, the sloth",
+    "done": {
+      "bubble": "Done. Nice and easy.",
+      "bubbleGroupEmptied": "Everything in “{{status}}” is finished. Respect.",
+      "groupEmptied": "{{status}} is empty now. Treat yourself to a coffee.",
+      "noneLeft": "Nothing left open in {{project}}.",
+      "openLeft_one": "{{count}} still open in {{project}}",
+      "openLeft_other": "{{count}} still open in {{project}}",
+      "toast": "“{{title}}” done"
+    },
+    "egg": {
+      "wavesBack": "Fauli waves back",
+      "waveToast": "Fauli waves at you."
+    },
+    "empty": {
+      "column": {
+        "closed": "Nothing closed yet.",
+        "fauli": "Fauli waits down below until something arrives.",
+        "other": "Nothing here right now."
+      },
+      "favorites": {
+        "descriptionFauli": "Click the star on a task and it hangs out here with Fauli. Save filters you need often with the star next to the filters.",
+        "toMyWork": "Go to My work"
+      },
+      "myWork": {
+        "description": "Nothing open is assigned to you right now. As soon as something new comes in, it shows up here.",
+        "descriptionFauli": "Nothing open is assigned to you right now. As soon as something new comes in, it shows up here, and Fauli wakes up.",
+        "done": "All done.",
+        "hangOut": "Time to hang out.",
+        "logTime": "Log time",
+        "showDone": "Show done"
+      },
+      "notFound": {
+        "back": "Back to My work",
+        "description": "This address doesn't exist (anymore).",
+        "title": "This page is hanging out somewhere else."
+      },
+      "notifications": {
+        "description": "New mentions and due dates show up here.",
+        "descriptionFauli": "Fauli is dozing a bit. New mentions and due dates will wake you both."
+      },
+      "search": {
+        "description": "Try fewer words.",
+        "descriptionFauli": "Fauli looked everywhere, very thoroughly and very slowly. Try fewer words.",
+        "title": "No results for “{{query}}”."
+      }
+    },
+    "endOfDay": {
+      "logged": "{{duration}} logged, timer stopped.",
+      "title": "Time to call it a day, {{name}}."
+    },
+    "endOfDayToast": "End-of-day greeting",
+    "label": "Fauli",
+    "loading": {
+      "planning": "Calculating the plan …",
+      "reports": "Calculating the report …"
+    },
+    "preference": {
+      "always": "Always",
+      "off": "Off",
+      "successes": "Only successes"
+    },
+    "team": {
+      "back": "Back on {{date}}",
+      "countdown_one": "{{count}} day until take-off",
+      "countdown_other": "{{count}} days until take-off",
+      "dueHint": "Hanging out from {{from}}, due {{due}}",
+      "hangingOut": "{{name}} is hanging out.",
+      "next": "Next vacation: {{name}} from {{date}}",
+      "range": "Vacation · {{range}}"
+    },
+    "timer": {
+      "continue": "Keep going",
+      "pause": "5 min break",
+      "stretch": "Two hours straight. Even sloths stretch now and then."
+    },
+    "timesheet": {
+      "weekComplete": "Week {{number}} is fully logged. Fauli is impressed."
+    }
+  },
+  "myTasks": {
+    "empty": {
+      "description": "Nothing matches these filters right now.",
+      "title": "No tasks"
+    },
+    "grouping": {
+      "due": "By urgency",
+      "label": "Group",
+      "project": "By customer › project"
+    },
+    "title": "Tasks"
+  },
+  "myWork": {
+    "kpi": {
+      "nextDue": "Next due",
+      "nextDueNone": "Nothing due",
+      "noSchedule": "No weekly hours set",
+      "overdue": "Overdue tasks",
+      "overdueNone": "Nothing overdue",
+      "overdueSince": "oldest since {{date}}",
+      "today": "Logged today",
+      "todayBillable": "{{duration}} billable",
+      "week": "This week",
+      "weekTarget": "of {{target}}"
+    },
+    "subtitle": "What's assigned to you, across all projects.",
+    "title": "My work"
+  },
+  "nav": {
+    "allProjects": "Projects & overview",
+    "categories": "Categories",
+    "costRates": "Cost rates",
+    "customers": "Customers",
+    "favorites": "Favorites",
+    "feedback": "Feedback",
+    "groups": {
+      "manage": "Manage",
+      "mine": "My space",
+      "team": "Team"
+    },
+    "main": "Main navigation",
+    "myWork": "My work",
+    "newTask": "New task",
+    "people": "People",
+    "planning": "Planning",
+    "projects": "Projects",
+    "reports": "Reports",
+    "team": "Team calendar",
+    "timesheet": "Timesheet",
+    "toggleSidebar": "Toggle sidebar"
+  },
+  "notifications": {
+    "bell_one": "Notifications, {{count}} unread",
+    "bell_other": "Notifications, {{count}} unread",
+    "filter": "Show",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "none": "No notifications yet.",
+    "noneUnread": "All caught up.",
+    "open": "Open",
+    "planWeek": "Planning · {{range}}",
+    "projectChat": "Project chat",
+    "readAll": "Mark all read",
+    "settings": {
+      "assigned": "Assignments",
+      "assignedDescription": "Someone assigns a task to you.",
+      "budget": "Budgets",
+      "budgetDescription": "A project's budget is 80 % or fully used. As an admin for every project, otherwise for those you work on.",
+      "comment": "Comments",
+      "commentDescription": "Someone comments on a task you're involved in (assigned, created or commented), or writes in the chat of a project you own.",
+      "description": "Choose what kapok tells you about. Never about your own changes.",
+      "digestAt": "Time of the summary",
+      "digestAtDescription": "When it comes on workdays.",
+      "dueSoon": "Due soon",
+      "dueSoonDescription": "One of your open tasks is due today or tomorrow.",
+      "email": "By email",
+      "emailDescription": "From {{sender}}. What you switch off under \"In the app\" doesn't come by email either.",
+      "emailDescriptionNoSender": "What you switch off under \"In the app\" doesn't come by email either.",
+      "emailDigest": "Daily summary",
+      "emailDigestDescription": "Workdays at your time: hours still missing on your last workday, your tasks due today or overdue and what's new since the last summary. Not when there's nothing, or when you're away all day.",
+      "emailMentions": "Mentions right away",
+      "emailMentionsDescription": "One email per mention, after two minutes, if you haven't read it in the app yet.",
+      "inApp": "In the app",
+      "mention": "Mentions",
+      "mentionDescription": "Someone mentions you in a comment or project chat.",
+      "menu": "Notifications …",
+      "overdue": "Overdue",
+      "overdueDescription": "One of your open tasks has been overdue for up to a week.",
+      "planConflicts": "Conflicts in the plan",
+      "planConflictsDescription": "From Friday, a look at the coming week when you're planned for more than your hours. As an admin also how many conflicts the plan has.",
+      "reaction": "Reactions",
+      "reactionDescription": "Someone reacts to your message in a chat with an emoji.",
+      "status": "Status changes",
+      "statusDescription": "The status of a task you're involved in changes (assigned, created or commented).",
+      "title": "Notifications",
+      "unblocked": "No longer blocked",
+      "unblockedDescription": "The last open task blocking one of your tasks is done or closed: you can start."
+    },
+    "showAll": "All",
+    "showMore": "Show more",
+    "showUnread": "Unread",
+    "text": {
+      "assigned": "{{name}} assigned {{key}} to you",
+      "budgetNear": "{{percent}} of the {{project}} budget used",
+      "budgetUsedUp": "{{project}} budget used up",
+      "comment": "{{name}} commented on {{key}}",
+      "commentChat": "{{name}} wrote in the chat of {{project}}",
+      "dueOn": "{{key}} is due on {{date}}",
+      "dueToday": "{{key}} is due today",
+      "dueTomorrow": "{{key}} is due tomorrow",
+      "mention": "{{name}} mentioned you in {{key}}",
+      "mentionChat": "{{name}} mentioned you in the {{project}} chat",
+      "overdueSince": "{{key}} has been overdue since {{date}}",
+      "overdueYesterday": "{{key}} was due yesterday",
+      "planAll_one": "{{week}}: {{count}} conflict in the plan",
+      "planAll_other": "{{week}}: {{count}} conflicts in the plan",
+      "planOwn": "{{week}}: you're planned for {{load}}",
+      "planOwnAndAll_one": "{{week}}: you're planned for {{load}}, {{count}} conflict in the plan in all",
+      "planOwnAndAll_other": "{{week}}: you're planned for {{load}}, {{count}} conflicts in the plan in all",
+      "reaction": "{{name}} reacted {{emoji}} to your message on {{key}}",
+      "reactionChat": "{{name}} reacted {{emoji}} to your message in the {{project}} chat",
+      "status": "{{name}} set {{key}} to {{status}}",
+      "statusUnknown": "{{name}} changed the status of {{key}}",
+      "unblocked": "{{key}} is no longer blocked"
+    },
+    "title": "Notifications",
+    "toast": {
+      "many_one": "{{count}} new notification",
+      "many_other": "{{count}} new notifications",
+      "show": "Show"
+    }
+  },
+  "oauth": {
+    "allow": "Allow",
+    "asks": "{{app}} wants to access kapok as {{name}}. Claude may then:",
+    "deny": "Deny",
+    "mayReport": "report hours and amounts",
+    "mayTasks": "read and create tasks and set their status",
+    "mayTime": "log time for you and start or stop your timer",
+    "revoke": "You'll then go back to {{host}}. The connection shows under “Claude access”, where you can end it at any time.",
+    "title": "Connect Claude to kapok"
+  },
+  "people": {
+    "add": "Add person",
+    "adminsOnly": {
+      "description": "Admins manage who may sign in.",
+      "title": "Admins only"
+    },
+    "deactivate": "Deactivate",
+    "deactivateConfirm": {
+      "description": "They're signed out everywhere and can't sign in anymore. Their hours, tasks and comments stay. You can reactivate them at any time.",
+      "title": "Deactivate {{name}}?"
+    },
+    "deactivateNamed": "Deactivate {{name}}",
+    "edit": "Edit {{name}}",
+    "email": "Email",
+    "form": {
+      "createDescription": "They can then sign in with their Google account ({{domain}}).",
+      "createDescriptionAnyDomain": "They can then sign in.",
+      "createTitle": "Add person",
+      "editTitle": "Edit person",
+      "email": "Email address",
+      "emailFixed": "Google sign-in finds the person by this address; it can't be changed.",
+      "emailInvalid": "Enter an address ending in @{{domain}}.",
+      "emailInvalidAnyDomain": "Enter a valid email address.",
+      "emailPlaceholder": "first.last@{{domain}}",
+      "emailPlaceholderAnyDomain": "first.last@example.com",
+      "name": "Name",
+      "namePlaceholder": "e.g. Anna Smith",
+      "nameRequired": "Enter a name.",
+      "nameTooLong": "At most {{max}} characters.",
+      "role": "Role",
+      "roleDescription": "Admins also see internal costs and manage people.",
+      "roleSelf": "Only another admin can change your own role."
+    },
+    "inactive": "Deactivated",
+    "loadError": "The people couldn't be loaded.",
+    "person": "Person",
+    "reactivateNamed": "Reactivate {{name}}",
+    "role": {
+      "admin": "Admin",
+      "member": "Member"
+    },
+    "roleColumn": "Role",
+    "subtitle": "Choose who can sign in to kapok, as admin or as member.",
+    "title": "People",
+    "toast": {
+      "created": "{{name}} can sign in now.",
+      "deactivated": "{{name}} is deactivated.",
+      "reactivated": "{{name}} can sign in again.",
+      "updated": "{{name}} saved."
+    },
+    "you": "(you)"
+  },
+  "planning": {
+    "allPeople": "Everyone",
+    "allProjects": "All projects",
+    "axis": "Rows",
+    "collapsePeople": "Hide the people in {{name}}",
+    "collapseProjects": "Hide {{name}}'s projects",
+    "collision": "Collides with {{projects}} for {{person}} ({{load}})",
+    "conflicts": {
+      "applied": {
+        "assign": "{{task}} assigned",
+        "handOver": "{{task}} handed over",
+        "postpone": "{{task}} postponed",
+        "pullForward": "{{task}} brought forward",
+        "schedule": "{{task}} scheduled"
+      },
+      "apply": "Apply",
+      "budgetMonth": "Budget {{month}}: {{planned}} planned, {{left}} left ({{overflow}})",
+      "budgetNote": "Over the budget in {{months}} with this",
+      "budgets": "Budgets",
+      "budgetTotal": "Budget: {{planned}} planned, {{left}} left ({{overflow}})",
+      "change": {
+        "assign": "{{task}} to {{to}}",
+        "handOver": "{{task}} to {{to}} instead of {{from}}",
+        "join": "{{task}} also to {{to}}",
+        "postpone": "{{task}} due {{to}} instead of {{from}}",
+        "pullForward": "{{task}} starts {{to}} instead of {{from}}",
+        "schedule": "{{task}} due {{to}}",
+        "scheduleWithStart": "{{task}} starts {{start}}, due {{to}}"
+      },
+      "checkEstimates": "Check the estimates",
+      "count_one": "{{count}} conflict",
+      "count_other": "{{count}} conflicts",
+      "description": "Over-planned weeks and how the work could fit.",
+      "distributes": "Shares out the work; the bottleneck stays",
+      "loadError": "The conflicts couldn't be loaded.",
+      "nobody": "{{week}} · Unassigned · {{minutes}}, {{free}} free ({{overflow}})",
+      "none": "No conflicts in these weeks.",
+      "noSuggestions": "No change to a single task helps here.",
+      "openTask": "Open",
+      "person": "{{week}} · {{person}} · {{load}} ({{overflow}})",
+      "reservation": "Reservation {{project}}",
+      "result": {
+        "cell": "{{week}}: {{load}}",
+        "nobody": "{{week}}: {{minutes}} unassigned, {{free}} free",
+        "person": "{{person}} {{week}}: {{load}}"
+      },
+      "show": "Show the conflict",
+      "smaller": "Makes the conflict smaller",
+      "suggestions": "Suggestions",
+      "title": "Conflicts",
+      "undated": "{{person}} · {{minutes}} without a due date"
+    },
+    "dataQuality": "Data:",
+    "daysRange": "Week {{week}} · {{from}} – {{to}}",
+    "dayView": "Days",
+    "demand": "Total demand",
+    "expandPeople": "Show the people in {{name}}",
+    "expandProjects": "Show {{name}}'s projects",
+    "flags": {
+      "blocked": "blocked",
+      "noCapacity": "no capacity before the due date",
+      "overdue": "overdue",
+      "paused": "paused",
+      "projected": "repeat, not created yet",
+      "unassigned": "unassigned"
+    },
+    "free": "Free",
+    "legend": {
+      "near": "80 % or more booked",
+      "others": "Other projects",
+      "over": "Over 100 %: overbooked",
+      "projects": "Tasks by project",
+      "reserved": "Reserved, no tasks yet"
+    },
+    "level": {
+      "near": "80 % or more booked",
+      "over": "Overbooked"
+    },
+    "loadError": "The plan couldn't be loaded.",
+    "months": "Months",
+    "monthsRange": "{{from}} – {{to}}",
+    "noPeople": "Nobody matches the filters.",
+    "noProjects": "No projects with open, estimated work or reservations.",
+    "noProjectsFound": "No project found.",
+    "overbooked": "{{person}} is overbooked ({{load}})",
+    "people": "People",
+    "personFilter": "Filter person",
+    "project": "Project",
+    "projectFilter": "Filter projects",
+    "projects": "Projects",
+    "reservation": {
+      "covered": "Reserved: {{reserved}}, {{covered}} of it filled by tasks",
+      "open": "Reserved: {{reserved}}"
+    },
+    "searchProjects": "Search projects …",
+    "someProjects_one": "{{count}} project",
+    "someProjects_other": "{{count}} projects",
+    "subtitle": "Open work spread by estimate and due date and compared with the time the team has.",
+    "teamCapacity": "Team capacity",
+    "title": "Planning",
+    "undated": "No due date",
+    "undatedList": "Open tasks without a due date",
+    "undatedTasks_one": "{{count}} without a due date",
+    "undatedTasks_other": "{{count}} without a due date",
+    "unestimated_one": "{{count}} without an estimate",
+    "unestimated_other": "{{count}} without an estimate",
+    "unestimatedList": "Open tasks without an estimate",
+    "unestimatedTasks_one": "{{count}} open task without an estimate",
+    "unestimatedTasks_other": "{{count}} open tasks without an estimate",
+    "weeks": "Weeks",
+    "weeksRange": "Week {{from}} – Week {{to}}",
+    "zoom": "Time scale"
+  },
+  "projectChat": {
+    "empty": {
+      "description": "The place for anything about the whole project that doesn't belong to a single task.",
+      "title": "No messages yet"
+    }
+  },
+  "projects": {
+    "actions": {
+      "archive": "Archive",
+      "edit": "Edit",
+      "menu": "Actions for {{name}}",
+      "open": "Open project",
+      "restore": "Restore"
+    },
+    "allCustomers": "All customers",
+    "backToList": "Back to projects",
+    "billable": {
+      "no": "Not billable",
+      "yes": "Billable"
+    },
+    "budget": {
+      "cell": "{{used}} / {{budget}}",
+      "cellMonth": "{{used}} / {{budget}} per month",
+      "near": "Budget almost used",
+      "over": "Over budget",
+      "ring": "Budget: {{percent}} % used, {{text}}",
+      "used": "{{used}} of {{budget}} · {{value}}",
+      "usedMonth": "{{used}} of {{budget}} in {{month}} · {{value}}"
+    },
+    "colors": {
+      "berry": "Berry",
+      "blue": "Blue",
+      "mint": "Mint",
+      "orange": "Orange",
+      "teal": "Teal",
+      "violet": "Violet"
+    },
+    "columns": {
+      "actions": "Actions",
+      "billable": "Default",
+      "budget": "Budget",
+      "customerProject": "Customer / project",
+      "name": "Name",
+      "rate": "Hourly rate"
+    },
+    "customerFilter": "Filter by customer",
+    "empty": {
+      "description": "Create a project to plan tasks in it.",
+      "title": "No projects yet"
+    },
+    "forecast": {
+      "month": "Expected {{forecast}} of {{budget}} in {{month}}",
+      "monthRunsOut": "Expected {{forecast}} of {{budget}} in {{month}}, used up around {{date}}",
+      "monthShort": "About {{forecast}} by month end",
+      "total": "At the current pace, lasts until about {{date}}",
+      "totalShort": "Lasts until about {{date}}",
+      "warning": "Budget running low"
+    },
+    "form": {
+      "billableDefault": "Billable by default",
+      "billableDefaultDescription": "Tasks inherit this unless they set their own.",
+      "budget": "Budget in hours",
+      "budgetDescription": "Optional. A warning shows from 80 %. All logged time counts, billable or not.",
+      "budgetInvalid": "Enter hours like 40 or 12,5.",
+      "budgetPeriod": "Budget covers",
+      "budgetPeriods": {
+        "monthly": "Each month, starting fresh",
+        "total": "The whole project"
+      },
+      "budgetPlaceholder": "e.g. 40",
+      "budgetTooLarge": "The budget can be at most {{max}} hours.",
+      "color": "Color",
+      "colorDescription": "Without a choice, the project gets a color few projects have right now.",
+      "createTitle": "New project",
+      "customer": "Customer",
+      "customerPlaceholder": "Select a customer",
+      "customerRequired": "Select a customer.",
+      "editTitle": "Edit project",
+      "githubRepos": "GitHub repos",
+      "githubReposDescription": "Every new issue there becomes a task in this project; closing the issue sets it to done. Separate several with commas.",
+      "githubReposInvalid": "Please enter them as \"organization/repo\", at most 20.",
+      "githubReposPlaceholder": "e.g. acme/website",
+      "name": "Name",
+      "namePlaceholder": "e.g. Website relaunch",
+      "nameRequired": "Enter a name.",
+      "nameTooLong": "The name can be at most {{max}} characters long.",
+      "owners": "Responsible",
+      "ownersDescription": "One or more people.",
+      "rate": "Hourly rate",
+      "rateDescription": "In euros per hour. Leave empty to use the customer's rate.",
+      "rateDescriptionWithDefault": "In euros per hour. Leave empty to use the customer's rate ({{amount}}).",
+      "rateInvalid": "Enter an amount like 95,00.",
+      "rateOutOfRange": "The hourly rate must be between 0 and {{max}}.",
+      "ratePlaceholder": "Customer's rate"
+    },
+    "loadError": "The projects couldn't be loaded.",
+    "loadOneError": "The project couldn't be loaded.",
+    "new": "New project",
+    "noBudget": "No budget",
+    "noCustomers": {
+      "action": "Go to customers",
+      "description": "Every project belongs to a customer. Create a customer first.",
+      "title": "No customers yet"
+    },
+    "noRate": "No rate",
+    "notes": {
+      "add": "New note",
+      "archive": "Archive “{{title}}”",
+      "archived": "Note archived",
+      "archiveShort": "Archive",
+      "body": "Text of “{{title}}”",
+      "empty": "No notes yet. Add the first with “New note”.",
+      "fold": "Fold “{{title}}”",
+      "hint": "Links to documents (e.g. Google Drive), contacts and agreements for the project.",
+      "moved": "Moved over",
+      "pin": "Pin “{{title}}” to the top",
+      "pinShort": "Pin to the top",
+      "placeholder": "Text and links … Pasted addresses become links.",
+      "title": "Note title",
+      "unfold": "Unfold “{{title}}”",
+      "unpin": "Unpin “{{title}}”",
+      "unpinShort": "Unpin",
+      "untitled": "Untitled"
+    },
+    "notFound": "This project doesn't exist.",
+    "owners": {
+      "change": "Change responsible people",
+      "set": "Set responsible people"
+    },
+    "rateFromCustomer": "Inherited from the customer",
+    "ratePerHour": "{{amount}}/h",
+    "showArchived": "Show archived",
+    "signal": "Budget: {{text}}",
+    "status": {
+      "archived": "Archived"
+    },
+    "subtitle": "All projects, sorted by customer.",
+    "title": "Projects",
+    "toast": {
+      "archived": "{{name}} was archived.",
+      "created": "{{name}} was created.",
+      "restored": "{{name}} was restored.",
+      "updated": "{{name}} was saved."
+    },
+    "usage": {
+      "forecast": "{{forecast}} expected",
+      "left": "{{left}} left",
+      "leftMonth": "{{left}} left in {{month}}",
+      "over": "over by {{over}}",
+      "overMonth": "over by {{over}} in {{month}}",
+      "runsOut": "lasts until about {{date}}",
+      "withDetail": "{{main}}, {{detail}}"
+    },
+    "views": {
+      "board": "Board",
+      "chat": "Chat",
+      "files": "Files",
+      "gantt": "Gantt",
+      "list": "List",
+      "notes": "Notes"
+    }
+  },
+  "rates": {
+    "apply": {
+      "affects_one": "{{count}} entry, {{duration}}",
+      "affects_other": "{{count}} entries, {{duration}}",
+      "confirm": "Apply",
+      "descriptionCustomer": "{{rate}} applies to new time for {{name}} from now on (in projects without their own rate). Should earlier time get it too?",
+      "descriptionProject": "{{rate}} applies to new time in the project {{name}} from now on. Should earlier time get it too?",
+      "done_one": "Rate applied to {{count}} entry ({{duration}}).",
+      "done_other": "Rate applied to {{count}} entries ({{duration}}).",
+      "later": "Not now",
+      "locked_one": "{{count}} entry in an invoiced month stays as it is.",
+      "locked_other": "{{count}} entries in invoiced months stay as they are.",
+      "none": "No, only new time",
+      "nothing": "None affected",
+      "open": "All time in months not invoiced yet",
+      "title": "Hourly rate for earlier time?",
+      "unrated": "Only time without an hourly rate"
+    }
+  },
+  "reports": {
+    "accuracy": {
+      "description": "Done tasks with an estimate that were finished in this period: the time logged on each task divided by its estimate. The median is the middle value: half of the tasks are above it, half below.",
+      "empty": {
+        "description": "No task with an estimate was done in this period. Change the period or the filters.",
+        "title": "No done tasks with an estimate"
+      },
+      "median": "Median",
+      "noAssignees": "None of these tasks is assigned to anyone.",
+      "summary_one": "Done tasks take {{factor}} as long as estimated (median of {{count}} task)",
+      "summary_other": "Done tasks take {{factor}} as long as estimated (median of {{count}} tasks)",
+      "tasks": "Tasks",
+      "title": "Estimate accuracy",
+      "unlogged_one": "{{count}} of them without logged time (counts as 0,0×)",
+      "unlogged_other": "{{count}} of them without logged time (count as 0,0×)",
+      "unloggedShort_one": "{{count}} without time",
+      "unloggedShort_other": "{{count}} without time"
+    },
+    "billable": "Billable",
+    "budget": "Budget",
+    "budgetUsed": "{{used}} of {{budget}}",
+    "budgetUsedMonth": "{{used}} of {{budget}} ({{month}})",
+    "byProject": "Hours per project",
+    "csv": {
+      "amount": "Amount (EUR)",
+      "billable": "Billable",
+      "customer": "Customer",
+      "date": "Date",
+      "fileName": "time",
+      "hours": "Hours",
+      "no": "No",
+      "note": "Note",
+      "person": "Person",
+      "project": "Project",
+      "rate": "Hourly rate (EUR)",
+      "task": "Task",
+      "title": "Title",
+      "yes": "Yes"
+    },
+    "customer": "Customer",
+    "empty": {
+      "description": "Change the period or the filters.",
+      "title": "No time in this period"
+    },
+    "estimate": "Estimate",
+    "estimateChart": {
+      "description": "All logged hours against the estimate, for every active project with an estimate. The range and person filters don't apply here.",
+      "logged": "Logged",
+      "open": "Open until the estimate",
+      "over": "Over the estimate",
+      "title": "Estimate per project",
+      "tooltipTitle": "{{name}} · estimated {{estimate}}"
+    },
+    "estimateUsed": "{{used}} of {{estimate}}",
+    "exportMenu": {
+      "all": "All time",
+      "billable": "Billable time only",
+      "button": "Export",
+      "csv": "CSV",
+      "hoursReport": "Hours report (PDF)",
+      "nonBillable": "Non-billable time only",
+      "pickCustomer": "Pick a customer first for the hours report."
+    },
+    "filters": {
+      "allCategories": "All categories",
+      "allCustomers": "All customers",
+      "allPeople": "Everyone",
+      "allProjects": "All projects",
+      "category": "Category",
+      "customer": "Customer",
+      "from": "From",
+      "person": "Person",
+      "project": "Project",
+      "range": "Period",
+      "to": "To"
+    },
+    "hours": "Hours",
+    "hoursReport": {
+      "amount": "Amount",
+      "billableHours": "of which billable",
+      "createdAt": "Created {{date}}",
+      "date": "Date",
+      "hours": "Hours",
+      "netAmount": "Amount (net)",
+      "noRate": "no hourly rate",
+      "notBillable": "not billable",
+      "note": "Activity",
+      "noTime": "No time was logged in this period.",
+      "page": "Page {{page}} of {{total}}",
+      "period": "{{from}} – {{to}}",
+      "person": "Person",
+      "projectTotal": "Total {{name}} (project)",
+      "taskTotal": "Total",
+      "title": "Hours report",
+      "totalHours": "Total hours",
+      "unrated": "{{hours}} h billable but without an hourly rate: not included in the amount."
+    },
+    "kpi": {
+      "billable": "Billable hours",
+      "billableShare": "Billable share",
+      "total": "Total hours",
+      "value": "Billable value"
+    },
+    "loadError": "Couldn't load the report.",
+    "marginIncomplete": "Incomplete margin",
+    "marginUnrated": "{{duration}} billable but without an hourly rate",
+    "noBudget": "no budget",
+    "noEstimate": "no estimate",
+    "nonBillable": "Not billable",
+    "nonBillableEstimates": {
+      "description": "How much of the estimated work is on tasks that aren't billed, for each active project with such estimates. The date range and person filter don't apply here.",
+      "estimate": "Estimated",
+      "nonBillable": "Non-billable",
+      "share": "Share",
+      "title": "Planned non-billable work",
+      "total": "All projects"
+    },
+    "overBudget": "Over budget",
+    "overEstimate": "Over estimate",
+    "paused": {
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "description": "Paused tasks, the longest paused first. The range and person filters don't apply here.",
+      "since": "Paused since",
+      "task": "Task",
+      "title": "Paused"
+    },
+    "person": "Person",
+    "project": "Project",
+    "range": {
+      "custom": "Custom range",
+      "last_month": "Last month",
+      "last_week": "Last week",
+      "this_month": "This month",
+      "this_week": "This week",
+      "this_year": "This year"
+    },
+    "subtitle": "Time logged from {{from}} to {{to}}",
+    "tabs": {
+      "customers": "Customers",
+      "people": "People per week",
+      "projects": "Projects",
+      "tasks": "Tasks"
+    },
+    "task": "Task",
+    "tasks": {
+      "lastWorked": "Last worked",
+      "people": "People",
+      "personHours": "{{name}}: {{duration}}",
+      "showAll": "Show all {{total}} tasks"
+    },
+    "title": "Reports",
+    "unrated": "+ {{duration}} without an hourly rate",
+    "unratedHint": "Billable time that had no hourly rate when it was logged. It is missing from the value.",
+    "value": "Value"
+  },
+  "save": {
+    "saved": "Saved",
+    "saving": "Saving …"
+  },
+  "schedule": {
+    "delete": "Delete this version",
+    "description": "Hours per weekday. A change applies from its date; earlier weeks stay as they were.",
+    "edit": "Edit {{name}}'s working hours",
+    "form": {
+      "dateRequired": "Pick when they start.",
+      "hoursInvalid": "Enter the hours per day like 8, 7:30 or 4,5 (at most 24).",
+      "replaces": "Replaces the hours from this day on.",
+      "save": "Save working hours",
+      "title": "New working hours",
+      "validFrom": "Valid from"
+    },
+    "heading": "Working hours",
+    "none": "No working hours set yet.",
+    "notSet": "No working hours set yet",
+    "since": "Valid since",
+    "title": "{{name}}'s working hours",
+    "toast": {
+      "created": "Working hours saved.",
+      "deleted": "Version deleted."
+    },
+    "validFrom": "from {{date}}",
+    "week": "Week"
+  },
+  "search": {
+    "actions": {
+      "log": "Log time …",
+      "newTask": "New task …"
+    },
+    "button": "Search …",
+    "createTask": "Create “{{title}}” in {{project}}",
+    "description": "Find tasks, projects and customers, or start an action.",
+    "empty": "Nothing found.",
+    "filters": {
+      "active": "(active)",
+      "mine": "Assigned to me"
+    },
+    "groups": {
+      "actions": "Actions",
+      "customers": "Customers",
+      "filters": "Filters",
+      "myOpenTasks": "Your open tasks",
+      "projects": "Projects",
+      "tasks": "Tasks"
+    },
+    "inComment": "In a comment",
+    "inDescription": "In the description",
+    "loading": "Searching …",
+    "placeholders": {
+      "log": "Find a task to log time on …",
+      "newTask": "Find the project for the new task …",
+      "newTaskTitle": "Title of the new task in {{project}} …",
+      "root": "Search or pick an action …",
+      "timer": "Find a task for the timer …"
+    },
+    "timerStarted": "Timer running on {{key}}.",
+    "title": "Search and commands",
+    "typeToSearch": "Type at least two characters."
+  },
+  "shortcuts": {
+    "groups": {
+      "everywhere": "Everywhere",
+      "lists": "In task lists",
+      "taskPage": "On a task"
+    },
+    "items": {
+      "assignees": "Assign people",
+      "clearSelection": "Clear selection",
+      "description": "Edit description",
+      "dueDate": "Set due date",
+      "log": "Log time",
+      "move": "Next / previous row",
+      "newTask": "New task",
+      "open": "Open task",
+      "overview": "This overview",
+      "search": "Search",
+      "select": "Select row",
+      "status": "Change status",
+      "taskTimer": "Start or stop the timer",
+      "timer": "Start a timer"
+    },
+    "keys": {
+      "ctrl": "Ctrl",
+      "enter": "Enter",
+      "esc": "Esc"
+    },
+    "menu": {
+      "label": "Keyboard shortcuts",
+      "off": "Off",
+      "on": "On",
+      "overview": "Show overview"
+    },
+    "off": "Keyboard shortcuts are off. Turn them on in the user menu under “Keyboard shortcuts”.",
+    "on": "Single keys run actions, except while you type in a field.",
+    "title": "Keyboard shortcuts"
+  },
+  "table": {
+    "sort": "Sort"
+  },
+  "tasks": {
+    "actions": {
+      "archive": "Archive",
+      "archiveTask": "Archive “{{title}}”",
+      "archiveTaskWithSubtasks": "Archive “{{title}}” with its subtasks",
+      "archiveWithSubtasks": "Archive with subtasks",
+      "restore": "Restore"
+    },
+    "addSubtask": "Add subtask to “{{title}}”",
+    "archiveConfirm": {
+      "description": "“{{title}}” disappears from the lists. Logged time and history stay, and you can restore the task at any time.",
+      "descriptionWithSubtasks": "“{{title}}” and its subtasks disappear from the lists. Logged time and history stay, and you can restore them at any time.",
+      "title": "Archive task?"
+    },
+    "archived": "Archived",
+    "assignedTo": "Assigned to {{names}}",
+    "assigneePlaceholder": "Assign people",
+    "billable": {
+      "inherit": "Like the project ({{value}})",
+      "no": "Not billable",
+      "yes": "Billable"
+    },
+    "board": {
+      "cancelled": "{{key}} was not moved.",
+      "dropped": "{{key}} is now in {{column}}.",
+      "hideClosed": "Hide closed",
+      "instructions": "Press space to pick up, arrow keys to move, space to drop, escape to cancel.",
+      "over": "{{key}} over {{column}}.",
+      "pickedUp": "Picked up {{key}}.",
+      "showClosed": "Show closed"
+    },
+    "bulk": {
+      "addPerson": "Add person",
+      "billableInherit": "Like the project",
+      "changed_one": "{{count}} task changed.",
+      "changed_other": "{{count}} tasks changed.",
+      "clear": "Clear selection",
+      "clearDue": "No due date",
+      "label": "Change selected tasks",
+      "limit": "At most {{max}} tasks at once",
+      "removePerson": "Remove person",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "selectGroup": "Select all in “{{group}}”",
+      "selectTask": "Select “{{title}}”"
+    },
+    "changeAssignees": "Change assignees",
+    "clearDate": "Clear {{label}}",
+    "collapseSubtasks": "Hide subtasks of “{{title}}”",
+    "columns": {
+      "estimate": "Estimate",
+      "time": "Time"
+    },
+    "createdAt": "Created {{date}}",
+    "dependencies": {
+      "add": "Add blocker",
+      "blocked": "Blocked",
+      "blockedBy": "Blocked by",
+      "blockedByKeys": "Blocked by {{keys}}",
+      "blocks": "Blocks",
+      "heading": "Dependencies",
+      "pickPlaceholder": "Search a task in this project …",
+      "remove": "Remove {{key}} as a blocker"
+    },
+    "descriptionPlaceholder": "What is this about?",
+    "dueSoon": "Due soon",
+    "empty": {
+      "description": "Type a title below and press Enter.",
+      "title": "No tasks yet"
+    },
+    "estimate": {
+      "belowSubtasks": "The subtasks already add up to {{value}}. The estimate has to be at least that.",
+      "change": "Change estimate",
+      "fromSubtasks": "No own estimate: {{subtasks}} from the subtasks",
+      "invalid": "Enter a duration, e.g. 4, 1:30 or 45m.",
+      "over": "Over estimate",
+      "overBy": "{{value}} over the estimate",
+      "parentLeft": "{{value}} of the parent task still free",
+      "parentOver": "Subtasks {{value}} over the parent task",
+      "placeholder": "e.g. 4, 1:30 or 45m",
+      "remaining": "{{value}} left",
+      "splitOverEstimate": "{{subtasks}} in subtasks, {{over}} over the estimate",
+      "splitToSubtasks": "{{subtasks}} in subtasks, {{rest}} free",
+      "tooLarge": "That's too much for one task.",
+      "usage": "{{logged}} of {{estimate}} logged"
+    },
+    "estimateConfirm": {
+      "change": "From {{from}} to {{to}}",
+      "cleared": "Removes {{from}}",
+      "description": "The estimate of “{{title}}” is usually the effort we calculated and sold. Changing it also changes the analysis of how profitable the project is.",
+      "title": "Change the estimate?"
+    },
+    "expandSubtasks": "Show subtasks of “{{title}}”",
+    "fields": {
+      "assignees": "Assignees",
+      "billable": "Billable",
+      "category": "Category",
+      "description": "Description",
+      "due": "Due",
+      "estimate": "Estimate",
+      "project": "Project",
+      "repeat": "Repeat",
+      "start": "Start",
+      "status": "Status",
+      "subtasks": "Subtasks",
+      "title": "Title"
+    },
+    "filters": {
+      "allStatuses": "Any status",
+      "anyCustomer": "All customers",
+      "anyDue": "Any date",
+      "anyone": "Everyone",
+      "anyProject": "All projects",
+      "assignedTo": "Assigned to {{name}}",
+      "assignee": "Filter by person",
+      "button": "Filters",
+      "customer": "Customer",
+      "due": "Filter by due date",
+      "me": "Assigned to me",
+      "open": "Open",
+      "overdue": "Overdue",
+      "project": "Project",
+      "recent": "New for me (7 days)",
+      "remove": "Remove filter: {{name}}",
+      "reset": "Reset filters",
+      "status": "Filter by status",
+      "today": "Due today",
+      "week": "Due this week"
+    },
+    "finishedSubtasks": {
+      "hide": "Hide finished",
+      "show_one": "Show {{count}} finished subtask",
+      "show_other": "Show {{count}} finished subtasks"
+    },
+    "gantt": {
+      "absence": {
+        "entry": "{{name}}: {{kind}} {{dates}}",
+        "hours": "{{name}}: {{kind}} {{dates}}, {{times}}",
+        "mostDays": "{{name}} is away for more than half the working days",
+        "onDue": "{{name}} is away on the due date",
+        "onDueAndMostDays": "{{name}} is away on the due date and for more than half the working days",
+        "some": "{{name}} is away on some days",
+        "someHours_one": "{{name}}: {{kind}} {{dates}}, {{count}} day only for some hours",
+        "someHours_other": "{{name}}: {{kind}} {{dates}}, {{count}} days only for some hours"
+      },
+      "allClosed": "All tasks are closed",
+      "barLabel": "{{key}} {{title}}, {{dates}}",
+      "beyondTimeline": "{{date}} is beyond the timeline: open the task",
+      "blocked": "blocked",
+      "cancelled": "Change to {{key}} discarded.",
+      "changed": "{{key}}: {{dates}}",
+      "clearDates": "Remove dates",
+      "cleared": "Removed the dates of {{key}}.",
+      "dragHint": "Drag across a row to set start and due dates",
+      "dueOn": "Due {{date}}",
+      "empty": "Add tasks in the list and give them start and due dates.",
+      "fromSubtasks": "{{dates}} (from the subtasks)",
+      "keyboardHint": "Arrow keys move the task by a day, with Shift its due date, with Alt its start date. Enter opens the task, Escape undoes changes that aren't saved yet. Delete removes the dates.",
+      "legend": {
+        "done": "Done",
+        "inProgress": "In progress, with progress",
+        "label": "Legend",
+        "milestone": "Milestone",
+        "notStarted": "Not started",
+        "overdue": "Overdue",
+        "today": "Today"
+      },
+      "link": {
+        "added": "{{blocker}} now blocks {{task}}.",
+        "blocks": "blocks",
+        "label": "{{blocker}} blocks {{task}}",
+        "late": "{{task}} starts before {{blocker}} is due.",
+        "lateLabel": "{{blocker}} blocks {{task}}, {{task}} starts too early",
+        "links": "Dependencies",
+        "remove": "Remove dependency",
+        "removed": "{{blocker}} no longer blocks {{task}}.",
+        "startedBefore_one": "{{keys}} starts before this is due",
+        "startedBefore_other": "{{keys}} start before this is due",
+        "startsBefore_one": "Starts before {{keys}} is due",
+        "startsBefore_other": "Starts before {{keys}} are due",
+        "title": "Dependency"
+      },
+      "logged": "{{logged}} logged",
+      "milestone": "Milestone",
+      "month": "Months",
+      "noDates": "No dates",
+      "overdueDays_one": "{{count}} day late",
+      "overdueDays_other": "{{count}} days late",
+      "scrollTo": "Scroll to {{date}}",
+      "showClosed": "Show closed",
+      "startsOn": "Starts {{date}}",
+      "taskColumn": "Task",
+      "today": "Today",
+      "weekOf": "Week {{number}} · {{date}}",
+      "weekZoom": "Weeks",
+      "zoom": "Scale"
+    },
+    "groups": {
+      "finished": "Done or closed",
+      "inProgress": "In progress",
+      "new": "New for me (7 days)",
+      "notStarted": "Not started",
+      "paused": "Paused",
+      "soon": "Due soon"
+    },
+    "jourFixe": {
+      "description": "Offered when booking a jour fixe.",
+      "label": "Jour fixe"
+    },
+    "loadError": "The tasks couldn't be loaded.",
+    "loadOneError": "The task couldn't be loaded.",
+    "moreAssignees_one": "+{{count}}",
+    "moreAssignees_other": "+{{count}}",
+    "move": {
+      "action": "Move",
+      "description": "Under another task, as a task of its own or into another project.",
+      "hasSubtasks": "Has subtasks, so it stays a task of its own.",
+      "moved": "Moved: {{key}}",
+      "noParents": "No task found",
+      "noProjects": "No project found",
+      "otherProject": "In another project the task gets a new key; the old one is gone. Subtasks go along. \"Blocked by\" links to tasks that stay here are removed.",
+      "parent": "Parent task",
+      "project": "Project",
+      "projectPlaceholder": "Search projects …",
+      "repeats": "Repeats, so it stays a task of its own.",
+      "title": "Move task",
+      "topLevel": "None (a task of its own)"
+    },
+    "noDate": "No date",
+    "noMatches": {
+      "description": "Try other filters or reset them.",
+      "title": "No matching tasks"
+    },
+    "notFound": "This task doesn't exist.",
+    "noUsersFound": "Nobody found.",
+    "overdue": "overdue",
+    "quickAdd": "New task",
+    "quickAddSubtask": "New subtask",
+    "repeat": {
+      "continuedIn": "Continued in",
+      "monthly": "Monthly",
+      "monthlyLabel": "Repeats monthly",
+      "monthlyNext": "Due at the end of each month · the next one appears on {{date}}.",
+      "never": "Never",
+      "weekly": "Weekly",
+      "weeklyLabel": "Repeats weekly",
+      "weeklyNext": "Due each Sunday (end of the week) · the next one appears on {{date}}."
+    },
+    "searchPeople": "Search people …",
+    "status": {
+      "closed": "Closed",
+      "done": "Done",
+      "in_progress": "In progress",
+      "not_started": "Not started",
+      "paused": "Paused"
+    },
+    "statusOf": "Status: {{status}}",
+    "subtasksDone": "{{done}} of {{total}} subtasks done",
+    "toast": {
+      "archived": "“{{title}}” was archived.",
+      "restored": "“{{title}}” was restored."
+    },
+    "unassigned": "Unassigned"
+  },
+  "team": {
+    "dayOff": "Weekend or public holiday",
+    "month": "Month",
+    "nextMonth": "Next month",
+    "nextWeek": "Next week",
+    "person": "Person",
+    "previousMonth": "Previous month",
+    "previousWeek": "Previous week",
+    "subtitle": "Who is out when, and everyone's working hours.",
+    "thisMonth": "This month",
+    "thisWeek": "This week",
+    "title": "Team calendar",
+    "view": "View",
+    "week": {
+      "add": "Add an absence on {{date}}",
+      "allDay": "all day",
+      "label": "Week",
+      "target": "Target {{hours}}"
+    },
+    "weekLabel": "CW {{number}} · {{from}} – {{to}}"
+  },
+  "templates": {
+    "badge": "Template",
+    "empty": {
+      "description": "Create a template and add tasks as in a project. Then create new projects from it.",
+      "title": "No templates yet"
+    },
+    "form": {
+      "createTitle": "New template",
+      "editTitle": "Edit template"
+    },
+    "fromTemplate": {
+      "action": "From template",
+      "description": "Copies the tasks with subtasks, descriptions and estimates, without assignees.",
+      "required": "Choose a template.",
+      "template": "Template",
+      "templatePlaceholder": "Choose a template",
+      "title": "Project from template"
+    },
+    "new": "New template",
+    "projects": "Projects",
+    "saveAs": {
+      "action": "Save as template",
+      "existing": "Existing template",
+      "name": "Template name",
+      "new": "New template",
+      "projectDescription": "Creates a new template with copies of all tasks and subtasks (dates kept; no assignees, time or comments). The project stays as it is.",
+      "saved": "Saved in the template “{{name}}”.",
+      "target": "Where to",
+      "taskDescription": "Copies the task with its subtasks to the end of a template (dates kept; no assignees, time or comments).",
+      "title": "Save as template"
+    },
+    "start": "Start",
+    "startDescription": "Dates keep their distance from the start. Without a start, the copies have no dates.",
+    "subtitle": "Templates for recurring kinds of projects, with their tasks and subtasks.",
+    "switch": "Projects or templates",
+    "taskFromTemplate": {
+      "created": "“{{title}}” was created.",
+      "createdMany_one": "{{count}} task was created.",
+      "createdMany_other": "{{count}} tasks were created.",
+      "description": "Copies a template's tasks with their subtasks to the end of the list.",
+      "oneTask": "One task",
+      "open": "Open",
+      "placeholder": "Search a template's task …",
+      "required": "Choose a task.",
+      "scope": "What to copy",
+      "task": "Task",
+      "title": "Tasks from a template",
+      "wholeDescription": "All of the template's tasks, in their order.",
+      "wholeTemplate": "Whole template"
+    },
+    "templates": "Templates",
+    "use": "Create a project from the template"
+  },
+  "time": {
+    "actions": {
+      "menu": "Actions for this entry"
+    },
+    "allEntriesTitle": "Time on {{key}}",
+    "billable": {
+      "inherit": "Same as the task",
+      "no": "Not billable",
+      "yes": "Billable"
+    },
+    "elapsed": "Elapsed time",
+    "fields": {
+      "actions": "Actions",
+      "billable": "Billing",
+      "date": "Date",
+      "duration": "Duration",
+      "note": "Note",
+      "task": "Task",
+      "user": "Person"
+    },
+    "form": {
+      "billable": "Billing",
+      "createTitle": "Log time",
+      "date": "Date",
+      "dateRequired": "Pick a date.",
+      "duration": "Duration",
+      "durationDescription": "1:30, 1,5 (hours) or 45m",
+      "durationInvalid": "That's not a valid duration.",
+      "durationOutOfRange": "The duration must be between 0:01 and {{max}}.",
+      "durationPlaceholder": "e.g. 1:30",
+      "durationRequired": "Enter a duration.",
+      "editTitle": "Edit entry",
+      "note": "Note",
+      "notePlaceholder": "What did you work on?",
+      "noteTooLong": "At most {{max}} characters.",
+      "submitCreate": "Log",
+      "task": "Task",
+      "taskRequired": "Pick a task."
+    },
+    "loadError": "Couldn't load the time entries.",
+    "logTime": "Log time",
+    "noEntriesOnTask": "No time logged on this task yet.",
+    "noTasksFound": "No open task found.",
+    "picker": {
+      "current": "Currently chosen",
+      "onlyMine": "Only tasks assigned to me",
+      "recent": "Recently booked"
+    },
+    "quick": {
+      "description": "Logged for you, today.",
+      "duration": "Duration",
+      "logged": "{{logged}} logged",
+      "submit": "Log",
+      "title": "Log time"
+    },
+    "running": "running",
+    "section": "Time",
+    "showAll": "Show all {{total}} entries",
+    "start": "Start timer",
+    "stop": "Stop",
+    "taskPlaceholder": "Search a task …",
+    "toast": {
+      "created": "Time logged on {{key}}.",
+      "deleted": "Entry deleted.",
+      "stopped": "Timer on {{key}} stopped.",
+      "updated": "Entry on {{key}} saved."
+    }
+  },
+  "timesheet": {
+    "dayOff": "Away",
+    "editAbsence": "Change {{absence}}",
+    "empty": "No time logged this week yet.",
+    "entries": "Entries",
+    "logOn": "Log time on {{date}}",
+    "nextWeek": "Next week",
+    "noSchedule": "No working hours set",
+    "otherProjects": "Other projects",
+    "person": "Person",
+    "previousWeek": "Previous week",
+    "subtitle": "Your week at a glance, gaps included.",
+    "team": "Whole team",
+    "thisWeek": "This week",
+    "title": "Timesheet",
+    "total": "Total",
+    "totalScheduled": "Total with working hours",
+    "week": "Week {{number}}"
+  },
+  "todayPlan": {
+    "empty": "Nothing more planned for today.",
+    "goesOn": "{{reason}} · goes on tomorrow",
+    "noSchedule": "Add your weekly hours, and kapok suggests what's up today.",
+    "reason": {
+      "dueOn": "Due on {{date}}",
+      "dueToday": "Due today",
+      "dueTomorrow": "Due tomorrow",
+      "overdue": "Overdue since {{date}}",
+      "repeat": "Next repeat, not created yet"
+    },
+    "startTimer": "Start the timer for {{key}}",
+    "summary": "{{planned}} planned · {{logged}} logged",
+    "summaryWithAppointments": "{{planned}} planned · {{appointments}} appointments · {{logged}} logged",
+    "title": "Up today",
+    "unplannable": "Can't be planned (estimate/due date missing)"
+  },
+  "userMenu": {
+    "label": "Menu for {{name}}",
+    "source": "Source code"
+  },
+  "views": {
+    "active": "Favorite: {{name}}",
+    "blocked": "Blocked",
+    "delete": "Delete “{{name}}”",
+    "empty": {
+      "description": "Star a task with the star at the top of its page, or on a project page or in My work, save the filters you need often with the star next to the filters.",
+      "title": "No favorites yet."
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "e.g. Lea open",
+      "nameRequired": "Enter a name.",
+      "nameTooLong": "At most {{max}} characters."
+    },
+    "loadError": "Your favorites couldn't be loaded.",
+    "noFilters": "No filters",
+    "rename": "Rename “{{name}}”",
+    "renameTitle": "Rename favorite",
+    "saveDescription": "Saves this list's current filters under a name. Only you see your favorites.",
+    "saveTitle": "Save as favorite",
+    "subtitle": "Your starred tasks and saved filters for projects and My work. Only you see them.",
+    "task": {
+      "add": "Add to favorites",
+      "remove": "Remove from favorites",
+      "removeNamed": "Remove “{{title}}” from favorites"
+    },
+    "tasks": "Tasks",
+    "title": "Favorites",
+    "toast": {
+      "deleted": "“{{name}}” deleted.",
+      "saved": "“{{name}}” saved.",
+      "unstarred": "“{{title}}” removed from favorites."
+    },
+    "unknownPerson": "Unknown person"
+  }
+}

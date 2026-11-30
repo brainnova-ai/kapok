@@ -1,0 +1,15 @@
+# Only what the Dockerfile copies goes into the build context (allowlist).
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/src
+!backend/migrations
+!frontend
+
+# Local build output, dependencies, caches and secrets inside those folders
+**/node_modules
+**/dist
+**/__pycache__
+**/*.tsbuildinfo
+**/.env
+**/.env.*

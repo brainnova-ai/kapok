@@ -1,0 +1,49 @@
+name: Release
+
+# Every change on main that goes into the image can be built and deployed by an operator's
+# own repository (e.g. one that adds its brand and its deployment). This only tells that
+# repository, in the same organization, which commit to take: it receives a
+# `repository_dispatch` of type `kapok-release` with the commit's SHA. Set up with the repo
+# variables RELEASE_REPO (the repository's name) and TRIGGER_APP_CLIENT_ID plus the secret
+# TRIGGER_APP_PRIVATE_KEY (a GitHub App with Contents read/write on it); skipped otherwise,
+# e.g. in forks.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/release.yml"
+
+permissions: {}
+
+# Releases go out one after the other, in the order of the pushes.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+# Actions are pinned to commit SHAs (tags can be moved); Dependabot keeps them current.
+jobs:
+  release:
+    if: vars.TRIGGER_APP_CLIENT_ID != '' && vars.RELEASE_REPO != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token to notify the release repository
+        id: trigger
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.TRIGGER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TRIGGER_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ vars.RELEASE_REPO }}
+          permission-contents: write
+      - name: Release this commit
+        env:
+          GH_TOKEN: ${{ steps.trigger.outputs.token }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository_owner }}/${{ vars.RELEASE_REPO }}
+        run: >-
+          gh api --method POST "repos/$REPO/dispatches"
+          -f event_type=kapok-release -f "client_payload[sha]=$SHA"

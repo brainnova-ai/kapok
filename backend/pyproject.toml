@@ -1,0 +1,92 @@
+[project]
+name = "kapok"
+version = "0.1.0"
+description = "kapok backend API"
+license = "AGPL-3.0-only"
+authors = [
+    { name = "kapok contributors" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.0",
+    "cryptography>=50.0.2",
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.0",
+    "google-cloud-storage>=3.17.1",
+    "holidays>=0.109",
+    "httpx2>=2.16.2",
+    "mcp>=2.3.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.15.0",
+    "pyjwt[crypto]>=2.15.1",
+    "python-multipart>=0.0.34",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "tzdata>=2026.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.1",
+    "pytest>=9.1.1",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "SIM",      # simplify
+    "C4",       # comprehensions
+    "N",        # naming
+    "ASYNC",    # async pitfalls
+    "PT",       # pytest style
+    "RUF",      # ruff-specific
+]
+
+[tool.basedpyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.14"
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+extraPaths = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+markers = [
+    "jour_fixe_tasks: new projects get their \"Jour fixe\" task, as in the app",
+    "jour_fixe_off: JOUR_FIXE is off (it's on in every other test)",
+    "fresh_app: the test gets its own app instead of the shared one (it changes the app itself)",
+]
+filterwarnings = ["error"]
+
+
+[tool.alembic]
+script_location = "%(here)s/migrations"
+prepend_sys_path = ["."]
+# Chronological, readable filenames: 2026_09_26_1030-<rev>_<slug>.py
+file_template = "%%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d%%(minute).2d-%%(rev)s_%%(slug)s"
+timezone = "UTC"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_fix"
+type = "module"
+module = "ruff"
+options = "check --fix REVISION_SCRIPT_FILENAME"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_format"
+type = "module"
+module = "ruff"
+options = "format REVISION_SCRIPT_FILENAME"

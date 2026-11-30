@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+# Uploaded files in local development (files/storage.py)
+backend/uploads/
+htmlcov/
+
+# Bun / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+*.log
+
+# Environment
+CLAUDE.local.md
+.env
+.env.*
+!.env.example
+
+# Design system source export (large; only extracted assets are committed)
+*.zip
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json

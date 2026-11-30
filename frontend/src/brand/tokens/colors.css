@@ -1,0 +1,107 @@
+/* kapok's palette (Fauli's colors), from the design system it was made with; the --bn-
+   prefix is that system's. Two lighter teal tints (05, 10) are added for hairlines and
+   quiet surfaces. An organization's brand folder (brand/types.ts) keeps these tokens. */
+:root {
+  /* Brand palette — "Vom tiefen Datenfundament bis zum leuchtenden Impuls." */
+  --bn-system-teal: #033744;
+  --bn-cipher-navy: #002432;
+  --bn-syntax-mint: #84d1bf;
+  --bn-pulse-orange: #f78837;
+  --bn-cloud-mint: #f4fcfc;
+  --bn-clear-white: #ffffff;
+  --bn-warm-white: #fffcf4;
+  /* Nova Spectrum — the grainy orange→white→teal→blue gradient image (assets/backgrounds/nova-spectrum.jpg) */
+  --bn-spectrum-orange: #e8904e;
+  --bn-spectrum-sky: #6cc3da;
+  --bn-spectrum-blue: #0b4f72;
+
+  /* Derived tints (for UI states; mixed from brand colours) */
+  --bn-teal-90: color-mix(in oklch, var(--bn-system-teal) 90%, white);
+  --bn-teal-70: color-mix(in oklch, var(--bn-system-teal) 70%, white);
+  --bn-teal-50: color-mix(in oklch, var(--bn-system-teal) 50%, white);
+  --bn-teal-30: color-mix(in oklch, var(--bn-system-teal) 30%, white);
+  --bn-teal-15: color-mix(in oklch, var(--bn-system-teal) 15%, white);
+  --bn-teal-10: color-mix(in oklch, var(--bn-system-teal) 10%, white);
+  --bn-teal-05: color-mix(in oklch, var(--bn-system-teal) 5%, white);
+  --bn-teal-08: color-mix(
+    in oklch,
+    var(--bn-system-teal) 8%,
+    var(--bn-cloud-mint)
+  );
+  --bn-mint-40: color-mix(in oklch, var(--bn-syntax-mint) 40%, white);
+  --bn-mint-20: color-mix(in oklch, var(--bn-syntax-mint) 20%, white);
+  --bn-orange-dark: color-mix(in oklch, var(--bn-pulse-orange) 82%, black);
+  --bn-orange-20: color-mix(in oklch, var(--bn-pulse-orange) 20%, white);
+  /* Intentional addition: no error colour in the styleguide — warm red derived near Pulse Orange */
+  --bn-signal-red: oklch(0.58 0.17 30);
+  --bn-signal-red-15: color-mix(in oklch, var(--bn-signal-red) 15%, white);
+
+  /* Semantic — surfaces */
+  --surface-page: var(--bn-cloud-mint);
+  --surface-card: var(--bn-clear-white);
+  --surface-sunken: var(--bn-teal-08);
+  --surface-inverse: var(--bn-system-teal);
+  --surface-inverse-deep: var(--bn-cipher-navy);
+  --surface-accent: var(--bn-syntax-mint);
+  /* Semantic — text */
+  --text-strong: var(--bn-cipher-navy);
+  --text-body: var(--bn-system-teal);
+  --text-muted: var(--bn-teal-70);
+  --text-subtle: var(--bn-teal-50);
+  --text-on-dark: var(--bn-cloud-mint);
+  --text-on-dark-muted: color-mix(
+    in oklch,
+    var(--bn-cloud-mint) 72%,
+    var(--bn-system-teal)
+  );
+  --text-on-accent: var(--bn-system-teal);
+  --text-link: var(--bn-system-teal);
+  --text-link-hover: var(--bn-orange-dark);
+  /* Semantic — borders */
+  --border-subtle: var(--bn-teal-15);
+  --border-default: var(--bn-teal-30);
+  --border-strong: var(--bn-system-teal);
+  --border-focus: var(--bn-pulse-orange);
+  /* Semantic — actions */
+  --action-primary: var(--bn-system-teal);
+  --action-primary-hover: var(--bn-cipher-navy);
+  --action-accent: var(--bn-pulse-orange);
+  --action-accent-hover: var(--bn-orange-dark);
+  /* Semantic — status */
+  --status-success: var(--bn-syntax-mint);
+  --status-success-bg: var(--bn-mint-20);
+  --status-warning: var(--bn-pulse-orange);
+  --status-warning-bg: var(--bn-orange-20);
+  --status-danger: var(--bn-signal-red);
+  --status-danger-bg: var(--bn-signal-red-15);
+  --status-info: var(--bn-system-teal);
+  --status-info-bg: var(--bn-teal-15);
+}
+
+/* App additions: project colors. Teal, orange, mint and blue are the chart project colors;
+   berry and violet extend the brand. The six pass the dataviz palette checks on white for
+   every pair (CVD dE 7.5 with labels as secondary encoding, normal vision 15.2). */
+:root {
+  --bn-accent-teal: #017e9a;
+  --bn-accent-orange: #e8904e;
+  --bn-accent-mint: #51c5ad;
+  --bn-accent-blue: #2a4a9f;
+  --bn-accent-berry: #b5487a;
+  --bn-accent-violet: #8a70d0;
+  /* Lifted to at least 3:1 on dark grounds (navy and the teal sidebar). */
+  --bn-accent-teal-lifted: #3ca0bd;
+  --bn-accent-orange-lifted: #e8904e;
+  --bn-accent-mint-lifted: #51c5ad;
+  --bn-accent-blue-lifted: #678eea;
+  --bn-accent-berry-lifted: #d76698;
+  --bn-accent-violet-lifted: #987fe0;
+  --bn-sky-20: color-mix(in oklch, var(--bn-spectrum-sky) 22%, white);
+}
+
+/* App addition: Fauli, the mascot (pixel-art sloth, design "Fauli"). Algae-green fur in
+   Syntax Mint, outlined in System Teal; the three tints below exist only for the sprite. */
+:root {
+  --bn-muted-teal: #4e727b;
+  --bn-fauli-fur-shade: #64aaa0;
+  --bn-fauli-blush: #fcd5b9;
+}

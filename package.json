@@ -1,0 +1,22 @@
+{
+  "name": "kapok",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "setup": "bun scripts/setup.ts && lefthook install",
+    "dev": "docker compose up -d --wait && concurrently --kill-others --names api,web --prefix-colors cyan,magenta \"uv --directory backend run fastapi dev src/kapok/main.py\" \"bun run --cwd frontend dev\"",
+    "switch": "bun scripts/switch-branch.ts",
+    "check": "docker compose up -d --wait && bun run check:backend && bun run check:frontend && bun run check:contract",
+    "check:backend": "cd backend && uv run ruff format --check . && uv run ruff check . && uv run basedpyright && uv run alembic upgrade head && uv run alembic check && uv run pytest",
+    "check:frontend": "cd frontend && bun run check && bun run typecheck && bun run test && bun run i18n:check && bun run build",
+    "check:contract": "cd frontend && bun run api:generate && bun run i18n:types && bun ../scripts/check-clean.ts openapi.json src/api/generated src/i18n/resources.d.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "concurrently": "^10.0.7",
+    "lefthook": "^2.2.2",
+    "playwright": "^1.65.1"
+  }
+}

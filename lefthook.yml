@@ -1,0 +1,22 @@
+# Git hooks (installed by `bun run setup`, or `bunx lefthook install`).
+# Only fast checks on staged files; tests and type checks run in `bun run check` and CI.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: ruff
+      root: backend/
+      glob: "*.py"
+      run: uv run ruff format {staged_files} && uv run ruff check --fix {staged_files}
+      stage_fixed: true
+
+    - name: biome
+      root: frontend/
+      glob: "*.{ts,tsx,js,json,css}"
+      run: bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: bun scripts/check-commit-msg.ts {1}

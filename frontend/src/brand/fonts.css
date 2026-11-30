@@ -1,0 +1,9 @@
+/* Oxygen Mono (Latin subset, OFL), for code in Markdown.
+   The UI face is Inter (@fontsource-variable/inter, imported in index.css). */
+@font-face {
+  font-family: "Oxygen Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/OxygenMono-400.woff2") format("woff2");
+}

@@ -1,0 +1,54 @@
+name: Backend
+
+# Runs only when files this workflow checks have changed (saves Actions minutes).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "docker/**"
+      - "docker-compose.yml"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "docker/**"
+      - "docker-compose.yml"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to commit SHAs (tags can be moved); Dependabot keeps them current.
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      # Read by docker-compose.yml; same Postgres image and init script as local development.
+      POSTGRES_USER: kapok
+      POSTGRES_PASSWORD: ci
+      ENV: test
+      DATABASE_URL: postgresql+psycopg://kapok:ci@localhost:5432/kapok
+      TEST_DATABASE_URL: postgresql+psycopg://kapok:ci@localhost:5432/kapok_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          working-directory: backend
+          enable-cache: true
+      - run: docker compose up -d --wait
+      - run: uv sync --locked
+        working-directory: backend
+      - name: Checks
+        working-directory: backend
+        run: |
+          uv run ruff format --check .
+          uv run ruff check .
+          uv run basedpyright
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run pytest
