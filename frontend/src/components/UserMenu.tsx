@@ -317,7 +317,7 @@ export function UserMenu() {
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuSeparator />
-            {/* The AGPL's offer of the source code to everyone using kapok. */}
+            {/* Where this installation's source code is (`SOURCE_URL`). */}
             {sourceUrl !== null && (
               <DropdownMenuItem
                 render={<a href={sourceUrl} target="_blank" rel="noreferrer" />}

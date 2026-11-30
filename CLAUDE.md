@@ -23,7 +23,7 @@ Everyday (repo root):
 - `bun run switch <branch>`: switch branches with the local DB migrated to match (down to the shared migration first, then up); use it instead of `git switch` when the branches have different migrations. It only handles a single line of migrations, so fix migration conflicts by pointing `down_revision` at the other branch's newest migration, not with `alembic merge`.
 - `bun run check`: everything CI checks (backend, frontend, generated-code drift). Run before pushing.
 
-Git hooks (lefthook): pre-commit formats/lints staged files (ruff, Biome) and re-stages them; commit-msg enforces Conventional Commits. CI: `.github/workflows/{backend,frontend,contract}.yml`, each with a `paths` filter so it only runs when its files change (docs-only pushes run nothing; update the filters when a workflow starts depending on new files; actions pinned to SHAs); Dependabot updates weekly.
+Git hooks (lefthook): pre-commit formats/lints staged files (ruff, Biome) and re-stages them; commit-msg enforces Conventional Commits. CI: `.github/workflows/{backend,frontend,contract}.yml`, each runs only when its files change: on main through a `paths` filter, on pull requests through its `changes` job, which skips the check (a skipped required check counts as passed, so docs-only pull requests can merge). Keep both lists in sync when a workflow starts depending on new files; actions pinned to SHAs; Dependabot updates weekly.
 
 Releases: on main, `release.yml` tells the operator's private repository to build and deploy that commit (only where its GitHub App is set up; forks skip it).
 
@@ -63,7 +63,7 @@ Frontend (run in `frontend/`):
 - Code is organized by feature: `src/kapok/<feature>/` with `router.py`, `schemas.py`, `models.py`, `service.py` as needed.
 - All routes live under `/api`. Config comes only from env vars (`config.py`, `.env.example`); production sets `LOG_FORMAT=json` (`logs.py`; `timing.py` logs each API request's route pattern, status and `duration_ms` as `kapok.requests`, to find slow endpoints) and `STATIC_DIR` (`frontend.py`: paths no route answers get the built frontend, app pages `index.html`).
 - `/api/health` needs no sign-in and checks the database (503 otherwise); container health checks use it.
-- `GET /api/instance` (no sign-in) tells pages this installation's sign-in domain (`GOOGLE_DOMAIN`), email sender, source code (`SOURCE_URL`, the AGPL's offer of the source, linked in the user menu) and optional features (`JOUR_FIXE`); the frontend reads it with `useInstance()` (`lib/instance.ts`) instead of hard-coding them.
+- `GET /api/instance` (no sign-in) tells pages this installation's sign-in domain (`GOOGLE_DOMAIN`), email sender, source code (`SOURCE_URL`, linked in the user menu) and optional features (`JOUR_FIXE`); the frontend reads it with `useInstance()` (`lib/instance.ts`) instead of hard-coding them.
 - Tests use `fastapi.testclient.TestClient`, which needs `httpx2` (not `httpx`).
 - Models: inherit `IdMixin` (UUIDv7) and `TimestampMixin`; plain `Mapped[datetime]` is always timestamptz (`Base.type_annotation_map`; `Mapped[uuid.UUID]` is native uuid by default, enforced by `tests/test_schema_conventions.py`); tables are plural snake_case; money is integer EUR cents (`*_cents`); archive with `archived_at` instead of deleting. Register new models in `db/models.py` so Alembic sees them.
 - Endpoints get the user via `CurrentUser` (`users/deps.py`) and the DB via `SessionDep` (`db/session.py`). Services commit, routers don't.

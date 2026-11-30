@@ -70,8 +70,8 @@ The frontend is built with kapok's own look (Fauli the sloth and the name "kapok
 
 Before pushing, `bun run check` runs everything CI runs. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). `CLAUDE.md` describes the conventions in detail.
 
-We aren't accepting outside pull requests yet, while we settle the terms for contributions; issues and ideas are welcome. Please report security issues privately, as described in [SECURITY.md](SECURITY.md).
+Issues, ideas and pull requests are welcome; for bigger changes, please open an issue first so we can talk it through. By contributing, you agree that your contribution is licensed under the MIT License, like the rest of kapok. Please report security issues privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-kapok is free software under the [GNU Affero General Public License v3.0](LICENSE) (version 3 only). If you run a changed version for others, the AGPL asks you to offer them its source code: set `SOURCE_URL` to where it is, and the user menu links there.
+kapok is free software under the [MIT License](LICENSE).
