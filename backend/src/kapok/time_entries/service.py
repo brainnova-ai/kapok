@@ -7,7 +7,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from fastapi import status
-from sqlalchemy import Select, select
+from sqlalchemy import Select, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
@@ -56,13 +56,15 @@ async def list_entries(
     *,
     user_ids: Sequence[uuid.UUID] = (),
     task_id: uuid.UUID | None = None,
+    with_subtasks: bool = False,
     project_ids: Sequence[uuid.UUID] = (),
     customer_ids: Sequence[uuid.UUID] = (),
     date_from: date | None = None,
     date_to: date | None = None,
     include_running: bool = True,
 ) -> list[TimeEntry]:
-    """Newest day first; within a day, the latest entry first."""
+    """Newest day first; within a day, the latest entry first. `with_subtasks` adds the
+    time on `task_id`'s subtasks."""
     query = (
         _select_entries()
         .join(TimeEntry.task)
@@ -72,7 +74,9 @@ async def list_entries(
     )
     if user_ids:
         query = query.where(TimeEntry.user_id.in_(user_ids))
-    if task_id is not None:
+    if task_id is not None and with_subtasks:
+        query = query.where(or_(TimeEntry.task_id == task_id, Task.parent_id == task_id))
+    elif task_id is not None:
         query = query.where(TimeEntry.task_id == task_id)
     if project_ids:
         query = query.where(Task.project_id.in_(project_ids))

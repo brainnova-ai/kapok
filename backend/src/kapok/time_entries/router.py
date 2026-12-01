@@ -25,17 +25,20 @@ async def list_time_entries(
     _user: CurrentUser,
     user_id: Annotated[list[uuid.UUID] | None, Query()] = None,
     task_id: uuid.UUID | None = None,
+    with_subtasks: bool = False,
     project_id: Annotated[list[uuid.UUID] | None, Query()] = None,
     customer_id: Annotated[list[uuid.UUID] | None, Query()] = None,
     date_from: date | None = None,
     date_to: date | None = None,
     include_running: bool = True,
 ) -> list[TimeEntryRead]:
-    """Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several."""
+    """Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+    `with_subtasks` adds the time on `task_id`'s subtasks."""
     entries = await service.list_entries(
         session,
         user_ids=user_id or (),
         task_id=task_id,
+        with_subtasks=with_subtasks,
         project_ids=project_id or (),
         customer_ids=customer_id or (),
         date_from=date_from,

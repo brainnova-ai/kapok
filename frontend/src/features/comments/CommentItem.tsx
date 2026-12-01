@@ -1,4 +1,9 @@
-import { ChevronDownIcon, PencilIcon, Trash2Icon } from "lucide-react"
+import {
+  ChevronDownIcon,
+  PencilIcon,
+  ReplyIcon,
+  Trash2Icon,
+} from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -25,17 +30,21 @@ import { formatDateTime } from "@/lib/format"
 import { CommentBody } from "./CommentBody"
 import { CommentEditor } from "./CommentEditor"
 import { CommentReactions } from "./CommentReactions"
+import { ReplyQuote } from "./ReplyQuote"
 import { commentAnchor } from "./useCommentAnchor"
 import { useCommentMutations } from "./useCommentMutations"
 
-/** One comment: your own on the right, others' on the left with avatar and name.
- *  The author can edit it in place; the author and admins can delete it. */
+/** One comment: your own on the right, others' on the left with avatar and name, below
+ *  the message it answers. Anyone can reply to it; the author can edit it in place; the
+ *  author and admins can delete it. */
 export function CommentItem({
   comment,
   me,
+  onReply,
 }: {
   comment: CommentRead
   me: UserRead | undefined
+  onReply: (comment: CommentRead) => void
 }) {
   const { t } = useTranslation()
   const { editComment, deleteComment } = useCommentMutations()
@@ -88,33 +97,40 @@ export function CommentItem({
         <Bubble variant={own ? "tinted" : "muted"}>
           {/* The menu sits in the bubble's corner (shown on hover), as in messengers;
               the padding keeps short texts clear of it. */}
-          <BubbleContent className={canDelete ? "relative pr-7" : undefined}>
+          <BubbleContent className="relative pr-7">
+            {comment.reply_to !== null && (
+              <ReplyQuote quote={comment.reply_to} className="mb-1.5" />
+            )}
             <CommentBody markdown={comment.body_md} />
-            {canDelete && (
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label={t("comments.actions")}
-                      className="absolute top-1 right-1 size-6 rounded-full bg-inherit text-foreground/70 [&_svg]:size-4 opacity-0 group-hover/message:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100 [@media(hover:none)]:opacity-100"
-                    />
-                  }
-                >
-                  <ChevronDownIcon />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  // "Edit" opens an editor that takes the focus; don't hand it back here.
-                  finalFocus={false}
-                >
-                  {own && (
-                    <DropdownMenuItem onClick={() => setEditing(true)}>
-                      <PencilIcon />
-                      {t("actions.edit")}
-                    </DropdownMenuItem>
-                  )}
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={t("comments.actions")}
+                    className="absolute top-1 right-1 size-6 rounded-full bg-inherit text-foreground/70 [&_svg]:size-4 opacity-0 group-hover/message:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100 [@media(hover:none)]:opacity-100"
+                  />
+                }
+              >
+                <ChevronDownIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                // "Reply" and "Edit" put the focus in an editor; don't hand it back here.
+                finalFocus={false}
+              >
+                <DropdownMenuItem onClick={() => onReply(comment)}>
+                  <ReplyIcon />
+                  {t("comments.reply")}
+                </DropdownMenuItem>
+                {own && (
+                  <DropdownMenuItem onClick={() => setEditing(true)}>
+                    <PencilIcon />
+                    {t("actions.edit")}
+                  </DropdownMenuItem>
+                )}
+                {canDelete && (
                   <DropdownMenuItem
                     variant="destructive"
                     onClick={() => void deleteComment(comment)}
@@ -122,9 +138,9 @@ export function CommentItem({
                     <Trash2Icon />
                     {t("actions.delete")}
                   </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </BubbleContent>
         </Bubble>
         <CommentReactions comment={comment} me={me} />

@@ -39,6 +39,16 @@ export const ListCommentsResponseItem = zod.object({
   "edited_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "created_at": zod.iso.datetime({"offset":true}),
+  "reply_to": zod.union([zod.object({
+  "id": zod.uuid(),
+  "author": zod.object({
+  "id": zod.uuid(),
+  "name": zod.string(),
+  "avatar_url": zod.union([zod.string(),zod.null()])
+}).describe('A user as shown next to other data (assignees, authors).'),
+  "body_md": zod.string(),
+  "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()])
+}).describe('The message a reply answers, shown above it (deleted ones without their text).'),zod.null()]),
   "reactions": zod.array(zod.object({
   "emoji": zod.enum(['thumbs_up', 'smile', 'joy', 'pray', 'tada']).describe('The reactions a chat message can get: thumbs up, smile, tears of joy, folded hands\nand party popper (the app shows them as emoji).'),
   "user": zod.object({
@@ -61,7 +71,8 @@ export const createCommentBodyBodyMdMax = 20000;
 export const CreateCommentBody = zod.object({
   "task_id": zod.union([zod.uuid(),zod.null()]).optional(),
   "project_id": zod.union([zod.uuid(),zod.null()]).optional(),
-  "body_md": zod.string().min(createCommentBodyBodyMdMin).max(createCommentBodyBodyMdMax)
+  "body_md": zod.string().min(createCommentBodyBodyMdMin).max(createCommentBodyBodyMdMax),
+  "reply_to_id": zod.union([zod.uuid(),zod.null()]).optional()
 }).describe('Set `task_id` for a task comment, or only `project_id` for the project chat.')
 
 export const CreateCommentResponse = zod.object({
@@ -87,6 +98,16 @@ export const CreateCommentResponse = zod.object({
   "edited_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "created_at": zod.iso.datetime({"offset":true}),
+  "reply_to": zod.union([zod.object({
+  "id": zod.uuid(),
+  "author": zod.object({
+  "id": zod.uuid(),
+  "name": zod.string(),
+  "avatar_url": zod.union([zod.string(),zod.null()])
+}).describe('A user as shown next to other data (assignees, authors).'),
+  "body_md": zod.string(),
+  "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()])
+}).describe('The message a reply answers, shown above it (deleted ones without their text).'),zod.null()]),
   "reactions": zod.array(zod.object({
   "emoji": zod.enum(['thumbs_up', 'smile', 'joy', 'pray', 'tada']).describe('The reactions a chat message can get: thumbs up, smile, tears of joy, folded hands\nand party popper (the app shows them as emoji).'),
   "user": zod.object({
@@ -137,6 +158,16 @@ export const UpdateCommentResponse = zod.object({
   "edited_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "created_at": zod.iso.datetime({"offset":true}),
+  "reply_to": zod.union([zod.object({
+  "id": zod.uuid(),
+  "author": zod.object({
+  "id": zod.uuid(),
+  "name": zod.string(),
+  "avatar_url": zod.union([zod.string(),zod.null()])
+}).describe('A user as shown next to other data (assignees, authors).'),
+  "body_md": zod.string(),
+  "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()])
+}).describe('The message a reply answers, shown above it (deleted ones without their text).'),zod.null()]),
   "reactions": zod.array(zod.object({
   "emoji": zod.enum(['thumbs_up', 'smile', 'joy', 'pray', 'tada']).describe('The reactions a chat message can get: thumbs up, smile, tears of joy, folded hands\nand party popper (the app shows them as emoji).'),
   "user": zod.object({
@@ -182,6 +213,16 @@ export const SetCommentReactionResponse = zod.object({
   "edited_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "created_at": zod.iso.datetime({"offset":true}),
+  "reply_to": zod.union([zod.object({
+  "id": zod.uuid(),
+  "author": zod.object({
+  "id": zod.uuid(),
+  "name": zod.string(),
+  "avatar_url": zod.union([zod.string(),zod.null()])
+}).describe('A user as shown next to other data (assignees, authors).'),
+  "body_md": zod.string(),
+  "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()])
+}).describe('The message a reply answers, shown above it (deleted ones without their text).'),zod.null()]),
   "reactions": zod.array(zod.object({
   "emoji": zod.enum(['thumbs_up', 'smile', 'joy', 'pray', 'tada']).describe('The reactions a chat message can get: thumbs up, smile, tears of joy, folded hands\nand party popper (the app shows them as emoji).'),
   "user": zod.object({
@@ -223,6 +264,16 @@ export const DeleteCommentReactionResponse = zod.object({
   "edited_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()]),
   "created_at": zod.iso.datetime({"offset":true}),
+  "reply_to": zod.union([zod.object({
+  "id": zod.uuid(),
+  "author": zod.object({
+  "id": zod.uuid(),
+  "name": zod.string(),
+  "avatar_url": zod.union([zod.string(),zod.null()])
+}).describe('A user as shown next to other data (assignees, authors).'),
+  "body_md": zod.string(),
+  "archived_at": zod.union([zod.iso.datetime({"offset":true}),zod.null()])
+}).describe('The message a reply answers, shown above it (deleted ones without their text).'),zod.null()]),
   "reactions": zod.array(zod.object({
   "emoji": zod.enum(['thumbs_up', 'smile', 'joy', 'pray', 'tada']).describe('The reactions a chat message can get: thumbs up, smile, tears of joy, folded hands\nand party popper (the app shows them as emoji).'),
   "user": zod.object({

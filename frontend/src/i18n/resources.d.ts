@@ -326,6 +326,7 @@ export default interface Resources {
     },
     "comments": {
       "actions": "Aktionen für diesen Kommentar",
+      "cancelReply": "Antwort abbrechen",
       "edited": "(bearbeitet)",
       "empty": "Noch keine Kommentare.",
       "enterKey": "Enter",
@@ -334,15 +335,19 @@ export default interface Resources {
       "mentionSomeone": "Person erwähnen",
       "newLineHint": "neue Zeile",
       "placeholder": "Kommentar schreiben … (@ erwähnt jemanden)",
+      "quoteDeleted": "Diese Nachricht wurde gelöscht.",
       "reactions": {
         "add": "Reagieren",
         "toggle": "{{emoji}} von {{names}}"
       },
+      "reply": "Antworten",
+      "replyingTo": "Antwort an {{name}}",
       "send": "Senden",
       "sendHint": "zum Senden",
       "shiftKey": "Umschalt",
       "showHistory_one": "Verlauf anzeigen ({{count}})",
       "showHistory_other": "Verlauf anzeigen ({{count}})",
+      "showQuoted": "Zur Nachricht von {{name}} springen",
       "title": "Aktivität",
       "toast": {
         "deleted": "Kommentar gelöscht"
@@ -523,6 +528,7 @@ export default interface Resources {
       "category_not_found": "Diese Kategorie gibt es nicht mehr.",
       "comment_forbidden": "Du kannst nur deine eigenen Kommentare ändern.",
       "comment_not_found": "Diesen Kommentar gibt es nicht mehr.",
+      "comment_reply_invalid": "Auf diese Nachricht kannst du hier nicht antworten. Vielleicht wurde sie gelöscht.",
       "comment_target_invalid": "Die Aufgabe oder das Projekt für diesen Kommentar gibt es nicht.",
       "cost_rate_archived": "Dieser Satz wurde inzwischen gelöscht. Leg bei Bedarf einen neuen an.",
       "cost_rate_date_taken": "Für dieses Datum gibt es schon einen Satz.",
@@ -1383,12 +1389,28 @@ export default interface Resources {
         "tooltipTitle": "{{name}} · geschätzt {{estimate}}"
       },
       "estimateUsed": "{{used}} von {{estimate}}",
+      "exportDialog": {
+        "audience": "Für",
+        "busy": "Wird erstellt …",
+        "csv": "CSV",
+        "customer": "Kunde",
+        "customerHint": "Nur Stunden, ohne Stundensätze und Beträge.",
+        "format": "Dateiart",
+        "included": "Enthaltene Zeit",
+        "internal": "Intern",
+        "internalHint": "Mit Stundensätzen und Beträgen.",
+        "pdf": "Stundenbericht (PDF)",
+        "period": "Zeitraum",
+        "periodHint": "Leer gelassen: alle Zeiten.",
+        "reportDescription": "Die Zeiten vom {{from}} bis {{to}}, mit den Filtern dieser Seite.",
+        "submit": "Exportieren",
+        "taskDescription": "Die Zeiten von {{key}} und ihren Unteraufgaben.",
+        "title": "Exportieren"
+      },
       "exportMenu": {
         "all": "Alle Zeiten",
         "billable": "Nur abrechenbare Zeit",
         "button": "Exportieren",
-        "csv": "CSV",
-        "hoursReport": "Stundenbericht (PDF)",
         "nonBillable": "Nur nicht abrechenbare Zeit",
         "pickCustomer": "Für den Stundenbericht wähle zuerst einen Kunden."
       },

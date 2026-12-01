@@ -8,6 +8,7 @@
 export type ListTimeEntriesParams = {
   user_id?: string[] | null;
   task_id?: string | null;
+  with_subtasks?: boolean;
   project_id?: string[] | null;
   customer_id?: string[] | null;
   date_from?: string | null;

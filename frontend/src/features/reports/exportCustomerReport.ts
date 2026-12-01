@@ -64,12 +64,16 @@ export async function downloadCustomerReport({
   entries,
   filter,
   customerName,
+  scope = null,
+  withAmounts,
   fileName,
   labels,
 }: {
   entries: TimeEntryRead[]
   filter: BillableFilter
   customerName: string
+  scope?: string | null
+  withAmounts: boolean
   fileName: string
   labels: ReportLabels
 }): Promise<void> {
@@ -80,10 +84,16 @@ export async function downloadCustomerReport({
   const blob = await renderCustomerReport({
     report: buildCustomerReport(entries, filter),
     customerName,
-    withAmounts: filter !== "non_billable",
+    scope,
+    withAmounts: withAmounts && filter !== "non_billable",
     logo,
     labels,
   })
+  downloadBlob(blob, fileName)
+}
+
+/** Saves a file the browser made under the given name. */
+export function downloadBlob(blob: Blob, fileName: string): void {
   const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
   link.href = url

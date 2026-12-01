@@ -97,6 +97,7 @@ import {
 import { MoveTaskDialog } from "./MoveTaskDialog"
 import { RepeatField } from "./RepeatField"
 import { isOpen, StatusSelect } from "./status"
+import { TaskExportButton } from "./TaskExportButton"
 import { QuickAddTask, splitSubtasks } from "./TaskList"
 import { useTaskMutations } from "./useTaskMutations"
 
@@ -252,6 +253,13 @@ function TaskDetails({ task }: { task: TaskDetailRead }) {
               </TooltipTrigger>
               <TooltipContent>{t("tasks.move.title")}</TooltipContent>
             </Tooltip>
+          )}
+          {/* Main tasks only: their export takes in the subtasks' time. */}
+          {!task.project.is_template && task.parent === null && (
+            <TaskExportButton
+              task={task}
+              className="text-muted-foreground mt-1"
+            />
           )}
           {!task.project.is_template && (
             <Tooltip>

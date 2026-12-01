@@ -162,7 +162,9 @@ export interface ReportLabels {
 export interface ReportDocumentProps {
   report: CustomerReport
   customerName: string
-  /** Leaves out the amounts (only non-billable time in the report). */
+  /** What the report covers within the customer, e.g. "WEB-12 Relaunch" for one task. */
+  scope?: string | null
+  /** Leaves out the amounts (for the customer, or only non-billable time). */
   withAmounts: boolean
   /** The organization's wordmark as a PNG data URL (react-pdf can't embed SVG files);
    *  null puts the app's name there. */
@@ -173,6 +175,7 @@ export interface ReportDocumentProps {
 function CustomerReportDocument({
   report,
   customerName,
+  scope = null,
   withAmounts,
   logo,
   labels,
@@ -188,6 +191,7 @@ function CustomerReportDocument({
           <View>
             <Text style={styles.title}>{labels.title}</Text>
             <Text style={styles.customer}>{customerName}</Text>
+            {scope !== null && <Text style={styles.meta}>{scope}</Text>}
             <Text style={styles.meta}>
               {labels.period} · {labels.included}
             </Text>

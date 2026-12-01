@@ -213,4 +213,14 @@ describe("CSV export", () => {
       '22.09.2026;Anna;ACME;Website;WEB-1;Build;"Call; ""Kickoff""";1,50;Ja;95,50;143,25',
     )
   })
+
+  it("leaves out the rate and amount for the customer", () => {
+    const csv = timeEntriesCsv([entry({})], labels, { withAmounts: false })
+    const lines = csv.split("\r\n")
+
+    expect(lines[0]).toBe(
+      `${BOM}Datum;Person;Kunde;Projekt;Aufgabe;Titel;Notiz;Stunden;Abrechenbar`,
+    )
+    expect(lines[1]).toBe("21.09.2026;Anna;ACME;Website;WEB-1;Build;;1,50;Ja")
+  })
 })

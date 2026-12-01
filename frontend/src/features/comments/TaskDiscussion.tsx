@@ -29,7 +29,7 @@ import { useTranslation } from "react-i18next"
 
 import { useListTaskActivity } from "@/api/generated/activity/activity"
 import { useListComments } from "@/api/generated/comments/comments"
-import type { ActivityRead, TaskRead } from "@/api/generated/model"
+import type { ActivityRead, CommentRead, TaskRead } from "@/api/generated/model"
 import { TaskStatus } from "@/api/generated/model"
 import { useGetMe } from "@/api/generated/users/users"
 import { Button } from "@/components/ui/button"
@@ -42,6 +42,7 @@ import { formatDateTime } from "@/lib/format"
 import { CommentEditor } from "./CommentEditor"
 import { CommentItem } from "./CommentItem"
 import { ComposerDock } from "./ComposerDock"
+import { ReplyQuote } from "./ReplyQuote"
 import { activityText, buildTimeline } from "./timeline"
 import { useCommentAnchor } from "./useCommentAnchor"
 import { useCommentMutations } from "./useCommentMutations"
@@ -55,6 +56,7 @@ export function TaskDiscussion({ task }: { task: TaskRead }) {
   const activity = useListTaskActivity(task.id)
   const me = useGetMe()
   const { createComment } = useCommentMutations()
+  const [replyTo, setReplyTo] = useState<CommentRead | null>(null)
 
   const loading = comments.isPending || activity.isPending
   const all = buildTimeline(comments.data ?? [], activity.data ?? [])
@@ -97,7 +99,12 @@ export function TaskDiscussion({ task }: { task: TaskRead }) {
         <MessageGroup className="gap-4">
           {items.map((item) =>
             item.type === "comment" ? (
-              <CommentItem key={item.id} comment={item.comment} me={me.data} />
+              <CommentItem
+                key={item.id}
+                comment={item.comment}
+                me={me.data}
+                onReply={setReplyTo}
+              />
             ) : (
               <ActivityItem key={item.id} event={item.event} />
             ),
@@ -109,11 +116,22 @@ export function TaskDiscussion({ task }: { task: TaskRead }) {
         <CommentEditor
           placeholder={t("comments.placeholder")}
           submitLabel={t("comments.send")}
+          focusKey={replyTo?.id ?? null}
+          quote={
+            replyTo && (
+              <ReplyQuote quote={replyTo} onCancel={() => setReplyTo(null)} />
+            )
+          }
           onSubmit={async (body_md) => {
             // Your own comment always comes into view, wherever you were.
             followNext(true)
-            const saved = await createComment({ task_id: task.id, body_md })
+            const saved = await createComment({
+              task_id: task.id,
+              body_md,
+              reply_to_id: replyTo?.id ?? null,
+            })
             if (!saved) followNext(false)
+            else setReplyTo(null)
             return saved !== undefined
           }}
         />

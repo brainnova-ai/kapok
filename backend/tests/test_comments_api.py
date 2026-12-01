@@ -214,3 +214,55 @@ async def test_reactions_one_per_person_like_whatsapp(
     with act_as(anna):
         await client.patch(f"/api/comments/{comment['id']}", json={"archived": True})
     assert (await client.put(url, json={"emoji": "smile"})).status_code == 404
+
+
+async def test_replies_quote_the_message_they_answer(
+    client: httpx2.AsyncClient,
+    task: Json,
+    project: Json,
+    anna: User,
+    user: User,
+    act_as: ActAs,
+) -> None:
+    # Anna writes in the project chat; the `user` fixture answers her.
+    with act_as(anna):
+        question = await post(client, project_id=project["id"], body_md="Wer macht das?")
+    reply = await post(client, project_id=project["id"], body_md="Ich!", reply_to_id=question["id"])
+
+    quote = reply["reply_to"]
+    assert (quote["id"], quote["author"]["name"], quote["body_md"]) == (
+        question["id"],
+        "Anna",
+        "Wer macht das?",
+    )
+    assert quote["archived_at"] is None
+    assert question["reply_to"] is None
+    # Anna hears about the answer, though she doesn't own the project's chat.
+    told = await notifications_of(client, act_as, anna)
+    assert [(n["kind"], n["actor"]["id"]) for n in told] == [("comment", str(user.id))]
+
+    # Deleted, the quote says so; the reply stays.
+    await client.patch(f"/api/comments/{question['id']}", json={"archived": True})
+    listed = (await client.get("/api/comments", params={"project_id": project["id"]})).json()
+    assert [c["id"] for c in listed] == [reply["id"]]
+    assert listed[0]["reply_to"]["archived_at"] is not None
+    assert listed[0]["reply_to"]["body_md"] == ""
+
+
+async def test_replies_stay_in_their_chat(
+    client: httpx2.AsyncClient, task: Json, project: Json
+) -> None:
+    in_task = await post(client, task_id=task["id"], body_md="Task")
+    in_chat = await post(client, project_id=project["id"], body_md="Chat")
+    deleted = await post(client, task_id=task["id"], body_md="Weg")
+    await client.patch(f"/api/comments/{deleted['id']}", json={"archived": True})
+
+    for body in (
+        {"project_id": project["id"], "reply_to_id": in_task["id"]},
+        {"task_id": task["id"], "reply_to_id": in_chat["id"]},
+        {"task_id": task["id"], "reply_to_id": deleted["id"]},
+        {"task_id": task["id"], "reply_to_id": str(uuid.uuid7())},
+    ):
+        response = await client.post("/api/comments", json={**body, "body_md": "Antwort"})
+        assert response.status_code == 422, body
+        assert response.json()["detail"]["code"] == "comment_reply_invalid"

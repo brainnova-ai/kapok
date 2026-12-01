@@ -4,6 +4,7 @@
  * kapok
  * OpenAPI spec version: 0.1.0
  */
+import type { CommentQuote } from './commentQuote';
 import type { CommentReactionRead } from './commentReactionRead';
 import type { ProjectRef } from './projectRef';
 import type { TaskRef } from './taskRef';
@@ -18,5 +19,6 @@ export interface CommentRead {
   edited_at: string | null;
   archived_at: string | null;
   created_at: string;
+  reply_to: CommentQuote | null;
   reactions: CommentReactionRead[];
 }
