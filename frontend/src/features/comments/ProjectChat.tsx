@@ -1,9 +1,10 @@
 import { ArrowDownIcon, MessagesSquareIcon } from "lucide-react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useStickToBottom } from "use-stick-to-bottom"
 
 import { useListComments } from "@/api/generated/comments/comments"
-import type { ProjectRead } from "@/api/generated/model"
+import type { CommentRead, ProjectRead } from "@/api/generated/model"
 import { useGetMe } from "@/api/generated/users/users"
 import { Button } from "@/components/ui/button"
 import {
@@ -18,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 import { CommentEditor } from "./CommentEditor"
 import { CommentItem } from "./CommentItem"
+import { ReplyQuote } from "./ReplyQuote"
 import { useCommentAnchor } from "./useCommentAnchor"
 import { useCommentMutations } from "./useCommentMutations"
 
@@ -27,6 +29,7 @@ export function ProjectChat({ project }: { project: ProjectRead }) {
   const comments = useListComments({ project_id: project.id })
   const me = useGetMe()
   const { createComment } = useCommentMutations()
+  const [replyTo, setReplyTo] = useState<CommentRead | null>(null)
 
   const linked = useCommentAnchor(comments.isSuccess)
   // Opens at the newest message and follows new ones, unless the reader has
@@ -52,6 +55,7 @@ export function ProjectChat({ project }: { project: ProjectRead }) {
                     key={comment.id}
                     comment={comment}
                     me={me.data}
+                    onReply={setReplyTo}
                   />
                 ))}
               </MessageGroup>
@@ -86,13 +90,23 @@ export function ProjectChat({ project }: { project: ProjectRead }) {
         <CommentEditor
           placeholder={t("comments.placeholder")}
           submitLabel={t("comments.send")}
+          focusKey={replyTo?.id ?? null}
+          quote={
+            replyTo && (
+              <ReplyQuote quote={replyTo} onCancel={() => setReplyTo(null)} />
+            )
+          }
           onSubmit={async (body_md) => {
             const saved = await createComment({
               project_id: project.id,
               body_md,
+              reply_to_id: replyTo?.id ?? null,
             })
             // Your own message always comes into view, even when scrolled up.
-            if (saved) void scrollToBottom()
+            if (saved) {
+              setReplyTo(null)
+              void scrollToBottom()
+            }
             return saved !== undefined
           }}
         />

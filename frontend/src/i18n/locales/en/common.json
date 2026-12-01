@@ -324,6 +324,7 @@
   },
   "comments": {
     "actions": "Actions for this comment",
+    "cancelReply": "Cancel reply",
     "edited": "(edited)",
     "empty": "No comments yet.",
     "enterKey": "Enter",
@@ -332,15 +333,19 @@
     "mentionSomeone": "Mention someone",
     "newLineHint": "new line",
     "placeholder": "Write a comment … (@ mentions someone)",
+    "quoteDeleted": "This message was deleted.",
     "reactions": {
       "add": "React",
       "toggle": "{{emoji}} from {{names}}"
     },
+    "reply": "Reply",
+    "replyingTo": "Replying to {{name}}",
     "send": "Send",
     "sendHint": "to send",
     "shiftKey": "Shift",
     "showHistory_one": "Show history ({{count}})",
     "showHistory_other": "Show history ({{count}})",
+    "showQuoted": "Go to {{name}}'s message",
     "title": "Activity",
     "toast": {
       "deleted": "Comment deleted"
@@ -521,6 +526,7 @@
     "category_not_found": "This category doesn't exist anymore.",
     "comment_forbidden": "You can only change your own comments.",
     "comment_not_found": "This comment no longer exists.",
+    "comment_reply_invalid": "You can't reply to this message here. It may have been deleted.",
     "comment_target_invalid": "The task or project for this comment doesn't exist.",
     "cost_rate_archived": "This rate has been deleted in the meantime. Add a new one if you need it.",
     "cost_rate_date_taken": "There's already a rate for this date.",
@@ -1381,12 +1387,28 @@
       "tooltipTitle": "{{name}} · estimated {{estimate}}"
     },
     "estimateUsed": "{{used}} of {{estimate}}",
+    "exportDialog": {
+      "audience": "For",
+      "busy": "Creating …",
+      "csv": "CSV",
+      "customer": "Customer",
+      "customerHint": "Hours only, without hourly rates and amounts.",
+      "format": "File type",
+      "included": "Included time",
+      "internal": "Internal",
+      "internalHint": "With hourly rates and amounts.",
+      "pdf": "Hours report (PDF)",
+      "period": "Period",
+      "periodHint": "Left empty: all time.",
+      "reportDescription": "The time from {{from}} to {{to}}, with this page's filters.",
+      "submit": "Export",
+      "taskDescription": "The time on {{key}} and its subtasks.",
+      "title": "Export"
+    },
     "exportMenu": {
       "all": "All time",
       "billable": "Billable time only",
       "button": "Export",
-      "csv": "CSV",
-      "hoursReport": "Hours report (PDF)",
       "nonBillable": "Non-billable time only",
       "pickCustomer": "Pick a customer first for the hours report."
     },

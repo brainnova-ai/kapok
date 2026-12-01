@@ -20,6 +20,7 @@ from kapok.users.models import User, UserRole
 NOT_FOUND = "comment_not_found"
 FORBIDDEN = "comment_forbidden"
 TARGET_INVALID = "comment_target_invalid"
+REPLY_INVALID = "comment_reply_invalid"
 
 # Tiptap's Markdown for a mention node: [@ id="<uuid>" label="Anna"]
 MENTION = re.compile(r'\[@\s[^\]]*?\bid="([0-9a-fA-F-]{36})"')
@@ -31,6 +32,7 @@ def _select_comments() -> Select[Comment]:
         joinedload(Comment.project),
         joinedload(Comment.task).joinedload(Task.project),
         joinedload(Comment.author),
+        selectinload(Comment.reply_to).joinedload(Comment.author),
         selectinload(Comment.reactions).joinedload(CommentReaction.user),
     )
 
@@ -69,20 +71,38 @@ async def create_comment(session: AsyncSession, data: CommentCreate, author: Use
     else:
         raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, TARGET_INVALID)
 
+    answered = None
+    if data.reply_to_id is not None:
+        answered = await session.get(Comment, data.reply_to_id)
+        # Only a message of the same chat, not deleted.
+        if (
+            answered is None
+            or answered.archived_at is not None
+            or answered.project_id != project_id
+            or answered.task_id != data.task_id
+        ):
+            raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, REPLY_INVALID)
+
     comment = Comment(
-        project_id=project_id, task_id=data.task_id, author_id=author.id, body_md=data.body_md
+        project_id=project_id,
+        task_id=data.task_id,
+        author_id=author.id,
+        body_md=data.body_md,
+        reply_to_id=data.reply_to_id,
     )
     session.add(comment)
     await session.flush()
     mentioned = await _mentioned_user_ids(session, data.body_md, author)
     await _notify(session, NotificationKind.MENTION, mentioned, comment, author)
     # Everyone involved in the task, or in the project's chat, hears about it, unless the
-    # mention already told them.
+    # mention already told them; so does the author of the message it answers.
     involved = (
         await notifications.involved(session, comment.task_id)
         if comment.task_id is not None
         else await notifications.chat_involved(session, project_id)
     )
+    if answered is not None:
+        involved.add(answered.author_id)
     await _notify(session, NotificationKind.COMMENT, involved - mentioned, comment, author)
     await session.commit()
     return await get_comment(session, comment.id)

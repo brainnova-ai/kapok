@@ -37,12 +37,15 @@ class Comment(IdMixin, TimestampMixin, Base):
     author_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     # Tiptap Markdown; mentions look like [@ id="<user id>" label="Anna"].
     body_md: Mapped[str] = mapped_column(Text)
+    # The message this one answers (same chat), shown as a quote above it.
+    reply_to_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("comments.id"))
     edited_at: Mapped[datetime | None]
     archived_at: Mapped[datetime | None]
 
     project: Mapped[Project] = relationship(lazy="raise_on_sql")
     task: Mapped[Task | None] = relationship(lazy="raise_on_sql")
     author: Mapped[User] = relationship(lazy="raise_on_sql")
+    reply_to: Mapped[Comment | None] = relationship(remote_side="Comment.id", lazy="raise_on_sql")
     reactions: Mapped[list[CommentReaction]] = relationship(
         lazy="raise_on_sql", order_by="CommentReaction.created_at"
     )

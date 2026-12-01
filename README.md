@@ -5,9 +5,9 @@ Project management and time tracking for small teams: customers → projects →
 ## Features
 
 - **Tasks:** statuses (Not started, In progress, Paused, Done, Closed), assignees, dates, estimates, list, board and Gantt views, saved filters.
-- **Chat:** on every task and project, with mentions, reactions, images and file attachments.
+- **Chat:** on every task and project, with mentions, replies, reactions, images and file attachments.
 - **Time:** timer and timesheet, billable per task, hourly rates per customer or project, budgets, invoiced months locked.
-- **Reports:** hours and amounts per customer, project and person, CSV export, a PDF report for customers.
+- **Reports:** hours and amounts per customer, project and person; CSV and a PDF hours report, with amounts for the team or hours only for the customer, also for a single task with its subtasks.
 - **Team:** planning and workload, absences, a team calendar.
 - **Integrations (optional):** Google sign-in, Google Calendar (out-of-office events, booking appointments as time), email notifications and a morning digest, GitHub (pull requests and issues linked to tasks), Claude through MCP.
 - Live updates, German and English, light and dark mode.

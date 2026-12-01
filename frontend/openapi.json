@@ -3446,7 +3446,7 @@
           "time-entries"
         ],
         "summary": "List Time Entries",
-        "description": "Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.",
+        "description": "Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.\n`with_subtasks` adds the time on `task_id`'s subtasks.",
         "operationId": "list_time_entries",
         "parameters": [
           {
@@ -3484,6 +3484,16 @@
                 }
               ],
               "title": "Task Id"
+            }
+          },
+          {
+            "name": "with_subtasks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "With Subtasks"
             }
           },
           {
@@ -9879,6 +9889,18 @@
             "maxLength": 20000,
             "minLength": 1,
             "title": "Body Md"
+          },
+          "reply_to_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reply To Id"
           }
         },
         "type": "object",
@@ -9887,6 +9909,43 @@
         ],
         "title": "CommentCreate",
         "description": "Set `task_id` for a task comment, or only `project_id` for the project chat."
+      },
+      "CommentQuote": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "author": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "body_md": {
+            "type": "string",
+            "title": "Body Md"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "author",
+          "body_md",
+          "archived_at"
+        ],
+        "title": "CommentQuote",
+        "description": "The message a reply answers, shown above it (deleted ones without their text)."
       },
       "CommentReactionRead": {
         "properties": {
@@ -9960,6 +10019,16 @@
             "format": "date-time",
             "title": "Created At"
           },
+          "reply_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommentQuote"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "reactions": {
             "items": {
               "$ref": "#/components/schemas/CommentReactionRead"
@@ -9978,6 +10047,7 @@
           "edited_at",
           "archived_at",
           "created_at",
+          "reply_to",
           "reactions"
         ],
         "title": "CommentRead"

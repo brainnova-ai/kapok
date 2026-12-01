@@ -1,16 +1,9 @@
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query"
 import { cn } from "cn"
-import {
-  ChartColumnIcon,
-  ChevronDownIcon,
-  FileTextIcon,
-  SheetIcon,
-} from "lucide-react"
+import { ChartColumnIcon, DownloadIcon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { toast } from "sonner"
 
-import { useApiErrorMessage } from "@/api/errors"
 import { useListCategories } from "@/api/generated/categories/categories"
 import { useListCustomers } from "@/api/generated/customers/customers"
 import type { GetTimeReportParams, TimeReport } from "@/api/generated/model"
@@ -29,15 +22,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -54,11 +38,6 @@ import {
 } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
 import { DelayedMascotLoader } from "@/features/mascot/MascotLoader"
 import { DatePicker } from "@/features/tasks/DatePicker"
 import {
@@ -68,11 +47,9 @@ import {
   formatPercent,
 } from "@/lib/format"
 
-import { timeEntriesCsv } from "./csv"
-import { BILLABLE_FILTERS, type BillableFilter } from "./customerReport"
 import { EstimateAccuracyCard } from "./EstimateAccuracyCard"
 import { EstimateChart } from "./EstimateChart"
-import { downloadCustomerReport, reportFileName } from "./exportCustomerReport"
+import { ExportDialog } from "./ExportDialog"
 import { margin, marginTone } from "./margin"
 import { NonBillableCard } from "./NonBillableCard"
 import { PausedCard } from "./PausedCard"
@@ -122,7 +99,7 @@ export function ReportsPage({
             })}
           </p>
         </div>
-        <ExportMenu search={search} />
+        <ExportButton search={search} />
       </header>
 
       <Filters search={search} onChange={onSearchChange} />
@@ -486,164 +463,41 @@ function FilterSelect({
   )
 }
 
-/** Exports the filtered entries: as CSV for invoicing, or as the hours report (PDF) to
- *  send to the customer. The report needs a customer filter; the others apply too. */
-function ExportMenu({ search }: { search: ReportSearch }) {
+/** Opens the export of the filtered entries: CSV or the hours report (PDF), for the
+ *  team or the customer. The PDF needs a customer filter; the others apply too. */
+function ExportButton({ search }: { search: ReportSearch }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const errorMessage = useApiErrorMessage()
   const customers = useListCustomers({ include_archived: true })
-  const [busy, setBusy] = useState(false)
+  const [open, setOpen] = useState(false)
   const customer = customers.data?.find((c) => c.id === search.customer)
-
-  const included: Record<BillableFilter, string> = {
-    all: t("reports.exportMenu.all"),
-    billable: t("reports.exportMenu.billable"),
-    non_billable: t("reports.exportMenu.nonBillable"),
-  }
-
-  /** Loads the filtered entries (finished ones only), then hands them on. */
-  async function exporting(
-    save: (
-      entries: Awaited<ReturnType<typeof loadEntries>>,
-      params: ReturnType<typeof toReportParams>,
-    ) => Promise<void> | void,
-  ) {
-    setBusy(true)
-    try {
-      const params = toReportParams(search)
-      await save(await loadEntries(params), params)
-    } catch (error) {
-      toast.error(errorMessage(error))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  function loadEntries(params: ReturnType<typeof toReportParams>) {
-    return queryClient.fetchQuery(
-      getListTimeEntriesQueryOptions({ ...params, include_running: false }),
-    )
-  }
-
-  function exportCsv() {
-    return exporting((entries, params) => {
-      const csv = timeEntriesCsv(entries, {
-        headers: {
-          date: t("reports.csv.date"),
-          person: t("reports.csv.person"),
-          customer: t("reports.csv.customer"),
-          project: t("reports.csv.project"),
-          task: t("reports.csv.task"),
-          title: t("reports.csv.title"),
-          note: t("reports.csv.note"),
-          hours: t("reports.csv.hours"),
-          billable: t("reports.csv.billable"),
-          rate: t("reports.csv.rate"),
-          amount: t("reports.csv.amount"),
-        },
-        yes: t("reports.csv.yes"),
-        no: t("reports.csv.no"),
-      })
-      const url = URL.createObjectURL(
-        new Blob([csv], { type: "text/csv;charset=utf-8" }),
-      )
-      const link = document.createElement("a")
-      link.href = url
-      link.download = `${t("reports.csv.fileName")}_${params.date_from}_${params.date_to}.csv`
-      link.click()
-      URL.revokeObjectURL(url)
-    })
-  }
-
-  function exportReport(filter: BillableFilter) {
-    if (!customer) return
-    const range = reportRange(search)
-    const period = t("reports.hoursReport.period", {
-      from: formatDate(range.from),
-      to: formatDate(range.to),
-    })
-    return exporting((entries) =>
-      downloadCustomerReport({
-        entries,
-        filter,
-        customerName: customer.name,
-        fileName: reportFileName(
-          t("reports.hoursReport.title"),
-          customer.name,
-          range,
-        ),
-        labels: {
-          title: t("reports.hoursReport.title"),
-          period,
-          included: included[filter],
-          createdAt: t("reports.hoursReport.createdAt", {
-            date: formatDate(new Date()),
-          }),
-          date: t("reports.hoursReport.date"),
-          person: t("reports.hoursReport.person"),
-          note: t("reports.hoursReport.note"),
-          hours: t("reports.hoursReport.hours"),
-          amount: t("reports.hoursReport.amount"),
-          taskTotal: t("reports.hoursReport.taskTotal"),
-          projectTotal: (name) =>
-            t("reports.hoursReport.projectTotal", { name }),
-          totalHours: t("reports.hoursReport.totalHours"),
-          billableHours: t("reports.hoursReport.billableHours"),
-          netAmount: t("reports.hoursReport.netAmount"),
-          notBillable: t("reports.hoursReport.notBillable"),
-          noRate: t("reports.hoursReport.noRate"),
-          unrated: (hours) => t("reports.hoursReport.unrated", { hours }),
-          noTime: t("reports.hoursReport.noTime"),
-          page: (page, total) => t("reports.hoursReport.page", { page, total }),
-        },
-      }),
-    )
-  }
+  const range = reportRange(search)
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="cta" disabled={busy} />}>
+    <>
+      <Button variant="cta" onClick={() => setOpen(true)}>
+        <DownloadIcon data-icon="inline-start" />
         {t("reports.exportMenu.button")}
-        <ChevronDownIcon data-icon="inline-end" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuItem onClick={() => void exportCsv()}>
-          <SheetIcon />
-          {t("reports.exportMenu.csv")}
-        </DropdownMenuItem>
-        {customer ? (
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <FileTextIcon />
-              {t("reports.exportMenu.hoursReport")}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              {BILLABLE_FILTERS.map((filter) => (
-                <DropdownMenuItem
-                  key={filter}
-                  onClick={() => void exportReport(filter)}
-                >
-                  {included[filter]}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        ) : (
-          // The disabled item ignores the pointer, so the wrapper gets the hover.
-          <Tooltip>
-            <TooltipTrigger render={<div />}>
-              <DropdownMenuItem disabled>
-                <FileTextIcon />
-                {t("reports.exportMenu.hoursReport")}
-              </DropdownMenuItem>
-            </TooltipTrigger>
-            <TooltipContent side="left">
-              {t("reports.exportMenu.pickCustomer")}
-            </TooltipContent>
-          </Tooltip>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Button>
+      <ExportDialog
+        open={open}
+        onOpenChange={setOpen}
+        description={t("reports.exportDialog.reportDescription", {
+          from: formatDate(range.from),
+          to: formatDate(range.to),
+        })}
+        source={{
+          customerName: customer?.name ?? null,
+          range,
+          load: () =>
+            queryClient.fetchQuery(
+              getListTimeEntriesQueryOptions({
+                ...toReportParams(search),
+                include_running: false,
+              }),
+            ),
+        }}
+      />
+    </>
   )
 }

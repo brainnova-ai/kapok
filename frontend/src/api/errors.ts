@@ -49,6 +49,7 @@ const messages = {
   comment_forbidden: (t: TFunction) => t("errors.comment_forbidden"),
   comment_not_found: (t: TFunction) => t("errors.comment_not_found"),
   comment_target_invalid: (t: TFunction) => t("errors.comment_target_invalid"),
+  comment_reply_invalid: (t: TFunction) => t("errors.comment_reply_invalid"),
   cost_rate_archived: (t: TFunction) => t("errors.cost_rate_archived"),
   cost_rate_date_taken: (t: TFunction) => t("errors.cost_rate_date_taken"),
   cost_rate_not_found: (t: TFunction) => t("errors.cost_rate_not_found"),

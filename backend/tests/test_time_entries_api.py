@@ -90,6 +90,28 @@ async def test_subtask_entries_name_the_parent(
     assert listed[0]["task"]["parent"]["key"] == "WEB-1"
 
 
+async def test_a_tasks_time_with_its_subtasks(
+    client: httpx2.AsyncClient, task: Json, project: Json
+) -> None:
+    subtask = await client.post(
+        "/api/tasks",
+        json={"project_id": project["id"], "title": "Sub", "parent_id": task["id"]},
+    )
+    other = await client.post("/api/tasks", json={"project_id": project["id"], "title": "O"})
+    own = await log(client, task, work_date="2026-09-20")
+    sub = await log(client, subtask.json(), work_date="2026-09-21")
+    await log(client, other.json())
+
+    async def ids(**params: Any) -> list[str]:
+        response = await client.get("/api/time-entries", params=params)
+        assert response.status_code == 200, response.text
+        return [entry["id"] for entry in response.json()]
+
+    assert await ids(task_id=task["id"]) == [own["id"]]
+    assert await ids(task_id=task["id"], with_subtasks=True) == [sub["id"], own["id"]]
+    assert await ids(task_id=subtask.json()["id"], with_subtasks=True) == [sub["id"]]
+
+
 async def test_later_rate_changes_keep_saved_entries(
     client: httpx2.AsyncClient, task: Json, project: Json
 ) -> None:

@@ -7,7 +7,7 @@ import {
   CornerDownLeftIcon,
   SendHorizontalIcon,
 } from "lucide-react"
-import { useRef, useState } from "react"
+import { type ReactNode, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 
 import type { UserRead } from "@/api/generated/model"
@@ -79,7 +79,13 @@ export function CommentEditor({
   placeholder,
   submitLabel,
   autoFocus = false,
+  quote,
+  focusKey = null,
 }: {
+  /** Shown above the text, e.g. the message being answered. */
+  quote?: ReactNode
+  /** Puts the cursor in the box whenever it changes to a value (e.g. on "Reply"). */
+  focusKey?: string | null
   initialValue?: string
   onSubmit: (markdown: string) => Promise<boolean>
   onCancel?: () => void
@@ -207,6 +213,10 @@ export function CommentEditor({
     onUpdate: ({ editor }) => setEmpty(editorMarkdown(editor).trim() === ""),
   })
 
+  useEffect(() => {
+    if (focusKey !== null) editor.commands.focus("end")
+  }, [focusKey, editor])
+
   async function submit() {
     const markdown = editorMarkdown(editor).trim()
     if (!markdown || sending) return
@@ -225,6 +235,11 @@ export function CommentEditor({
   return (
     <>
       <InputGroup className="h-auto flex-col">
+        {quote && (
+          <InputGroupAddon align="block-start" className="pb-0">
+            {quote}
+          </InputGroupAddon>
+        )}
         <EditorContent editor={editor} className="w-full" />
         <InputGroupAddon align="block-end">
           <InputGroupText className="text-xs font-normal">

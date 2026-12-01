@@ -41,6 +41,7 @@ export * from './categoryRead';
 export * from './categoryUpdate';
 export * from './checkAuthorizationRequestParams';
 export * from './commentCreate';
+export * from './commentQuote';
 export * from './commentReactionRead';
 export * from './commentRead';
 export * from './commentUpdate';

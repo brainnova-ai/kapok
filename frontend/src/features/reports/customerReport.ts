@@ -52,7 +52,11 @@ function add(totals: Totals, entry: TimeEntryRead): void {
   if (entry.hourly_rate_cents === null) totals.unratedHundredths += hundredths
 }
 
-function included(entry: TimeEntryRead, filter: BillableFilter): boolean {
+/** Whether a finished entry belongs in an export with this filter (running timers never). */
+export function included(
+  entry: TimeEntryRead,
+  filter: BillableFilter,
+): boolean {
   if (entry.duration_minutes === null) return false // a running timer
   if (filter === "billable") return entry.billable
   if (filter === "non_billable") return !entry.billable

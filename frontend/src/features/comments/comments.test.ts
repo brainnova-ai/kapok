@@ -36,6 +36,7 @@ function comment(fields: Partial<CommentRead>): CommentRead {
     task: null,
     author: ben,
     body_md: "Hi",
+    reply_to: null,
     edited_at: null,
     archived_at: null,
     created_at: "2026-09-26T10:00:00Z",

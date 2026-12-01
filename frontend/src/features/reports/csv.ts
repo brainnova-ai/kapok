@@ -44,12 +44,15 @@ function cell(value: string): string {
 }
 
 /** Entries as CSV the way German Excel opens it: semicolons, decimal commas, de-DE dates,
- *  and a byte order mark so umlauts survive. Running timers are left out. */
+ *  and a byte order mark so umlauts survive. Running timers are left out. Without
+ *  amounts (for the customer), the rate and amount columns are left out too. */
 export function timeEntriesCsv(
   entries: TimeEntryRead[],
   labels: CsvLabels,
+  { withAmounts = true }: { withAmounts?: boolean } = {},
 ): string {
   const { headers } = labels
+  const money = (...cells: string[]) => (withAmounts ? cells : [])
   const rows = [
     [
       headers.date,
@@ -61,8 +64,7 @@ export function timeEntriesCsv(
       headers.note,
       headers.hours,
       headers.billable,
-      headers.rate,
-      headers.amount,
+      ...money(headers.rate, headers.amount),
     ],
     ...[...entries]
       .filter((entry) => entry.duration_minutes !== null)
@@ -81,8 +83,10 @@ export function timeEntriesCsv(
         entry.note,
         formatDecimalHours(entry.duration_minutes ?? 0),
         entry.billable ? labels.yes : labels.no,
-        formatEuroInput(entry.hourly_rate_cents),
-        entry.billable ? formatEuroInput(entryAmountCents(entry)) : "",
+        ...money(
+          formatEuroInput(entry.hourly_rate_cents),
+          entry.billable ? formatEuroInput(entryAmountCents(entry)) : "",
+        ),
       ]),
   ]
   return `${BOM}${rows.map((row) => row.map(cell).join(";")).join("\r\n")}\r\n`

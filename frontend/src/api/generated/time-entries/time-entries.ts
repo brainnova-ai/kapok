@@ -102,6 +102,7 @@ export const getListTimeEntriesUrl = (params?: ListTimeEntriesParams,) => {
 
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+ * `with_subtasks` adds the time on `task_id`'s subtasks.
  * @summary List Time Entries
  */
 export const listTimeEntries = async (params?: ListTimeEntriesParams, options?: Parameters<typeof apiFetch>[1]): Promise<TimeEntryRead[]> => {
@@ -150,6 +151,7 @@ export type ListTimeEntriesQueryError = ErrorType<ErrorResponse | HTTPValidation
 
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+ * `with_subtasks` adds the time on `task_id`'s subtasks.
  * @summary List Time Entries
  */
 export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEntries>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
@@ -164,6 +166,7 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+ * `with_subtasks` adds the time on `task_id`'s subtasks.
  * @summary List Time Entries
  */
 export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEntries>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
@@ -178,6 +181,7 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+ * `with_subtasks` adds the time on `task_id`'s subtasks.
  * @summary List Time Entries
  */
 export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEntries>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
@@ -186,6 +190,7 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+ * `with_subtasks` adds the time on `task_id`'s subtasks.
  * @summary List Time Entries
  */
 export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEntries>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(

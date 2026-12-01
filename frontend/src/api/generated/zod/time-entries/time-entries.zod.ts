@@ -9,13 +9,16 @@ import * as zod from 'zod';
 
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
+ * `with_subtasks` adds the time on `task_id`'s subtasks.
  * @summary List Time Entries
  */
+export const listTimeEntriesQueryWithSubtasksDefault = false;
 export const listTimeEntriesQueryIncludeRunningDefault = true;
 
 export const ListTimeEntriesQueryParams = zod.object({
   "user_id": zod.union([zod.array(zod.uuid()),zod.null()]).optional(),
   "task_id": zod.union([zod.uuid(),zod.null()]).optional(),
+  "with_subtasks": zod.boolean().default(listTimeEntriesQueryWithSubtasksDefault),
   "project_id": zod.union([zod.array(zod.uuid()),zod.null()]).optional(),
   "customer_id": zod.union([zod.array(zod.uuid()),zod.null()]).optional(),
   "date_from": zod.union([zod.iso.date(),zod.null()]).optional(),
