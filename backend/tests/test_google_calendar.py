@@ -2,7 +2,7 @@
 
 import uuid
 from collections.abc import Generator
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from kapok.auth import google
 from kapok.capacity.models import Absence, AbsenceKind
+from kapok.dates import local_today
 from kapok.google_calendar import service
 from kapok.google_calendar.api import AccessRevokedError, Grant
 from kapok.google_calendar.models import AbsenceCalendarEvent, CalendarConnection
@@ -130,15 +131,23 @@ def test_events_for_whole_days_and_hours() -> None:
     assert "Grippe" not in str(sick)
 
 
+def day(offset: int) -> str:
+    """A day counted from a Monday at least a week ahead, so the absences of these tests
+    are always still to come (connecting only puts in the coming ones)."""
+    today = local_today()
+    monday = today + timedelta(days=7 + (7 - today.weekday()) % 7)
+    return str(monday + timedelta(days=offset))
+
+
 async def test_absences_follow_into_the_calendar(
     client: httpx2.AsyncClient, session: AsyncSession, user: User, fake: FakeGoogle
 ) -> None:
     # Not connected: nothing happens.
-    before = await absence(client, kind="vacation", start_date="2026-12-01", end_date="2026-12-01")
+    before = await absence(client, kind="vacation", start_date=day(-6), end_date=day(-6))
     assert fake.events == {}
 
     await connect(session, user)
-    # Connecting puts the coming absences in (this one is in December 2026).
+    # Connecting puts the coming absences in.
     assert len(fake.events) == 1
     stored = await session.scalar(select(CalendarConnection))
     assert stored is not None
@@ -147,17 +156,17 @@ async def test_absences_follow_into_the_calendar(
     created = await absence(
         client,
         kind="vacation",
-        start_date="2026-12-07",
-        end_date="2026-12-09",
-        partial_days=[{"date": "2026-12-09", "start": "08:00", "end": "12:00"}],
+        start_date=day(0),
+        end_date=day(2),
+        partial_days=[{"date": day(2), "start": "08:00", "end": "12:00"}],
     )
     assert len(fake.events) == 3
     shortened = await client.patch(
         f"/api/absences/{created['id']}",
-        json={"end_date": "2026-12-08", "partial_days": []},
+        json={"end_date": day(1), "partial_days": []},
     )
     assert shortened.status_code == 200
-    assert len(fake.events) == 2  # the hours of the 9th are gone
+    assert len(fake.events) == 2  # the hours of the last day are gone
     summaries = sorted(event["summary"] for event in fake.events.values())
     assert summaries == ["Urlaub", "Urlaub"]
 
@@ -172,7 +181,7 @@ async def test_a_refused_calendar_never_fails_the_absence(
 ) -> None:
     await connect(session, user)
     fake.refused = True
-    saved = await absence(client, kind="other", start_date="2026-12-14", end_date="2026-12-14")
+    saved = await absence(client, kind="other", start_date=day(7), end_date=day(7))
     assert saved["kind"] == "other"
     status = (await client.get("/api/calendar/connection")).json()
     assert (status["connected"], status["error"]) == (True, "calendar_reconnect")
@@ -181,7 +190,7 @@ async def test_a_refused_calendar_never_fails_the_absence(
 async def test_connecting_and_disconnecting(
     client: httpx2.AsyncClient, session: AsyncSession, user: User, fake: FakeGoogle
 ) -> None:
-    await absence(client, kind="vacation", start_date="2026-12-21", end_date="2026-12-23")
+    await absence(client, kind="vacation", start_date=day(14), end_date=day(16))
     start = await client.get("/api/calendar/connect", params={"next": "/timesheet"})
     assert start.status_code == 303
     to_google = urlsplit(start.headers["location"])

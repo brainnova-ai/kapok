@@ -50,8 +50,9 @@ async def read_notifications(
     task_id: uuid.UUID | None = None,
     project_id: uuid.UUID | None = None,
 ) -> None:
-    """Marks your notifications as read: all of them, those on one task (`task_id`), or
-    those in one project's own chat (`project_id`)."""
+    """Marks your notifications as read: all of them, those on one task (`task_id`; not
+    its due-date reminders), or those in one project's own chat (`project_id`). Pages
+    call it for what is open, so seeing something reads its notifications."""
     await service.read_notifications(session, user, task_id=task_id, project_id=project_id)
 
 

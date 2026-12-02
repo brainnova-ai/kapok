@@ -225,13 +225,16 @@ async def read_notifications(
     task_id: uuid.UUID | None = None,
     project_id: uuid.UUID | None = None,
 ) -> None:
-    """Marks the user's notifications as read: all, those on one task, or those in one
-    project's own chat."""
+    """Marks the user's notifications as read: all, those on one task (not its due-date
+    reminders, which stay until dealt with), or those in one project's own chat."""
     query = update(Notification).where(
         Notification.user_id == user.id, Notification.read_at.is_(None)
     )
     if task_id is not None:
-        query = query.where(Notification.task_id == task_id)
+        query = query.where(
+            Notification.task_id == task_id,
+            Notification.kind.not_in(REMINDERS),
+        )
     elif project_id is not None:
         query = query.where(
             Notification.project_id == project_id,
