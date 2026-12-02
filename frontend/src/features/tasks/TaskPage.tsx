@@ -67,6 +67,7 @@ import { TaskDiscussion } from "@/features/comments/TaskDiscussion"
 import { NotFoundPage } from "@/features/errors/NotFoundPage"
 import { TaskFiles } from "@/features/files/TaskFiles"
 import { GithubLinks } from "@/features/github/GithubLinks"
+import { useReadWhileViewing } from "@/features/notifications/useNotifications"
 import { ProjectDot } from "@/features/projects/color"
 import { SaveAsTemplateDialog } from "@/features/projects/SaveAsTemplateDialog"
 import { QuickTimeEntry } from "@/features/time/QuickTimeEntry"
@@ -81,7 +82,6 @@ import {
 } from "@/lib/format"
 import { useInstance } from "@/lib/instance"
 import { useShortcuts } from "@/lib/shortcuts"
-
 import { ArchiveTaskButton } from "./ArchiveTaskButton"
 import { AssigneeMenu, AssigneePicker } from "./Assignees"
 import { BlockedIndicator } from "./BlockedIndicator"
@@ -94,6 +94,7 @@ import {
   SubtaskEstimateNote,
   useEstimateSave,
 } from "./EstimateEditor"
+
 import { MoveTaskDialog } from "./MoveTaskDialog"
 import { RepeatField } from "./RepeatField"
 import { isOpen, StatusSelect } from "./status"
@@ -171,6 +172,8 @@ function TaskDetails({ task }: { task: TaskDetailRead }) {
   })
   const [savingAsTemplate, setSavingAsTemplate] = useState(false)
   const [moving, setMoving] = useState(false)
+  // Seeing the task reads its notifications (new comments, status, ...).
+  useReadWhileViewing({ taskId: task.id })
 
   return (
     <Page>

@@ -77,8 +77,9 @@ export const GetUnreadNotificationCountResponse = zod.object({
 })
 
 /**
- * Marks your notifications as read: all of them, those on one task (`task_id`), or
- * those in one project's own chat (`project_id`).
+ * Marks your notifications as read: all of them, those on one task (`task_id`; not
+ * its due-date reminders), or those in one project's own chat (`project_id`). Pages
+ * call it for what is open, so seeing something reads its notifications.
  * @summary Read Notifications
  */
 export const ReadNotificationsQueryParams = zod.object({

@@ -3281,7 +3281,7 @@
           "notifications"
         ],
         "summary": "Read Notifications",
-        "description": "Marks your notifications as read: all of them, those on one task (`task_id`), or\nthose in one project's own chat (`project_id`).",
+        "description": "Marks your notifications as read: all of them, those on one task (`task_id`; not\nits due-date reminders), or those in one project's own chat (`project_id`). Pages\ncall it for what is open, so seeing something reads its notifications.",
         "operationId": "read_notifications",
         "parameters": [
           {

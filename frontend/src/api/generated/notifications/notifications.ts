@@ -317,8 +317,9 @@ export const getReadNotificationsUrl = (params?: ReadNotificationsParams,) => {
 }
 
 /**
- * Marks your notifications as read: all of them, those on one task (`task_id`), or
- * those in one project's own chat (`project_id`).
+ * Marks your notifications as read: all of them, those on one task (`task_id`; not
+ * its due-date reminders), or those in one project's own chat (`project_id`). Pages
+ * call it for what is open, so seeing something reads its notifications.
  * @summary Read Notifications
  */
 export const readNotifications = async (params?: ReadNotificationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
@@ -371,8 +372,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type ReadNotificationsMutationVariables = {params?: ReadNotificationsParams}
 
     /**
- * Marks your notifications as read: all of them, those on one task (`task_id`), or
- * those in one project's own chat (`project_id`).
+ * Marks your notifications as read: all of them, those on one task (`task_id`; not
+ * its due-date reminders), or those in one project's own chat (`project_id`). Pages
+ * call it for what is open, so seeing something reads its notifications.
  * @summary Read Notifications
  */
 export const useReadNotifications = <TError = ErrorType<ErrorResponse | HTTPValidationError>,

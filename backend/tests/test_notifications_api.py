@@ -287,6 +287,29 @@ async def test_reading_one_task_or_project_chat(
         assert await unread_places() == ["O"]
 
 
+async def test_reading_a_task_keeps_its_reminders(
+    client: httpx2.AsyncClient, project: Json, anna: User, act_as: ActAs
+) -> None:
+    response = await client.post(
+        "/api/tasks",
+        json={
+            "project_id": project["id"],
+            "title": "Soon",
+            "due_date": str(local_today() + timedelta(days=1)),
+            "assignee_ids": [str(anna.id)],
+        },
+    )
+    task = response.json()
+    await comment(client, task_id=task["id"], body_md=mention(anna))
+
+    with act_as(anna):
+        kinds = sorted(n["kind"] for n in await notifications(client, unread_only=True))
+        assert kinds == ["assigned", "due_soon", "mention"]
+        # Opening the task reads the news, not the reminder.
+        await client.post("/api/notifications/read", params={"task_id": task["id"]})
+        assert [n["kind"] for n in await notifications(client, unread_only=True)] == ["due_soon"]
+
+
 def test_excerpt() -> None:
     assert excerpt('Hi [@ id="1" label="Anna"],\n\nsee  this') == "Hi @Anna, see this"
     # Plain text: no Markdown marks, links as their text.

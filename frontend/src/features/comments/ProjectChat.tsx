@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/empty"
 import { MessageGroup } from "@/components/ui/message"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useReadWhileViewing } from "@/features/notifications/useNotifications"
 
 import { CommentEditor } from "./CommentEditor"
 import { CommentItem } from "./CommentItem"
@@ -30,6 +31,8 @@ export function ProjectChat({ project }: { project: ProjectRead }) {
   const me = useGetMe()
   const { createComment } = useCommentMutations()
   const [replyTo, setReplyTo] = useState<CommentRead | null>(null)
+  // Seeing the chat reads its notifications.
+  useReadWhileViewing({ projectId: project.id })
 
   const linked = useCommentAnchor(comments.isSuccess)
   // Opens at the newest message and follows new ones, unless the reader has
