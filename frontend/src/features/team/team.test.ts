@@ -5,7 +5,7 @@ import {
   type AbsenceRead,
   type WorkScheduleRead,
 } from "@/api/generated/model"
-import { overlappingAbsences } from "./absenceForm"
+import { clockItems, overlappingAbsences } from "./absenceForm"
 import {
   absencesOn,
   isWeekend,
@@ -139,5 +139,16 @@ describe("overlapping absences", () => {
         other([afternoon]),
       ]),
     ).toHaveLength(1)
+  })
+})
+
+describe("clockItems", () => {
+  it("offers quarter hours of the working day, and keeps another time", () => {
+    const values = clockItems("08:00").map((item) => item.value)
+    expect(values[0]).toBe("06:00")
+    expect(values.at(-1)).toBe("22:00")
+    expect(values).toHaveLength(65)
+    expect(clockItems("07:10").map((item) => item.value)).toContain("07:10")
+    expect(clockItems("")).toHaveLength(65)
   })
 })

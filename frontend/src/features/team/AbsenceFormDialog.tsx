@@ -45,6 +45,7 @@ import {
   type AbsenceFormValues,
   absenceFormDefaults,
   absenceFormSchema,
+  clockItems,
   invalidateCapacity,
   nextPartialDate,
   overlappingAbsences,
@@ -248,6 +249,7 @@ function AbsenceForm({
                   {t("absences.form.from")}
                 </FieldLabel>
                 <DatePicker
+                  clearable={false}
                   id="absence-start"
                   label={t("absences.form.from")}
                   value={field.state.value || null}
@@ -272,6 +274,7 @@ function AbsenceForm({
                     {t("absences.form.to")}
                   </FieldLabel>
                   <DatePicker
+                    clearable={false}
                     id="absence-end"
                     label={t("absences.form.to")}
                     value={field.state.value || null}
@@ -297,62 +300,95 @@ function AbsenceForm({
                   <div
                     // biome-ignore lint/suspicious/noArrayIndexKey: rows have no id; the form addresses them by index
                     key={index}
-                    className="flex flex-wrap items-start gap-2"
+                    className="flex flex-col gap-1"
                   >
-                    <form.Field name={`partialDays[${index}].date`}>
-                      {(field) => (
-                        <DatePicker
-                          label={t("absences.form.hoursDate")}
-                          value={field.state.value || null}
-                          onChange={(value) => field.handleChange(value ?? "")}
-                        />
-                      )}
-                    </form.Field>
-                    {(["start", "end"] as const).map((bound) => (
-                      <form.Field
-                        key={bound}
-                        name={`partialDays[${index}].${bound}`}
-                      >
-                        {(field) => {
-                          const isInvalid =
-                            field.state.meta.isTouched &&
-                            !field.state.meta.isValid
-                          return (
-                            <div className="flex flex-col gap-1">
-                              <Input
-                                type="time"
-                                value={field.state.value}
-                                onBlur={field.handleBlur}
-                                onChange={(event) =>
-                                  field.handleChange(event.target.value)
-                                }
-                                aria-label={
-                                  bound === "start"
-                                    ? t("absences.form.hoursFrom")
-                                    : t("absences.form.hoursTo")
-                                }
-                                aria-invalid={isInvalid}
-                                className="h-8 w-28 font-mono"
-                              />
-                              {isInvalid && (
-                                <FieldError errors={field.state.meta.errors} />
-                              )}
-                            </div>
-                          )
-                        }}
+                    {/* One line: the day, then from – to. */}
+                    <div className="flex items-center gap-2">
+                      <form.Field name={`partialDays[${index}].date`}>
+                        {(field) => (
+                          <DatePicker
+                            clearable={false}
+                            label={t("absences.form.hoursDate")}
+                            value={field.state.value || null}
+                            onChange={(value) =>
+                              field.handleChange(value ?? "")
+                            }
+                          />
+                        )}
                       </form.Field>
-                    ))}
-                    <Hint label={t("absences.form.hoursRemove")}>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("absences.form.hoursRemove")}
-                        onClick={() => list.removeValue(index)}
-                      >
-                        <XIcon />
-                      </Button>
-                    </Hint>
+                      {(["start", "end"] as const).map((bound) => (
+                        <form.Field
+                          key={bound}
+                          name={`partialDays[${index}].${bound}`}
+                        >
+                          {(field) => {
+                            const items = clockItems(field.state.value)
+                            return (
+                              <>
+                                {bound === "end" && (
+                                  <span
+                                    aria-hidden
+                                    className="text-muted-foreground"
+                                  >
+                                    –
+                                  </span>
+                                )}
+                                <Select
+                                  items={items}
+                                  value={field.state.value || null}
+                                  onValueChange={(value) => {
+                                    if (value) field.handleChange(value)
+                                  }}
+                                >
+                                  <SelectTrigger
+                                    size="sm"
+                                    aria-label={
+                                      bound === "start"
+                                        ? t("absences.form.hoursFrom")
+                                        : t("absences.form.hoursTo")
+                                    }
+                                    aria-invalid={!field.state.meta.isValid}
+                                    className="w-24 font-mono"
+                                  >
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {items.map((item) => (
+                                      <SelectItem
+                                        key={item.value}
+                                        value={item.value}
+                                        className="font-mono"
+                                      >
+                                        {item.label}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </>
+                            )
+                          }}
+                        </form.Field>
+                      ))}
+                      <Hint label={t("absences.form.hoursRemove")}>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={t("absences.form.hoursRemove")}
+                          onClick={() => list.removeValue(index)}
+                        >
+                          <XIcon />
+                        </Button>
+                      </Hint>
+                    </div>
+                    {/* The end before the start lands on the end. */}
+                    <form.Field name={`partialDays[${index}].end`}>
+                      {(field) =>
+                        !field.state.meta.isValid && (
+                          <FieldError errors={field.state.meta.errors} />
+                        )
+                      }
+                    </form.Field>
                   </div>
                 ))}
                 {listInvalid && <FieldError errors={list.state.meta.errors} />}

@@ -22,6 +22,7 @@ export function DatePicker({
   label,
   emptyLabel,
   disabled = false,
+  clearable = true,
   tone,
   open: openProp,
   onOpenChange,
@@ -38,6 +39,8 @@ export function DatePicker({
    *  button is an action (default: a muted "No date"). */
   emptyLabel?: string
   disabled?: boolean
+  /** Shows an "x" that removes the date; off where a date is required. */
+  clearable?: boolean
   /** For due dates: red when overdue, orange when due soon (see `dueState`). */
   tone?: "overdue" | "soon" | null
 }) {
@@ -110,7 +113,7 @@ export function DatePicker({
           />
         </PopoverContent>
       </Popover>
-      {value && (
+      {clearable && value && (
         <Button
           variant="ghost"
           size="icon-sm"

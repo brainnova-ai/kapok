@@ -21,6 +21,20 @@ export interface PartialDayValues {
 
 const CLOCK = /^\d{2}:\d{2}$/
 
+/** The times to pick for hours off: every quarter hour from 06:00 to 22:00 ("08:15"),
+ *  plus `current` if it's another (entered through the API or Claude). */
+export function clockItems(
+  current: string,
+): { value: string; label: string }[] {
+  const values = Array.from({ length: 16 * 4 + 1 }, (_, index) => {
+    const minutes = 6 * 60 + index * 15
+    const hours = String(Math.floor(minutes / 60)).padStart(2, "0")
+    return `${hours}:${String(minutes % 60).padStart(2, "0")}`
+  })
+  if (CLOCK.test(current) && !values.includes(current)) values.push(current)
+  return values.sort().map((value) => ({ value, label: value }))
+}
+
 /** What the form edits; dates are API days ("2026-10-08"). */
 export interface AbsenceFormValues {
   userId: string
