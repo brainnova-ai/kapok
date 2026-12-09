@@ -6,8 +6,8 @@
 - The morning digest, on workdays (Monday to Friday, not on public holidays) from the
   person's `digest_at` (7:30 unless they picked another time), once a day, not while
   they're away all day: hours still missing on the last workday, the tasks due today or
-  overdue, and the unread notifications since the last digest. Nothing to tell, no
-  email.
+  overdue, and the unread notifications since the last digest; apart from that, who of
+  the team (you too, for some hours) is on vacation today. Nothing to tell, no email.
 
 Both follow the person's settings (`email_mentions`, `email_digest`, and the kinds they
 switched off for the bell). The loop in main.py calls `send_due_emails` every minute.
@@ -25,7 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
 from kapok.capacity import service as capacity
-from kapok.capacity.models import Absence
+from kapok.capacity.models import Absence, AbsenceKind
 from kapok.capacity.service import holidays_between
 from kapok.comments.models import Comment
 from kapok.config import get_settings
@@ -139,6 +139,30 @@ async def _away_all_day(session: AsyncSession, user: User, today: date) -> bool:
     )
 
 
+async def on_vacation(session: AsyncSession, today: date) -> list[content.OnVacation]:
+    """Who's on vacation today (the recipient too, off for some hours), by name, with the
+    minutes when only part of the day. Only vacation: other absences (and sickness above
+    all) stay in the app."""
+    absences = await session.execute(
+        select(Absence, User.name)
+        .join(User, User.id == Absence.user_id)
+        .where(
+            Absence.kind == AbsenceKind.VACATION,
+            Absence.archived_at.is_(None),
+            Absence.start_date <= today,
+            Absence.end_date >= today,
+            User.active,
+        )
+        .order_by(User.name)
+    )
+    day = today.isoformat()
+    people: list[content.OnVacation] = []
+    for absence, name in absences.all():
+        part = next((part for part in absence.partial_days if part.get("date") == day), None)
+        people.append(content.OnVacation(name, int(part["minutes"]) if part else None))
+    return people
+
+
 async def _due_tasks(session: AsyncSession, user: User, today: date) -> list[Task]:
     """The person's open tasks due today or overdue (as far as they want reminders of
     them), the most overdue first; never in templates or archived projects."""
@@ -236,7 +260,8 @@ async def _send_digest(session: AsyncSession, user: User, today: date, since: da
     news = await notifications.unread_since(session, user, today, since, limit=DIGEST_NEWS_COUNTED)
     due = await _due_tasks(session, user, today)
     missing = await missing_hours(session, user, today)
-    if not news and not due and missing is None:
+    away = await on_vacation(session, today)
+    if not news and not due and missing is None and not away:
         return False
     more = max(len(news) - DIGEST_NEWS, 0)
     message = content.digest_email(
@@ -246,6 +271,7 @@ async def _send_digest(session: AsyncSession, user: User, today: date, since: da
         [content.notification_line(item, user.locale) for item in news[:DIGEST_NEWS]],
         more,
         missing,
+        away,
     )
     await get_mailer().send(message)
     return True

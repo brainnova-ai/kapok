@@ -65,6 +65,9 @@ MOVE_REPEATS = "task_move_repeats"
 REPEAT_CREATED = "repeat"
 # The task every project gets for its share of a jour fixe.
 JOUR_FIXE_TITLE = "Jour fixe"
+# A new top-level task with this in its title is a retainer: with JOUR_FIXE it gets its
+# own "Jour fixe" subtask.
+RETAINER = "retainer"
 
 TASK_KEY = re.compile(r"^([A-Za-z][A-Za-z0-9]{1,9})-(\d{1,9})$")
 
@@ -267,7 +270,30 @@ async def add_task(session: AsyncSession, data: TaskCreate, created_by: User) ->
         project_id=task.project_id,
         task_id=task.id,
     )
+    await _add_retainer_jour_fixe(session, task, created_by)
     return task
+
+
+async def _add_retainer_jour_fixe(session: AsyncSession, task: Task, actor: User) -> None:
+    """With JOUR_FIXE, a new retainer (a top-level task with "Retainer" in its title, not
+    switched on itself) gets a "Jour fixe" subtask, which the jour fixe then books its
+    project's share on. Without committing."""
+    if (
+        get_settings().jour_fixe
+        and task.parent_id is None
+        and not task.jour_fixe
+        and RETAINER in task.title.lower()
+    ):
+        await add_task(
+            session,
+            TaskCreate(
+                project_id=task.project_id,
+                parent_id=task.id,
+                title=JOUR_FIXE_TITLE,
+                jour_fixe=True,
+            ),
+            actor,
+        )
 
 
 async def update_task(
@@ -768,10 +794,10 @@ def _select_due_series(today: date) -> Select[Task]:
 
 async def _continue_series(session: AsyncSession, task: Task, today: date) -> None:
     """The series' task for today's week or month: a fresh copy (no subtasks, so only the
-    estimate they don't take; not started, only the assignees still active) due at the
-    period's end, starting with it if the previous task had a start date. Owned by whoever
-    created the series; its history says it was created automatically. The rule moves to
-    it from the previous task."""
+    estimate they don't take; a retainer gets a new "Jour fixe" one; not started, only the
+    assignees still active) due at the period's end, starting with it if the previous task
+    had a start date. Owned by whoever created the series; its history says it was created
+    automatically. The rule moves to it from the previous task."""
     repeat = task.repeat
     assert repeat is not None  # set on the tasks spawn_repeats picks
     period = period_start(today, repeat)
@@ -793,6 +819,9 @@ async def _continue_series(session: AsyncSession, task: Task, today: date) -> No
     following.assignees = [user for user in task.assignees if user.active]
     session.add(following)
     await session.flush()
+    await _add_retainer_jour_fixe(
+        session, following, await session.get_one(User, task.created_by_id)
+    )
     task.repeat_next_id = following.id
     task.repeat = task.repeat_period = None
     session.add(

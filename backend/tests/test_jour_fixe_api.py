@@ -30,9 +30,9 @@ async def test_every_new_project_gets_its_jour_fixe_task(client: httpx2.AsyncCli
     [task] = (await jour_fixe_tasks(client)).values()
     assert (task["title"], task["jour_fixe"], task["billable"]) == ("Jour fixe", True, None)
 
-    # A retainer is switched on by hand, and can be switched off again.
+    # Any other task can be switched on by hand, and off again.
     retainer = await client.post(
-        "/api/tasks", json={"project_id": task["project"]["id"], "title": "Retainer November"}
+        "/api/tasks", json={"project_id": task["project"]["id"], "title": "Support November"}
     )
     assert retainer.json()["jour_fixe"] is False
     switched = await client.patch(f"/api/tasks/{retainer.json()['id']}", json={"jour_fixe": True})
@@ -106,17 +106,12 @@ async def test_a_retainers_own_jour_fixe(client: httpx2.AsyncClient) -> None:
     [project_jour_fixe] = (await jour_fixe_tasks(client)).values()
 
     async def retainer(title: str) -> tuple[Json, Json]:
+        # A new retainer brings its "Jour fixe" subtask along.
         task = await client.post("/api/tasks", json={"project_id": project["id"], "title": title})
-        jour_fixe = await client.post(
-            "/api/tasks",
-            json={
-                "project_id": project["id"],
-                "parent_id": task.json()["id"],
-                "title": "Jour fixe",
-                "jour_fixe": True,
-            },
-        )
-        return task.json(), jour_fixe.json()
+        subtasks = await client.get("/api/tasks", params={"parent_id": task.json()["id"]})
+        [jour_fixe] = subtasks.json()
+        assert (jour_fixe["title"], jour_fixe["jour_fixe"]) == ("Jour fixe", True)
+        return task.json(), jour_fixe
 
     october, october_jour_fixe = await retainer("Retainer Oktober")
     _, november_jour_fixe = await retainer("Retainer November")
@@ -149,6 +144,26 @@ async def test_a_retainers_own_jour_fixe(client: httpx2.AsyncClient) -> None:
     assert [(task["title"], task["jour_fixe"]) for task in subtasks] == [("Jour fixe", True)]
 
 
+async def test_only_new_top_level_retainers_get_a_jour_fixe(client: httpx2.AsyncClient) -> None:
+    customer = (await client.post("/api/customers", json={"name": "Initech"})).json()
+    project = await new_project(client, "Initech", customer)
+
+    async def subtasks_of(title: str, **fields: object) -> list[str]:
+        task = await client.post(
+            "/api/tasks", json={"project_id": project["id"], "title": title, **fields}
+        )
+        assert task.status_code == 201, task.text
+        response = await client.get("/api/tasks", params={"parent_id": task.json()["id"]})
+        return [subtask["title"] for subtask in response.json()]
+
+    assert await subtasks_of("RETAINER Q1") == ["Jour fixe"]
+    assert await subtasks_of("Website") == []
+    # Switched on itself, it takes the jour fixe without a subtask.
+    assert await subtasks_of("Retainer 2027", jour_fixe=True) == []
+    parent = await client.post("/api/tasks", json={"project_id": project["id"], "title": "Work"})
+    assert await subtasks_of("Retainer call", parent_id=parent.json()["id"]) == []
+
+
 @pytest.mark.jour_fixe_off
 async def test_without_jour_fixe_nothing_of_it_shows(client: httpx2.AsyncClient) -> None:
     customer = (await client.post("/api/customers", json={"name": "ACME"})).json()
@@ -167,3 +182,8 @@ async def test_without_jour_fixe_nothing_of_it_shows(client: httpx2.AsyncClient)
     assert response.status_code == 404
     assert response.json() == {"detail": {"code": "time_entry_jour_fixe_off"}}
     assert (await client.get("/api/instance")).json()["jour_fixe"] is False
+    retainer = await client.post(
+        "/api/tasks", json={"project_id": project["id"], "title": "Retainer Q1"}
+    )
+    subtasks = await client.get("/api/tasks", params={"parent_id": retainer.json()["id"]})
+    assert subtasks.json() == []

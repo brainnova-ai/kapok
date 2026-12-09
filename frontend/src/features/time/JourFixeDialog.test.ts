@@ -20,7 +20,7 @@ const task = (
   }) as TaskRead
 
 describe("jour fixe", () => {
-  it("books a project's share on its newest retainer, else on its own jour fixe", () => {
+  it("offers a project's newest retainer and its own jour fixe", () => {
     const customers: Record<string, string> = {
       Website: "ACME",
       Globex: "Globex",
@@ -39,7 +39,9 @@ describe("jour fixe", () => {
     )
     expect(rows.map((row) => [row.label, row.task.key])).toEqual([
       ["ACME › Website", "WEB-1"],
+      ["Globex", "GLO-2"],
       ["Globex › Retainer November", "GLO-12"],
+      ["Initech", "INI-3"],
       ["Initech › Tasks ongoing 07.09", "INI-8"],
     ])
   })
