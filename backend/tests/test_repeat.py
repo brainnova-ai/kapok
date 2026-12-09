@@ -357,3 +357,15 @@ async def test_the_spawner_only_selects_and_locks_series_that_are_due(
     # (e.g. a new subtask), so those can't deadlock with a run.
     sql = str(select_due(TODAY).compile(dialect=postgresql.dialect()))
     assert sql.endswith("FOR NO KEY UPDATE OF tasks SKIP LOCKED")
+
+
+async def test_a_repeating_retainer_brings_a_new_jour_fixe(
+    client: httpx2.AsyncClient, session: AsyncSession, project: Json
+) -> None:
+    retainer = await create(client, project, title="Retainer", repeat="monthly")
+    assert await spawn_repeats(session, date(2026, 11, 2)) == 1
+
+    following = await get(client, (await get(client, retainer))["repeat_next"])
+    assert following["title"] == "Retainer (Nov. 26)"
+    subtasks = (await client.get("/api/tasks", params={"parent_id": following["id"]})).json()
+    assert [(task["title"], task["jour_fixe"]) for task in subtasks] == [("Jour fixe", True)]

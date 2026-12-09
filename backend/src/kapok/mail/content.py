@@ -17,6 +17,7 @@ from html import escape
 from urllib.parse import urlencode
 
 from kapok.config import get_settings
+from kapok.mail import fauli
 from kapok.notifications.kinds import NotificationKind
 from kapok.notifications.models import Notification
 from kapok.notifications.service import excerpt
@@ -78,6 +79,8 @@ TEXTS: dict[UserLocale, dict[str, str]] = {
         "due": "Fällig",
         "news": "Neu für dich",
         "more": "… und {count} weitere in kapok",
+        "on_vacation": "Wer ist heute im Urlaub?",
+        "nothing_due": "Nichts fällig, nichts Neues.",
         "footer": "Welche E-Mails du bekommst, stellst du in kapok unter "
         "Benachrichtigungen im Benutzermenü ein.",
     },
@@ -115,6 +118,8 @@ TEXTS: dict[UserLocale, dict[str, str]] = {
         "due": "Due",
         "news": "New for you",
         "more": "… and {count} more in kapok",
+        "on_vacation": "Who's on vacation today?",
+        "nothing_due": "Nothing due, nothing new.",
         "footer": "You choose which emails you get in kapok, under Notifications in the user menu.",
     },
 }
@@ -172,6 +177,29 @@ class MissingHours:
     day: date
     logged_minutes: int
     capacity_minutes: int
+
+
+@dataclass(frozen=True)
+class OnVacation:
+    """A teammate on vacation today: all day, or for `minutes` of it."""
+
+    name: str
+    minutes: int | None = None
+
+
+# Fauli on vacation, attached to the email and shown in it by this id; 20 px, drawn at
+# twice that for sharp screens.
+VACATION_FAULI_CID = "fauli-vacation@kapok"
+VACATION_FAULI_SIZE = 20
+
+
+def vacation_label(person: OnVacation) -> str:
+    """ "Lea Probst", or "Jonas Beispiel (4h)" / "(2,5h)" when only part of the day
+    (de-DE numbers in either language, like the app)."""
+    if person.minutes is None:
+        return person.name
+    amount = f"{person.minutes / 60:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    return f"{person.name} ({amount}h)"
 
 
 def hours(minutes: int) -> str:
@@ -288,7 +316,9 @@ def due_line(task: Task, today: date, locale: UserLocale) -> Line:
 # --- the emails ---------------------------------------------------------------------
 
 
-def _message(user: User, subject: str, text: str, html: str) -> EmailMessage:
+def _message(
+    user: User, subject: str, text: str, html: str, images: dict[str, bytes] | None = None
+) -> EmailMessage:
     settings = get_settings()
     message = EmailMessage()
     message["From"] = settings.mail_from
@@ -298,6 +328,12 @@ def _message(user: User, subject: str, text: str, html: str) -> EmailMessage:
     message["Auto-Submitted"] = "auto-generated"
     message.set_content(text)
     message.add_alternative(html, subtype="html")
+    if images:
+        # Inline, next to the HTML (`cid:` links): shown without loading anything.
+        html_part = message.get_body(("html",))
+        assert html_part is not None
+        for cid, data in images.items():
+            html_part.add_related(data, "image", "png", cid=f"<{cid}>", disposition="inline")
     return message
 
 
@@ -415,10 +451,53 @@ def _header() -> str:
     )
 
 
+def _vacation_box(title: str, people: list[OnVacation]) -> str:
+    """Who's on vacation, in a box of its own below the button: news about the team, apart
+    from what's yours to do."""
+    box = _style(
+        background=CLOUD_MINT,
+        border=f"1px solid {HAIRLINE}",
+        border_radius="8px",
+        padding="14px 16px 10px",
+    )
+    head = _style(color=MUTED, font_size="13px", font_weight="600", padding_bottom="8px")
+    chip = _style(
+        display="inline-block",
+        margin="0 6px 6px 0",
+        padding="3px 10px",
+        border_radius="999px",
+        background=WHITE,
+        border=f"1px solid {HAIRLINE}",
+        color=TEAL,
+        font_size="13px",
+        line_height=f"{VACATION_FAULI_SIZE}px",
+        white_space="nowrap",
+    )
+    size = VACATION_FAULI_SIZE
+    image = (
+        f'<img src="cid:{VACATION_FAULI_CID}" width="{size}" height="{size}" alt="" '
+        'style="display:inline-block;vertical-align:middle;border:0;margin-right:6px">'
+    )
+    chips = "".join(
+        f'<span style="{chip}">{image}<span style="vertical-align:middle">'
+        f"{escape(vacation_label(p))}</span></span>"
+        for p in people
+    )
+    return (
+        f'<tr><td style="padding-top:28px"><div style="{box}">'
+        f'<div style="{head}">{escape(title)}</div><div>{chips}</div></div></td></tr>'
+    )
+
+
 def _page(
-    heading: str, preview: str, blocks: list[str], button: tuple[str, str], footer: str
+    heading: str,
+    preview: str,
+    blocks: list[str],
+    button: tuple[str, str],
+    footer: str,
+    after: str = "",
 ) -> str:
-    """The frame: band, card with heading, `blocks` and the button, footer below."""
+    """The frame: band, card with heading, `blocks`, the button and `after`, footer below."""
     label, url = button
     hidden = _style(
         display="none", max_height="0", overflow="hidden", opacity="0", color="transparent"
@@ -460,6 +539,7 @@ def _page(
         f"{''.join(blocks)}"
         f'<tr><td style="padding-top:24px"><a href="{escape(url)}" style="{button_style}">'
         f"{escape(label)}</a></td></tr>"
+        f"{after}"
         "</table></td></tr>"
         f'<tr><td style="padding:16px 24px;font-size:12px;color:{MUTED}">{escape(footer)}'
         "</td></tr>"
@@ -501,9 +581,10 @@ def digest_email(
     news: list[Line],
     more: int,
     missing: MissingHours | None = None,
+    on_vacation: list[OnVacation] | None = None,
 ) -> EmailMessage:
     """The morning summary: hours still missing on the last workday (if any), tasks due
-    today or overdue, then what's new."""
+    today or overdue, then what's new; below the button, apart, who's on vacation."""
     texts = TEXTS[user.locale]
     first_name = user.name.split(" ")[0]
     heading = texts["greeting"].format(name=first_name)
@@ -522,12 +603,24 @@ def digest_email(
         text_parts += [texts["news"].upper(), _lines_text(news)]
         if more_text:
             text_parts.append(more_text)
+    if missing is None and not due and not news:
+        # Only who's on vacation to tell.
+        nothing = _style(color=MUTED, padding_top="20px")
+        blocks.append(f'<tr><td style="{nothing}">{escape(texts["nothing_due"])}</td></tr>')
+        text_parts.append(texts["nothing_due"])
     url = app_url("/my-work")
+    after = ""
+    images: dict[str, bytes] = {}
+    if on_vacation:
+        images[VACATION_FAULI_CID] = fauli.png(fauli.VACATION_FACE, scale=4)
+        after = _vacation_box(texts["on_vacation"], on_vacation)
+        names = "\n".join(f"- {vacation_label(person)}" for person in on_vacation)
+        text_parts += ["—", f"{texts['on_vacation'].upper()}\n{names}"]
     text_parts += [f"{texts['open_app']}: {url}", texts["footer"]]
     preview = texts["digest_preview"].format(due=len(due), news=len(news) + more)
     if missing is not None:
         short = hours(missing.capacity_minutes - missing.logged_minutes)
         preview = f"{texts['missing_preview'].format(missing=short)} · {preview}"
-    html = _page(heading, preview, blocks, (texts["open_app"], url), texts["footer"])
+    html = _page(heading, preview, blocks, (texts["open_app"], url), texts["footer"], after)
     subject = texts["digest_subject"].format(date=de_date(today))
-    return _message(user, subject, "\n\n".join(text_parts), html)
+    return _message(user, subject, "\n\n".join(text_parts), html, images)

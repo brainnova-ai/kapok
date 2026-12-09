@@ -1,6 +1,7 @@
 """Emails (mail/): mentions after a short delay, the morning digest, the "unblocked"
 notification, the settings, and how the relay is spoken to."""
 
+import re
 import struct
 import zlib
 from collections.abc import Callable, Iterator
@@ -18,8 +19,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from kapok.capacity.models import Absence, AbsenceKind
 from kapok.capacity.service import holidays_between
 from kapok.config import get_settings
-from kapok.mail import sender
-from kapok.mail.content import MissingHours, de_date, wordmark_size
+from kapok.mail import fauli, sender
+from kapok.mail.content import (
+    PNG_SIGNATURE,
+    VACATION_FAULI_CID,
+    MissingHours,
+    de_date,
+    wordmark_size,
+)
 from kapok.mail.sender import MailError, SmtpMailer, use_mailer
 from kapok.mail.service import missing_hours, send_digests, send_mentions
 from kapok.users.models import User, UserLocale
@@ -196,7 +203,8 @@ async def test_no_digest_without_news_away_or_switched_off(
 ) -> None:
     day = next_workday()
     await new_task(client, project, due_date=day.isoformat(), assignee_ids=[str(anna.id)])
-    session.add(Absence(user_id=anna.id, kind=AbsenceKind.VACATION, start_date=day, end_date=day))
+    # Not vacation, which would bring the others a digest about it.
+    session.add(Absence(user_id=anna.id, kind=AbsenceKind.OTHER, start_date=day, end_date=day))
     anna.digest_sent_at = before = datetime.now(UTC) - timedelta(hours=1)
     await session.commit()
 
@@ -426,3 +434,86 @@ async def test_the_digest_says_which_hours_are_missing(
     monday = last - timedelta(days=last.weekday())
     assert f"/timesheet?week={monday.isoformat()}" in html_of(message)
     assert "2:00 h fehlen" in html_of(message)
+
+
+async def test_the_digest_says_who_is_on_vacation_apart(
+    client: httpx2.AsyncClient, session: AsyncSession, project: Json, anna: User, mailer: FakeMailer
+) -> None:
+    day = next_workday()
+    lea = User(email="lea@example.com", name="Lea Probst")
+    jonas = User(email="jonas@example.com", name="Jonas Beispiel")
+    ben = User(email="ben@example.com", name="Ben Krank")
+    session.add_all([lea, jonas, ben])
+    await session.flush()
+    half = {"date": day.isoformat(), "start": "08:00", "end": "12:30", "minutes": 270}
+    session.add_all(
+        [
+            Absence(user_id=lea.id, kind=AbsenceKind.VACATION, start_date=day, end_date=day),
+            Absence(
+                user_id=jonas.id,
+                kind=AbsenceKind.VACATION,
+                start_date=day,
+                end_date=day + timedelta(days=1),
+                partial_days=[half],
+            ),
+            # Sickness stays in the app.
+            Absence(user_id=ben.id, kind=AbsenceKind.SICK, start_date=day, end_date=day),
+            # Anna herself, off for some hours, is listed too.
+            Absence(
+                user_id=anna.id,
+                kind=AbsenceKind.VACATION,
+                start_date=day,
+                end_date=day,
+                partial_days=[half],
+            ),
+        ]
+    )
+    anna.digest_sent_at = datetime.now(UTC) - timedelta(hours=1)
+    await session.commit()
+    await new_task(client, project, due_date=day.isoformat(), assignee_ids=[str(anna.id)])
+
+    assert await send_digests(session, at(day, 8)) >= 1  # the others get theirs too
+    [message] = [sent for sent in mailer.sent if sent["To"].startswith("Anna")]
+    text = text_of(message)
+    assert (
+        "WER IST HEUTE IM URLAUB?\n- Anna Berg (4,5h)\n- Jonas Beispiel (4,5h)\n- Lea Probst"
+        in text
+    )
+    assert "Ben Krank" not in text
+    assert "Nichts fällig" not in text
+    html = html_of(message)
+    # Below the button, in its own box.
+    assert html.index("kapok öffnen</a>") < html.index("Wer ist heute im Urlaub?")
+    assert "Jonas Beispiel (4,5h)</span>" in html
+    # Fauli on vacation comes along inline, as a PNG.
+    assert html.count(f'src="cid:{VACATION_FAULI_CID}"') == 3
+    [image] = [part for part in message.walk() if part.get_content_type() == "image/png"]
+    assert image["Content-ID"] == f"<{VACATION_FAULI_CID}>"
+    assert image.get_content() == fauli.png(fauli.VACATION_FACE, scale=4)
+
+
+def test_fauli_in_emails_is_the_app_s() -> None:
+    """The vacation face matches the frontend's pixel map, and its PNG is 40 by 40."""
+    poses = Path(__file__).parents[2] / "frontend/src/features/mascot/poses.ts"
+    block = poses.read_text(encoding="utf-8").split("facevac: [", 1)[1].split("]", 1)[0]
+    assert tuple(re.findall(r'"([^"]+)"', block)) == fauli.VACATION_FACE
+    data = fauli.png(fauli.VACATION_FACE, scale=4)
+    assert data.startswith(PNG_SIGNATURE)
+    assert struct.unpack(">II", data[16:24]) == (40, 40)
+
+
+async def test_vacations_alone_bring_the_digest(
+    session: AsyncSession, anna: User, user: User, mailer: FakeMailer
+) -> None:
+    day = next_workday()
+    session.add(Absence(user_id=user.id, kind=AbsenceKind.VACATION, start_date=day, end_date=day))
+    anna.digest_sent_at = datetime.now(UTC) - timedelta(hours=1)
+    await session.commit()
+
+    # Anna gets one, saying there's nothing else; Tester, away all day, none.
+    assert await send_digests(session, at(day, 8)) == 1
+    [message] = mailer.sent
+    assert message["To"] == "Anna Berg <anna@example.com>"
+    text = text_of(message)
+    assert "Nichts fällig, nichts Neues." in text
+    assert "WER IST HEUTE IM URLAUB?\n- Tester" in text

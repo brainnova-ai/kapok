@@ -75,7 +75,18 @@ function current(tasks: TaskRead[]): TaskRead {
   )[0] as TaskRead
 }
 
-/** One row per project, on the task to book its share on, by customer and project. */
+/** The rows of a project: its current jour fixe task and, when that is a retainer's,
+ *  the project's own "Jour fixe" too (for a meeting about the project as a whole).
+ *  Older open retainers stay out. */
+function projectTasks(tasks: TaskRead[]): TaskRead[] {
+  const first = current(tasks)
+  const own = tasks.filter(
+    (task) => task !== first && !task.parent && !isRetainer(task),
+  )
+  return [first, ...own]
+}
+
+/** The rows to share on, by customer, project and retainer. */
 export function jourFixeRows(
   tasks: TaskRead[],
   customerOf: (projectId: string) => string | null,
@@ -87,8 +98,8 @@ export function jourFixeRows(
       task,
     ])
   return [...perProject.values()]
-    .map((candidates) => {
-      const task = current(candidates)
+    .flatMap(projectTasks)
+    .map((task) => {
       const customer = customerOf(task.project.id)
       const where =
         customer && customer !== task.project.name
