@@ -15,8 +15,8 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "lefthook": "^2.2.4",
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.2"
   }
 }
