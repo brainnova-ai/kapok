@@ -564,7 +564,8 @@ async def paused_report(
             Project.archived_at.is_(None),
             not_template(),
         )
-        .order_by(func.lower(Customer.name), Customer.id, since)
+        # Ties (paused in the same instant) by age: ids are UUIDv7.
+        .order_by(func.lower(Customer.name), Customer.id, since, Task.id)
     )
     if project_ids:
         query = query.where(Task.project_id.in_(project_ids))

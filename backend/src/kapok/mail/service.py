@@ -5,7 +5,8 @@
   out, so switching email on doesn't send old ones.
 - The morning digest, on workdays (Monday to Friday, not on public holidays) from the
   person's `digest_at` (7:30 unless they picked another time), once a day, not while
-  they're away all day: hours still missing on the last workday, the tasks due today or
+  they're away all day: hours still missing on the last workday (after that week's
+  overtime so far), the tasks due today or
   overdue, and the unread notifications since the last digest; apart from that, who of
   the team (you too, for some hours) is on vacation today. Nothing to tell, no email.
 
@@ -196,22 +197,36 @@ async def missing_hours(
     session: AsyncSession, user: User, today: date
 ) -> content.MissingHours | None:
     """The person's last workday before `today` (a day with time to work after holidays
-    and absences, from their weekly hours) if less than that is logged on it; else None,
-    also without weekly hours."""
+    and absences, from their weekly hours) if less than that is logged on it and the
+    overtime of that week so far (Monday up to the day before) doesn't make up for it;
+    else None, also without weekly hours. A shortfall the overtime covers only in part
+    comes with what's left."""
     days = await capacity.get_capacity(
         session,
         user.id,
-        today - timedelta(days=LAST_WORKDAY_DAYS),
+        # Far enough back for the last workday's whole week.
+        today - timedelta(days=LAST_WORKDAY_DAYS + 6),
         today - timedelta(days=1),
         today,
     )
-    last = next((day for day in reversed(days.days) if day.capacity_minutes > 0), None)
+    recent = [day for day in days.days if day.date >= today - timedelta(days=LAST_WORKDAY_DAYS)]
+    last = next((day for day in reversed(recent) if day.capacity_minutes > 0), None)
     if last is None or last.logged_minutes >= last.capacity_minutes:
+        return None
+    monday = last.date - timedelta(days=last.date.weekday())
+    overtime = sum(
+        day.logged_minutes - day.capacity_minutes
+        for day in days.days
+        if monday <= day.date < last.date
+    )
+    short = last.capacity_minutes - last.logged_minutes
+    if overtime >= short:
         return None
     return content.MissingHours(
         day=last.date,
         logged_minutes=last.logged_minutes,
         capacity_minutes=last.capacity_minutes,
+        credit_minutes=max(overtime, 0),
     )
 
 
