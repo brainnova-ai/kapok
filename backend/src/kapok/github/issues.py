@@ -1,13 +1,19 @@
 """GitHub issues → tasks: every issue opened in a repository a project lists
 (`projects.github_repos`) becomes a task there, linked to the issue (only the link, no
-comments). Closing the issue finishes the task (Done, or Closed for "not planned");
-reopening it opens the task again (In progress when time is on it, else Not started).
+comments). A repository several projects share (say, each works on its own branch) sends
+an issue only to the project it names: a label with the project's key ("WEB"), or the
+key in brackets in the title ("[WEB] Kontaktformular …"); naming it later (a label, an
+edited title) brings the task then. Without one, the issue stays on GitHub.
+
+Closing the issue finishes the task (Done, or Closed for "not planned"); reopening it
+opens the task again (In progress when time is on it, else Not started).
 
 Changes are made in the name of the kapok user with the GitHub name of whoever did it on
 GitHub; for someone without one (a customer, say), the project's first owner. Without
 either, nothing happens. Marked "via GitHub" in the history."""
 
-from typing import Any
+import re
+from typing import Any, cast
 
 from sqlalchemy import exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -30,7 +36,7 @@ from kapok.tasks.schemas import TaskCreate, TaskUpdate
 from kapok.time_entries.models import TimeEntry
 from kapok.users.models import User
 
-ACTIONS = {"opened", "edited", "closed", "reopened"}
+ACTIONS = {"opened", "edited", "labeled", "closed", "reopened"}
 # The issue's text goes into the description, cut well below its limit.
 BODY_MAX = 90_000
 
@@ -47,16 +53,24 @@ async def handle_issue(session: AsyncSession, payload: dict[str, Any]) -> None:
     number = issue.get("number")
     if not repo or not isinstance(number, int):
         return
-    project = await _project_for(session, repo)
-    if project is None:
+    projects = await _projects_for(session, repo)
+    if not projects:
         return
     with made_via(GITHUB):
-        if action == "opened":
-            await _open(session, project, repo_name, issue)
-            return
         task = await _task_of(session, repo, number)
         if task is None:
+            # New: on opening, or (a shared repository) once a label or the title names a
+            # project; never for an issue already closed.
+            project = _project_named(projects, issue)
+            later = action in {"edited", "labeled"} and len(projects) > 1
+            if (
+                project is not None
+                and issue.get("state") != "closed"
+                and (action == "opened" or later)
+            ):
+                await _open(session, project, repo_name, issue)
             return
+        project = next((p for p in projects if p.id == task.project_id), projects[0])
         await _update_link(session, task, repo_name, issue)
         actor = await _actor(
             session, project, payload_text(payload_part(payload, "sender"), "login")
@@ -77,9 +91,9 @@ async def handle_issue(session: AsyncSession, payload: dict[str, Any]) -> None:
             await session.commit()
 
 
-async def _project_for(session: AsyncSession, repo: str) -> Project | None:
-    """The project (not archived) that lists the repository, with its owners."""
-    return await session.scalar(
+async def _projects_for(session: AsyncSession, repo: str) -> list[Project]:
+    """The projects (not archived) that list the repository, with their owners, by key."""
+    projects = await session.scalars(
         select(Project)
         .where(
             Project.github_repos.contains([repo]),
@@ -87,7 +101,30 @@ async def _project_for(session: AsyncSession, repo: str) -> Project | None:
             ~Project.is_template,
         )
         .options(selectinload(Project.owners))
+        .order_by(Project.key)
     )
+    return list(projects)
+
+
+def _project_named(projects: list[Project], issue: dict[str, Any]) -> Project | None:
+    """Where the issue goes: the only project listing its repository, else the first
+    whose key is one of its labels or in brackets in its title ("[WEB]")."""
+    if len(projects) == 1:
+        return projects[0]
+    labels: set[str] = set()
+    raw_labels: object = issue.get("labels")
+    if isinstance(raw_labels, list):
+        for label in cast(list[object], raw_labels):
+            if isinstance(label, dict):
+                name = payload_text(cast(dict[str, Any], label), "name")
+                if name:
+                    labels.add(name.strip().upper())
+    title = (payload_text(issue, "title") or "").upper()
+    for project in projects:
+        key = project.key.upper()
+        if key in labels or re.search(rf"\[{re.escape(key)}\]", title):
+            return project
+    return None
 
 
 async def _actor(session: AsyncSession, project: Project, login: str | None) -> User | None:

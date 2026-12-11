@@ -763,7 +763,7 @@
           "projects"
         ],
         "summary": "Create Project",
-        "description": "A new project; with JOUR_FIXE, a customer's project starts with a \"Jour fixe\" task. 409\n`project_github_repo_taken` when another project has one of its GitHub repos.",
+        "description": "A new project; with JOUR_FIXE, a customer's project starts with a \"Jour fixe\" task. 409\nwhen the customer already has a project of that name.",
         "operationId": "create_project",
         "requestBody": {
           "required": true,

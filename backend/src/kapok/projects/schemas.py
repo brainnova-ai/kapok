@@ -58,8 +58,7 @@ class ProjectUpdate(BaseModel):
     budget_period: BudgetPeriod | None = None
     # Sent: replaces the owners ([] removes them all).
     owner_ids: list[uuid.UUID] | None = None
-    # Sent: replaces them ([] removes them all). 409 `project_github_repo_taken` when
-    # another project has one of them.
+    # Sent: replaces them ([] removes them all).
     github_repos: GithubRepos | None = None
     archived: bool | None = None
 

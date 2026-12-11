@@ -552,7 +552,6 @@ export default interface Resources {
       "oauth_redirect_invalid": "Diese Anfrage würde dich an eine Adresse schicken, die nicht zu Claude gehört. Sie wurde nicht ausgeführt.",
       "oauth_request_invalid": "Diese Anfrage ist unvollständig oder ungültig. Starte das Verbinden in Claude noch einmal.",
       "project_customer_required": "Ein Projekt braucht einen Kunden; nur Vorlagen haben keinen.",
-      "project_github_repo_taken": "Ein anderes Projekt nimmt schon Issues aus diesem Repository auf.",
       "project_month_locked": "Das Projekt kann nicht zu einem anderen Kunden wechseln: Es hat Zeiten in einem Monat, der für den bisherigen oder den neuen Kunden abgerechnet ist.",
       "project_name_taken": "Dieser Kunde hat schon ein Projekt mit diesem Namen.",
       "project_not_found": "Dieses Projekt gibt es nicht mehr.",
@@ -717,7 +716,7 @@ export default interface Resources {
       "repos": {
         "add": "Repo verbinden",
         "connect": "Verbinden",
-        "description": "Jedes neue Issue in diesen Repos wird eine Aufgabe in diesem Projekt; ein geschlossenes Issue setzt sie auf erledigt.",
+        "description": "Jedes neue Issue in diesen Repos wird eine Aufgabe in diesem Projekt; ein geschlossenes Issue setzt sie auf erledigt. Teilen sich mehrere Projekte ein Repo, kommen nur Issues mit dem Label {{key}} oder „[{{key}}]“ im Titel hierher.",
         "input": "GitHub-Repo",
         "remove": "{{repo}} trennen",
         "title": "GitHub-Repos"
@@ -1233,7 +1232,7 @@ export default interface Resources {
         "customerRequired": "Bitte wähl einen Kunden aus.",
         "editTitle": "Projekt bearbeiten",
         "githubRepos": "GitHub-Repos",
-        "githubReposDescription": "Jedes neue Issue darin wird eine Aufgabe in diesem Projekt; ein geschlossenes Issue setzt sie auf erledigt. Mehrere mit Komma trennen.",
+        "githubReposDescription": "Jedes neue Issue darin wird eine Aufgabe in diesem Projekt; ein geschlossenes Issue setzt sie auf erledigt. Teilen sich mehrere Projekte ein Repo, nur Issues mit dem Projekt-Key als Label oder in eckigen Klammern im Titel. Mehrere mit Komma trennen.",
         "githubReposInvalid": "Bitte als „Organisation/Repo“ angeben, höchstens 20.",
         "githubReposPlaceholder": "z. B. acme/website",
         "name": "Name",

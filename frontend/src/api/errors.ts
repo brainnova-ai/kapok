@@ -35,8 +35,6 @@ const messages = {
   file_type_unsupported: (t: TFunction) => t("errors.file_type_unsupported"),
   files_unavailable: (t: TFunction) => t("errors.files_unavailable"),
   github_not_set_up: (t: TFunction) => t("errors.github_not_set_up"),
-  project_github_repo_taken: (t: TFunction) =>
-    t("errors.project_github_repo_taken"),
   github_signature_invalid: (t: TFunction) =>
     t("errors.github_signature_invalid"),
   category_name_taken: (t: TFunction) => t("errors.category_name_taken"),

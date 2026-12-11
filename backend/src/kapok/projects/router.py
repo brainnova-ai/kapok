@@ -38,7 +38,7 @@ async def create_project(
     data: ProjectCreate, session: SessionDep, user: CurrentUser
 ) -> ProjectRead:
     """A new project; with JOUR_FIXE, a customer's project starts with a "Jour fixe" task. 409
-    `project_github_repo_taken` when another project has one of its GitHub repos."""
+    when the customer already has a project of that name."""
     return ProjectRead.model_validate(await tasks.create_project(session, data, user))
 
 
