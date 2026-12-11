@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
-import { errorCode, useApiErrorMessage } from "@/api/errors"
+import { useApiErrorMessage } from "@/api/errors"
 import { useListCustomers } from "@/api/generated/customers/customers"
 import {
   BudgetPeriod,
@@ -205,15 +205,7 @@ function ProjectForm({
           })
         }
       } catch (error) {
-        if (errorCode(error) === "project_github_repo_taken") {
-          formApi.setFieldMeta("githubRepos", (meta) => ({
-            ...meta,
-            errorMap: {
-              ...meta.errorMap,
-              onSubmit: { message: errorMessage(error) },
-            },
-          }))
-        } else if (!showNameTaken(formApi, error, errorMessage(error))) {
+        if (!showNameTaken(formApi, error, errorMessage(error))) {
           toast.error(errorMessage(error))
         }
       }

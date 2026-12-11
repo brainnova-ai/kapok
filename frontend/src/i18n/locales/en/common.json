@@ -550,7 +550,6 @@
     "oauth_redirect_invalid": "This request would send you to an address that isn't Claude's. It wasn't carried out.",
     "oauth_request_invalid": "This request is incomplete or invalid. Start connecting in Claude again.",
     "project_customer_required": "A project needs a customer; only templates have none.",
-    "project_github_repo_taken": "Another project already takes issues from this repository.",
     "project_month_locked": "The project can't move to another customer: it has time in a month that is invoiced for the current or the new customer.",
     "project_name_taken": "This customer already has a project with this name.",
     "project_not_found": "This project no longer exists.",
@@ -715,7 +714,7 @@
     "repos": {
       "add": "Connect repo",
       "connect": "Connect",
-      "description": "Every new issue in these repos becomes a task in this project; closing the issue sets it to done.",
+      "description": "Every new issue in these repos becomes a task in this project; closing the issue sets it to done. When several projects share a repo, only issues labelled {{key}} or with “[{{key}}]” in the title come here.",
       "input": "GitHub repo",
       "remove": "Disconnect {{repo}}",
       "title": "GitHub repos"
@@ -1231,7 +1230,7 @@
       "customerRequired": "Select a customer.",
       "editTitle": "Edit project",
       "githubRepos": "GitHub repos",
-      "githubReposDescription": "Every new issue there becomes a task in this project; closing the issue sets it to done. Separate several with commas.",
+      "githubReposDescription": "Every new issue there becomes a task in this project; closing the issue sets it to done. When several projects share a repo, only issues with the project key as a label or in square brackets in the title. Separate several with commas.",
       "githubReposInvalid": "Please enter them as \"organization/repo\", at most 20.",
       "githubReposPlaceholder": "e.g. acme/website",
       "name": "Name",

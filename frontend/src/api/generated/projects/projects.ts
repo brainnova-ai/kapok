@@ -207,7 +207,7 @@ export const getCreateProjectUrl = () => {
 
 /**
  * A new project; with JOUR_FIXE, a customer's project starts with a "Jour fixe" task. 409
- * `project_github_repo_taken` when another project has one of its GitHub repos.
+ * when the customer already has a project of that name.
  * @summary Create Project
  */
 export const createProject = async (projectCreate: ProjectCreate, options?: Parameters<typeof apiFetch>[1]): Promise<ProjectRead> => {
@@ -261,7 +261,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     /**
  * A new project; with JOUR_FIXE, a customer's project starts with a "Jour fixe" task. 409
- * `project_github_repo_taken` when another project has one of its GitHub repos.
+ * when the customer already has a project of that name.
  * @summary Create Project
  */
 export const useCreateProject = <TError = ErrorType<ErrorResponse>,

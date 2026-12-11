@@ -95,7 +95,7 @@ export function ProjectGithubRepos({ project }: { project: ProjectRead }) {
         <div className="flex flex-col gap-1">
           <h2 className="text-base font-semibold">{t("github.repos.title")}</h2>
           <p className="text-muted-foreground text-sm">
-            {t("github.repos.description")}
+            {t("github.repos.description", { key: project.key })}
           </p>
         </div>
         {editable && !adding && (

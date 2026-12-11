@@ -35,26 +35,12 @@ OWNER_INVALID = "project_owner_invalid"
 
 # Templates aren't billed, so they have none of these.
 _BILLING_FIELDS = ("customer_id", "hourly_rate_cents", "budget_minutes")
-GITHUB_REPO_TAKEN = "project_github_repo_taken"
 
 
-async def _check_github_repos(
-    session: AsyncSession, repos: list[str], project_id: uuid.UUID | None = None
-) -> list[str]:
-    """The repositories once each, sorted; 409 when another project (not archived) has
-    one of them, since an issue can only become one task."""
-    repos = sorted(set(repos))
-    if repos:
-        taken = await session.scalar(
-            select(Project.id).where(
-                Project.github_repos.overlap(repos),
-                Project.archived_at.is_(None),
-                Project.id != project_id if project_id is not None else literal(True),
-            )
-        )
-        if taken is not None:
-            raise api_error(status.HTTP_409_CONFLICT, GITHUB_REPO_TAKEN)
-    return repos
+def _github_repos(repos: list[str]) -> list[str]:
+    """The repositories once each, sorted. Several projects may share one (github/issues.py
+    says where its issues go then)."""
+    return sorted(set(repos))
 
 
 def _select_projects() -> Select[Project]:
@@ -189,7 +175,7 @@ async def add_project(session: AsyncSession, data: ProjectCreate) -> Project:
         raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, CUSTOMER_REQUIRED)
     else:
         await customers.get_customer(session, data.customer_id)  # 404 if it doesn't exist
-        values["github_repos"] = await _check_github_repos(session, data.github_repos)
+        values["github_repos"] = _github_repos(data.github_repos)
     values["color"] = data.color or await least_used_color(session)
     # Templates' keys start with V (Vorlage), so they don't take the key a real project of the
     # same name wants ("Website": template VWEB, project WEB).
@@ -239,9 +225,7 @@ async def update_project(
         for field in (*_BILLING_FIELDS, "github_repos"):
             changes.pop(field, None)  # ignored, as on create
     if changes.get("github_repos") is not None:
-        changes["github_repos"] = await _check_github_repos(
-            session, changes["github_repos"], project.id
-        )
+        changes["github_repos"] = _github_repos(changes["github_repos"])
     elif "github_repos" in changes:
         del changes["github_repos"]
     if "customer_id" in changes:

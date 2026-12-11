@@ -57,7 +57,7 @@ export const ListProjectsResponse = zod.array(ListProjectsResponseItem)
 
 /**
  * A new project; with JOUR_FIXE, a customer's project starts with a "Jour fixe" task. 409
- * `project_github_repo_taken` when another project has one of its GitHub repos.
+ * when the customer already has a project of that name.
  * @summary Create Project
  */
 export const createProjectBodyIsTemplateDefault = false;

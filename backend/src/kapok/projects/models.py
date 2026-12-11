@@ -80,7 +80,7 @@ class Project(IdMixin, TimestampMixin, Base):
         server_default=BudgetPeriod.TOTAL.value,
     )
     # GitHub repositories ("owner/name", lower case) whose new issues become tasks here
-    # (github/); a repository belongs to one project at most.
+    # (github/issues.py; one shared by several projects: those naming the project's key).
     github_repos: Mapped[list[str]] = mapped_column(
         ARRAY(String(200)), default=list, server_default="{}"
     )

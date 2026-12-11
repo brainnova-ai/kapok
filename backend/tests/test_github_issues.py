@@ -71,6 +71,7 @@ def issue(
     state_reason: str | None = None,
     title: str = "Kontaktformular sendet nicht",
     body: str | None = "Beim Absenden kommt ein **Fehler**.",
+    labels: tuple[str, ...] = (),
 ) -> Json:
     return {
         "action": action,
@@ -84,6 +85,7 @@ def issue(
             "state": state,
             "state_reason": state_reason,
             "user": {"login": author},
+            "labels": [{"name": label} for label in labels],
             "updated_at": "2026-11-18T09:00:00Z",
         },
     }
@@ -159,7 +161,7 @@ async def test_issues_of_other_repositories_and_projects_without_owners_are_left
     assert await project_tasks(client, project) == []
 
 
-async def test_a_repository_belongs_to_one_project(
+async def test_a_shared_repository_sends_issues_where_they_name_the_project(
     client: httpx2.AsyncClient, project: Json
 ) -> None:
     other = await client.post(
@@ -167,14 +169,55 @@ async def test_a_repository_belongs_to_one_project(
         json={
             "customer_id": project["customer"]["id"],
             "name": "App",
+            "owner_ids": [owner["id"] for owner in project["owners"]],
             "github_repos": ["acme/website"],
         },
     )
-    assert other.status_code == 409
-    assert other.json()["detail"]["code"] == "project_github_repo_taken"
+    assert other.status_code == 201, other.text
+    app = other.json()
 
+    # Naming no project: no task anywhere.
+    await deliver(client, "issues", issue("opened", number=1))
+    assert await project_tasks(client, project) == []
+    assert await project_tasks(client, app) == []
+
+    # A label, or the key in brackets in the title.
+    await deliver(client, "issues", issue("opened", number=2, labels=("bug", app["key"])))
+    await deliver(client, "issues", issue("opened", number=3, title=f"[{project['key']}] Menü"))
+    assert [t["title"] for t in await project_tasks(client, app)] == [
+        "Kontaktformular sendet nicht"
+    ]
+    assert [t["title"] for t in await project_tasks(client, project)] == [
+        f"[{project['key']}] Menü"
+    ]
+
+    # Labelled later: the task comes then, once; closing it finishes that task.
+    await deliver(client, "issues", issue("labeled", number=1, labels=(app["key"].lower(),)))
+    await deliver(client, "issues", issue("labeled", number=1, labels=(app["key"],)))
+    assert len(await project_tasks(client, app)) == 2
+    await deliver(client, "issues", issue("closed", number=1, state="closed", labels=(app["key"],)))
+    statuses = {t["title"]: t["status"] for t in await project_tasks(client, app)}
+    assert list(statuses.values()).count("done") == 1
+
+    # An issue closed before it named a project doesn't come.
+    await deliver(client, "issues", issue("edited", number=4, state="closed", labels=(app["key"],)))
+    assert len(await project_tasks(client, app)) == 2
+
+
+async def test_a_label_added_later_brings_nothing_to_a_repository_of_one_project(
+    client: httpx2.AsyncClient, project: Json
+) -> None:
+    # The issue was opened before the repository was connected: it stays on GitHub.
+    await deliver(client, "issues", issue("labeled", labels=("bug",)))
+    assert await project_tasks(client, project) == []
+
+
+async def test_repositories_are_kept_once_each_and_checked(
+    client: httpx2.AsyncClient, project: Json
+) -> None:
     response = await client.patch(
-        f"/api/projects/{project['id']}", json={"github_repos": ["acme/website", "acme/app"]}
+        f"/api/projects/{project['id']}",
+        json={"github_repos": ["acme/website", "acme/app", "ACME/app"]},
     )
     assert response.json()["github_repos"] == ["acme/app", "acme/website"]
     bad = await client.patch(f"/api/projects/{project['id']}", json={"github_repos": ["nope"]})
