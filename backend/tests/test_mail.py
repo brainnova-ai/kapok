@@ -25,6 +25,7 @@ from kapok.mail.content import (
     VACATION_FAULI_CID,
     MissingHours,
     de_date,
+    missing_line,
     wordmark_size,
 )
 from kapok.mail.sender import MailError, SmtpMailer, use_mailer
@@ -517,3 +518,51 @@ async def test_vacations_alone_bring_the_digest(
     text = text_of(message)
     assert "Nichts fällig, nichts Neues." in text
     assert "WER IST HEUTE IM URLAUB?\n- Tester" in text
+
+
+async def test_the_week_s_overtime_makes_up_for_missing_hours(
+    client: httpx2.AsyncClient, session: AsyncSession, project: Json, user: User
+) -> None:
+    # A Thursday whose Monday to Wednesday are workdays.
+    thursday = next_workday()
+    while thursday.weekday() != 3 or holidays_between(
+        thursday - timedelta(days=3), thursday - timedelta(days=1)
+    ):
+        thursday += timedelta(days=1)
+    monday, tuesday, wednesday = (thursday - timedelta(days=n) for n in (3, 2, 1))
+    await client.post(
+        "/api/work-schedules",
+        json={
+            "valid_from": (monday - timedelta(days=28)).isoformat(),
+            "weekday_minutes": EIGHT_HOURS,
+        },
+    )
+    # The week before doesn't count: only Monday on.
+    await log_minutes(client, project, monday - timedelta(days=3), 600)
+    await log_minutes(client, project, monday, 500)  # +0:20
+    await log_minutes(client, project, tuesday, 490)  # +0:10
+    await log_minutes(client, project, wednesday, 450)  # -0:30: covered
+    assert await missing_hours(session, user, thursday) is None
+
+    # Ten minutes more missing on Wednesday than the week's overtime makes up for.
+    entries = await client.get(
+        "/api/time-entries",
+        params={"date_from": wednesday.isoformat(), "date_to": wednesday.isoformat()},
+    )
+    [entry] = entries.json()
+    response = await client.patch(
+        f"/api/time-entries/{entry['id']}", json={"duration_minutes": 440}
+    )
+    assert response.status_code == 200, response.text
+    missing = await missing_hours(session, user, thursday)
+    assert missing == MissingHours(
+        day=wednesday, logged_minutes=440, capacity_minutes=480, credit_minutes=30
+    )
+    assert missing is not None
+    assert missing.short_minutes == 10
+    line = missing_line(missing, UserLocale.DE)
+    assert line.context.startswith(
+        "Mit 0:30 h Überstunden aus der Woche verrechnet fehlen noch 0:10 h."
+    )
+    assert line.badge is not None
+    assert line.badge[0] == "0:10 h fehlen"

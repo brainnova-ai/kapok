@@ -53,6 +53,8 @@ TEXTS: dict[UserLocale, dict[str, str]] = {
         "missing_title": "Stunden nachtragen",
         "missing_line": "{weekday}, {date}: {logged} von {capacity} erfasst",
         "missing_context": "Es fehlen noch {missing}. Trag sie im Stundenzettel nach.",
+        "missing_context_credit": "Mit {credit} Überstunden aus der Woche verrechnet fehlen "
+        "noch {missing}. Trag sie im Stundenzettel nach.",
         "missing_badge": "{missing} fehlen",
         "missing_preview": "{missing} nachzutragen",
         "mention": "{name} hat dich in {key} erwähnt",
@@ -92,6 +94,8 @@ TEXTS: dict[UserLocale, dict[str, str]] = {
         "missing_title": "Hours to log",
         "missing_line": "{weekday}, {date}: {logged} of {capacity} logged",
         "missing_context": "{missing} still missing. Add them in the timesheet.",
+        "missing_context_credit": "With {credit} of overtime from the week, {missing} still "
+        "missing. Add them in the timesheet.",
         "missing_badge": "{missing} missing",
         "missing_preview": "{missing} to log",
         "mention": "{name} mentioned you in {key}",
@@ -172,11 +176,18 @@ WEEKDAYS: dict[UserLocale, list[str]] = {
 
 @dataclass(frozen=True)
 class MissingHours:
-    """The last workday on which less was logged than the weekly hours plan."""
+    """The last workday on which less was logged than the weekly hours plan, more than
+    the overtime earlier that week (`credit_minutes`, used up against it) makes up."""
 
     day: date
     logged_minutes: int
     capacity_minutes: int
+    credit_minutes: int = 0
+
+    @property
+    def short_minutes(self) -> int:
+        """What's still to log after the week's overtime."""
+        return self.capacity_minutes - self.logged_minutes - self.credit_minutes
 
 
 @dataclass(frozen=True)
@@ -209,7 +220,12 @@ def hours(minutes: int) -> str:
 
 def missing_line(missing: MissingHours, locale: UserLocale) -> Line:
     texts = TEXTS[locale]
-    short = hours(missing.capacity_minutes - missing.logged_minutes)
+    short = hours(missing.short_minutes)
+    context = (
+        texts["missing_context_credit"].format(missing=short, credit=hours(missing.credit_minutes))
+        if missing.credit_minutes
+        else texts["missing_context"].format(missing=short)
+    )
     monday = missing.day - timedelta(days=missing.day.weekday())
     return Line(
         texts["missing_line"].format(
@@ -218,7 +234,7 @@ def missing_line(missing: MissingHours, locale: UserLocale) -> Line:
             logged=hours(missing.logged_minutes),
             capacity=hours(missing.capacity_minutes),
         ),
-        texts["missing_context"].format(missing=short),
+        context,
         app_url("/timesheet", {"week": monday.isoformat()}),
         badge=(texts["missing_badge"].format(missing=short), WARNING),
     )
@@ -619,7 +635,7 @@ def digest_email(
     text_parts += [f"{texts['open_app']}: {url}", texts["footer"]]
     preview = texts["digest_preview"].format(due=len(due), news=len(news) + more)
     if missing is not None:
-        short = hours(missing.capacity_minutes - missing.logged_minutes)
+        short = hours(missing.short_minutes)
         preview = f"{texts['missing_preview'].format(missing=short)} · {preview}"
     html = _page(heading, preview, blocks, (texts["open_app"], url), texts["footer"], after)
     subject = texts["digest_subject"].format(date=de_date(today))
