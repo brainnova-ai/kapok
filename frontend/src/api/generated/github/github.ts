@@ -85,9 +85,10 @@ export const listGithubLinks = async (params: ListGithubLinksParams, options?: P
 
 
 export const getListGithubLinksQueryKey = (params?: ListGithubLinksParams,) => {
-    return [
+    const queryKey = [
     `/api/github/links`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listGithubLinks>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -106,7 +107,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listGithubLinks>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listGithubLinks>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listGithubLinks>>, TError> }
 }
 
 export type ListGithubLinksQueryResult = NonNullable<Awaited<ReturnType<typeof listGithubLinks>>>
@@ -127,7 +128,7 @@ export function useListGithubLinks<TData = Awaited<ReturnType<typeof listGithubL
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listGithubLinks>>, TError> }
 /**
  * The issue the task came from and the pull requests, branches and commits on GitHub
  * that name it, in that order, each newest first.
@@ -142,7 +143,7 @@ export function useListGithubLinks<TData = Awaited<ReturnType<typeof listGithubL
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listGithubLinks>>, TError> }
 /**
  * The issue the task came from and the pull requests, branches and commits on GitHub
  * that name it, in that order, each newest first.
@@ -151,7 +152,7 @@ export function useListGithubLinks<TData = Awaited<ReturnType<typeof listGithubL
 export function useListGithubLinks<TData = Awaited<ReturnType<typeof listGithubLinks>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListGithubLinksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGithubLinks>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listGithubLinks>>, TError> }
 /**
  * The issue the task came from and the pull requests, branches and commits on GitHub
  * that name it, in that order, each newest first.
@@ -160,11 +161,11 @@ export function useListGithubLinks<TData = Awaited<ReturnType<typeof listGithubL
 export function useListGithubLinks<TData = Awaited<ReturnType<typeof listGithubLinks>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListGithubLinksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listGithubLinks>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listGithubLinks>>, TError> } {
 
   const queryOptions = getListGithubLinksQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listGithubLinks>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

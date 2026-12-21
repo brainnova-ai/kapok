@@ -121,9 +121,10 @@ export const listTimeEntries = async (params?: ListTimeEntriesParams, options?: 
 
 
 export const getListTimeEntriesQueryKey = (params?: ListTimeEntriesParams,) => {
-    return [
+    const queryKey = [
     `/api/time-entries`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listTimeEntries>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -142,7 +143,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTimeEntries>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTimeEntries>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTimeEntries>>, TError> }
 }
 
 export type ListTimeEntriesQueryResult = NonNullable<Awaited<ReturnType<typeof listTimeEntries>>>
@@ -163,7 +164,7 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTimeEntries>>, TError> }
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
  * `with_subtasks` adds the time on `task_id`'s subtasks.
@@ -178,7 +179,7 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTimeEntries>>, TError> }
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
  * `with_subtasks` adds the time on `task_id`'s subtasks.
@@ -187,7 +188,7 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
 export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEntries>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListTimeEntriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTimeEntries>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTimeEntries>>, TError> }
 /**
  * Newest first. Repeat `user_id`, `project_id` or `customer_id` to match any of several.
  * `with_subtasks` adds the time on `task_id`'s subtasks.
@@ -196,11 +197,11 @@ export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEnt
 export function useListTimeEntries<TData = Awaited<ReturnType<typeof listTimeEntries>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListTimeEntriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTimeEntries>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTimeEntries>>, TError> } {
 
   const queryOptions = getListTimeEntriesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTimeEntries>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -309,9 +310,10 @@ export const getRunningTimer = async ( options?: Parameters<typeof apiFetch>[1])
 
 
 export const getGetRunningTimerQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/time-entries/timer`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getRunningTimer>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -330,7 +332,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRunningTimer>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRunningTimer>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRunningTimer>>, TError> }
 }
 
 export type GetRunningTimerQueryResult = NonNullable<Awaited<ReturnType<typeof getRunningTimer>>>
@@ -350,7 +352,7 @@ export function useGetRunningTimer<TData = Awaited<ReturnType<typeof getRunningT
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRunningTimer>>, TError> }
 /**
  * The current user's running timer, or null.
  * @summary Get Running Timer
@@ -364,7 +366,7 @@ export function useGetRunningTimer<TData = Awaited<ReturnType<typeof getRunningT
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRunningTimer>>, TError> }
 /**
  * The current user's running timer, or null.
  * @summary Get Running Timer
@@ -372,7 +374,7 @@ export function useGetRunningTimer<TData = Awaited<ReturnType<typeof getRunningT
 export function useGetRunningTimer<TData = Awaited<ReturnType<typeof getRunningTimer>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRunningTimer>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRunningTimer>>, TError> }
 /**
  * The current user's running timer, or null.
  * @summary Get Running Timer
@@ -380,11 +382,11 @@ export function useGetRunningTimer<TData = Awaited<ReturnType<typeof getRunningT
 export function useGetRunningTimer<TData = Awaited<ReturnType<typeof getRunningTimer>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRunningTimer>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRunningTimer>>, TError> } {
 
   const queryOptions = getGetRunningTimerQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRunningTimer>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -642,9 +644,10 @@ export const getTimeEntry = async (entryId: string, options?: Parameters<typeof 
 
 
 export const getGetTimeEntryQueryKey = (entryId: string,) => {
-    return [
+    const queryKey = [
     `/api/time-entries/${entryId}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getTimeEntry>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -663,7 +666,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: entryId !== null && entryId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTimeEntry>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: entryId !== null && entryId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTimeEntry>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeEntry>>, TError> }
 }
 
 export type GetTimeEntryQueryResult = NonNullable<Awaited<ReturnType<typeof getTimeEntry>>>
@@ -680,7 +683,7 @@ export function useGetTimeEntry<TData = Awaited<ReturnType<typeof getTimeEntry>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeEntry>>, TError> }
 /** @summary Get Time Entry */
 export function useGetTimeEntry<TData = Awaited<ReturnType<typeof getTimeEntry>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  entryId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTimeEntry>>, TError, TData>> & Pick<
@@ -691,21 +694,21 @@ export function useGetTimeEntry<TData = Awaited<ReturnType<typeof getTimeEntry>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeEntry>>, TError> }
 /** @summary Get Time Entry */
 export function useGetTimeEntry<TData = Awaited<ReturnType<typeof getTimeEntry>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  entryId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTimeEntry>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeEntry>>, TError> }
 /** @summary Get Time Entry */
 export function useGetTimeEntry<TData = Awaited<ReturnType<typeof getTimeEntry>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  entryId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTimeEntry>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeEntry>>, TError> } {
 
   const queryOptions = getGetTimeEntryQueryOptions(entryId,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeEntry>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

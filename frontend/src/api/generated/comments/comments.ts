@@ -111,9 +111,10 @@ export const listComments = async (params?: ListCommentsParams, options?: Parame
 
 
 export const getListCommentsQueryKey = (params?: ListCommentsParams,) => {
-    return [
+    const queryKey = [
     `/api/comments`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listComments>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -132,7 +133,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listComments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listComments>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listComments>>, TError> }
 }
 
 export type ListCommentsQueryResult = NonNullable<Awaited<ReturnType<typeof listComments>>>
@@ -152,7 +153,7 @@ export function useListComments<TData = Awaited<ReturnType<typeof listComments>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listComments>>, TError> }
 /**
  * Pass exactly one of `task_id` or `project_id` (the project's own chat).
  * @summary List Comments
@@ -166,7 +167,7 @@ export function useListComments<TData = Awaited<ReturnType<typeof listComments>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listComments>>, TError> }
 /**
  * Pass exactly one of `task_id` or `project_id` (the project's own chat).
  * @summary List Comments
@@ -174,7 +175,7 @@ export function useListComments<TData = Awaited<ReturnType<typeof listComments>>
 export function useListComments<TData = Awaited<ReturnType<typeof listComments>>, TError = ErrorType<ErrorResponse>>(
  params?: ListCommentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listComments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listComments>>, TError> }
 /**
  * Pass exactly one of `task_id` or `project_id` (the project's own chat).
  * @summary List Comments
@@ -182,11 +183,11 @@ export function useListComments<TData = Awaited<ReturnType<typeof listComments>>
 export function useListComments<TData = Awaited<ReturnType<typeof listComments>>, TError = ErrorType<ErrorResponse>>(
  params?: ListCommentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listComments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listComments>>, TError> } {
 
   const queryOptions = getListCommentsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listComments>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

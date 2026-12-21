@@ -120,9 +120,10 @@ export const listWorkSchedules = async (params?: ListWorkSchedulesParams, option
 
 
 export const getListWorkSchedulesQueryKey = (params?: ListWorkSchedulesParams,) => {
-    return [
+    const queryKey = [
     `/api/work-schedules`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listWorkSchedules>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -141,7 +142,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkSchedules>>, TError> }
 }
 
 export type ListWorkSchedulesQueryResult = NonNullable<Awaited<ReturnType<typeof listWorkSchedules>>>
@@ -161,7 +162,7 @@ export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkS
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkSchedules>>, TError> }
 /**
  * Someone's weekly hours versions (default: yours), newest first.
  * @summary List Work Schedules
@@ -175,7 +176,7 @@ export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkS
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkSchedules>>, TError> }
 /**
  * Someone's weekly hours versions (default: yours), newest first.
  * @summary List Work Schedules
@@ -183,7 +184,7 @@ export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkS
 export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListWorkSchedulesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkSchedules>>, TError> }
 /**
  * Someone's weekly hours versions (default: yours), newest first.
  * @summary List Work Schedules
@@ -191,11 +192,11 @@ export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkS
 export function useListWorkSchedules<TData = Awaited<ReturnType<typeof listWorkSchedules>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListWorkSchedulesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkSchedules>>, TError> } {
 
   const queryOptions = getListWorkSchedulesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkSchedules>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -304,9 +305,10 @@ export const listTeamWorkSchedules = async ( options?: Parameters<typeof apiFetc
 
 
 export const getListTeamWorkSchedulesQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/work-schedules/team`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -325,7 +327,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError> }
 }
 
 export type ListTeamWorkSchedulesQueryResult = NonNullable<Awaited<ReturnType<typeof listTeamWorkSchedules>>>
@@ -345,7 +347,7 @@ export function useListTeamWorkSchedules<TData = Awaited<ReturnType<typeof listT
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError> }
 /**
  * Every active person's weekly hours versions, newest first (one request).
  * @summary List Team Work Schedules
@@ -359,7 +361,7 @@ export function useListTeamWorkSchedules<TData = Awaited<ReturnType<typeof listT
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError> }
 /**
  * Every active person's weekly hours versions, newest first (one request).
  * @summary List Team Work Schedules
@@ -367,7 +369,7 @@ export function useListTeamWorkSchedules<TData = Awaited<ReturnType<typeof listT
 export function useListTeamWorkSchedules<TData = Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError> }
 /**
  * Every active person's weekly hours versions, newest first (one request).
  * @summary List Team Work Schedules
@@ -375,11 +377,11 @@ export function useListTeamWorkSchedules<TData = Awaited<ReturnType<typeof listT
 export function useListTeamWorkSchedules<TData = Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError> } {
 
   const queryOptions = getListTeamWorkSchedulesQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTeamWorkSchedules>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -504,9 +506,10 @@ export const listAbsences = async (params: ListAbsencesParams, options?: Paramet
 
 
 export const getListAbsencesQueryKey = (params?: ListAbsencesParams,) => {
-    return [
+    const queryKey = [
     `/api/absences`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listAbsences>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -525,7 +528,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAbsences>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAbsences>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAbsences>>, TError> }
 }
 
 export type ListAbsencesQueryResult = NonNullable<Awaited<ReturnType<typeof listAbsences>>>
@@ -545,7 +548,7 @@ export function useListAbsences<TData = Awaited<ReturnType<typeof listAbsences>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAbsences>>, TError> }
 /**
  * Everyone's absences that touch the range (both days included).
  * @summary List Absences
@@ -559,7 +562,7 @@ export function useListAbsences<TData = Awaited<ReturnType<typeof listAbsences>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAbsences>>, TError> }
 /**
  * Everyone's absences that touch the range (both days included).
  * @summary List Absences
@@ -567,7 +570,7 @@ export function useListAbsences<TData = Awaited<ReturnType<typeof listAbsences>>
 export function useListAbsences<TData = Awaited<ReturnType<typeof listAbsences>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListAbsencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAbsences>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAbsences>>, TError> }
 /**
  * Everyone's absences that touch the range (both days included).
  * @summary List Absences
@@ -575,11 +578,11 @@ export function useListAbsences<TData = Awaited<ReturnType<typeof listAbsences>>
 export function useListAbsences<TData = Awaited<ReturnType<typeof listAbsences>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListAbsencesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAbsences>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAbsences>>, TError> } {
 
   const queryOptions = getListAbsencesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAbsences>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -767,9 +770,10 @@ export const listHolidays = async (params: ListHolidaysParams, options?: Paramet
 
 
 export const getListHolidaysQueryKey = (params?: ListHolidaysParams,) => {
-    return [
+    const queryKey = [
     `/api/holidays`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listHolidays>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -788,7 +792,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listHolidays>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listHolidays>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listHolidays>>, TError> }
 }
 
 export type ListHolidaysQueryResult = NonNullable<Awaited<ReturnType<typeof listHolidays>>>
@@ -808,7 +812,7 @@ export function useListHolidays<TData = Awaited<ReturnType<typeof listHolidays>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listHolidays>>, TError> }
 /**
  * Public holidays in the company's state (at most a year at a time).
  * @summary List Holidays
@@ -822,7 +826,7 @@ export function useListHolidays<TData = Awaited<ReturnType<typeof listHolidays>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listHolidays>>, TError> }
 /**
  * Public holidays in the company's state (at most a year at a time).
  * @summary List Holidays
@@ -830,7 +834,7 @@ export function useListHolidays<TData = Awaited<ReturnType<typeof listHolidays>>
 export function useListHolidays<TData = Awaited<ReturnType<typeof listHolidays>>, TError = ErrorType<ErrorResponse>>(
  params: ListHolidaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listHolidays>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listHolidays>>, TError> }
 /**
  * Public holidays in the company's state (at most a year at a time).
  * @summary List Holidays
@@ -838,11 +842,11 @@ export function useListHolidays<TData = Awaited<ReturnType<typeof listHolidays>>
 export function useListHolidays<TData = Awaited<ReturnType<typeof listHolidays>>, TError = ErrorType<ErrorResponse>>(
  params: ListHolidaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listHolidays>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listHolidays>>, TError> } {
 
   const queryOptions = getListHolidaysQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listHolidays>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -888,9 +892,10 @@ export const getTeamCapacity = async (params: GetTeamCapacityParams, options?: P
 
 
 export const getGetTeamCapacityQueryKey = (params?: GetTeamCapacityParams,) => {
-    return [
+    const queryKey = [
     `/api/capacity/team`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getTeamCapacity>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -909,7 +914,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeamCapacity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeamCapacity>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTeamCapacity>>, TError> }
 }
 
 export type GetTeamCapacityQueryResult = NonNullable<Awaited<ReturnType<typeof getTeamCapacity>>>
@@ -930,7 +935,7 @@ export function useGetTeamCapacity<TData = Awaited<ReturnType<typeof getTeamCapa
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTeamCapacity>>, TError> }
 /**
  * Every active person's capacity per day (at most a year) and their overtime balance,
  * which counts the days up to today.
@@ -945,7 +950,7 @@ export function useGetTeamCapacity<TData = Awaited<ReturnType<typeof getTeamCapa
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTeamCapacity>>, TError> }
 /**
  * Every active person's capacity per day (at most a year) and their overtime balance,
  * which counts the days up to today.
@@ -954,7 +959,7 @@ export function useGetTeamCapacity<TData = Awaited<ReturnType<typeof getTeamCapa
 export function useGetTeamCapacity<TData = Awaited<ReturnType<typeof getTeamCapacity>>, TError = ErrorType<ErrorResponse>>(
  params: GetTeamCapacityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamCapacity>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTeamCapacity>>, TError> }
 /**
  * Every active person's capacity per day (at most a year) and their overtime balance,
  * which counts the days up to today.
@@ -963,11 +968,11 @@ export function useGetTeamCapacity<TData = Awaited<ReturnType<typeof getTeamCapa
 export function useGetTeamCapacity<TData = Awaited<ReturnType<typeof getTeamCapacity>>, TError = ErrorType<ErrorResponse>>(
  params: GetTeamCapacityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamCapacity>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTeamCapacity>>, TError> } {
 
   const queryOptions = getGetTeamCapacityQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTeamCapacity>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1013,9 +1018,10 @@ export const getCapacity = async (params: GetCapacityParams, options?: Parameter
 
 
 export const getGetCapacityQueryKey = (params?: GetCapacityParams,) => {
-    return [
+    const queryKey = [
     `/api/capacity`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getCapacity>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -1034,7 +1040,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCapacity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCapacity>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCapacity>>, TError> }
 }
 
 export type GetCapacityQueryResult = NonNullable<Awaited<ReturnType<typeof getCapacity>>>
@@ -1055,7 +1061,7 @@ export function useGetCapacity<TData = Awaited<ReturnType<typeof getCapacity>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCapacity>>, TError> }
 /**
  * Someone's capacity per day (default: yours, at most a year) and their overtime
  * balance, which counts the days up to today.
@@ -1070,7 +1076,7 @@ export function useGetCapacity<TData = Awaited<ReturnType<typeof getCapacity>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCapacity>>, TError> }
 /**
  * Someone's capacity per day (default: yours, at most a year) and their overtime
  * balance, which counts the days up to today.
@@ -1079,7 +1085,7 @@ export function useGetCapacity<TData = Awaited<ReturnType<typeof getCapacity>>, 
 export function useGetCapacity<TData = Awaited<ReturnType<typeof getCapacity>>, TError = ErrorType<ErrorResponse>>(
  params: GetCapacityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCapacity>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCapacity>>, TError> }
 /**
  * Someone's capacity per day (default: yours, at most a year) and their overtime
  * balance, which counts the days up to today.
@@ -1088,11 +1094,11 @@ export function useGetCapacity<TData = Awaited<ReturnType<typeof getCapacity>>, 
 export function useGetCapacity<TData = Awaited<ReturnType<typeof getCapacity>>, TError = ErrorType<ErrorResponse>>(
  params: GetCapacityParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCapacity>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCapacity>>, TError> } {
 
   const queryOptions = getGetCapacityQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCapacity>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

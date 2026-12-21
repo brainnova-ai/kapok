@@ -100,9 +100,10 @@ export const listFeedback = async ( options?: Parameters<typeof apiFetch>[1]): P
 
 
 export const getListFeedbackQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/feedback`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listFeedback>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -121,7 +122,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFeedback>>, TError> }
 }
 
 export type ListFeedbackQueryResult = NonNullable<Awaited<ReturnType<typeof listFeedback>>>
@@ -141,7 +142,7 @@ export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFeedback>>, TError> }
 /**
  * All feedback on kapok, newest first, with the task each one became.
  * @summary List Feedback
@@ -155,7 +156,7 @@ export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFeedback>>, TError> }
 /**
  * All feedback on kapok, newest first, with the task each one became.
  * @summary List Feedback
@@ -163,7 +164,7 @@ export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>
 export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFeedback>>, TError> }
 /**
  * All feedback on kapok, newest first, with the task each one became.
  * @summary List Feedback
@@ -171,11 +172,11 @@ export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>
 export function useListFeedback<TData = Awaited<ReturnType<typeof listFeedback>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFeedback>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFeedback>>, TError> } {
 
   const queryOptions = getListFeedbackQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFeedback>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

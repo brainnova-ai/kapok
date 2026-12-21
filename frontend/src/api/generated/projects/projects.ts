@@ -112,9 +112,10 @@ export const listProjects = async (params?: ListProjectsParams, options?: Parame
 
 
 export const getListProjectsQueryKey = (params?: ListProjectsParams,) => {
-    return [
+    const queryKey = [
     `/api/projects`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listProjects>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -133,7 +134,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 }
 
 export type ListProjectsQueryResult = NonNullable<Awaited<ReturnType<typeof listProjects>>>
@@ -153,7 +154,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 /**
  * Projects, or with `templates` only the templates.
  * @summary List Projects
@@ -167,7 +168,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 /**
  * Projects, or with `templates` only the templates.
  * @summary List Projects
@@ -175,7 +176,7 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
 export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> }
 /**
  * Projects, or with `templates` only the templates.
  * @summary List Projects
@@ -183,11 +184,11 @@ export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>
 export function useListProjects<TData = Awaited<ReturnType<typeof listProjects>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListProjectsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjects>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> } {
 
   const queryOptions = getListProjectsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjects>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -452,9 +453,10 @@ export const getProjectByKey = async (key: string, options?: Parameters<typeof a
 
 
 export const getGetProjectByKeyQueryKey = (key: string,) => {
-    return [
+    const queryKey = [
     `/api/projects/by-key/${key}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getProjectByKey>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -473,7 +475,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: key !== null && key !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProjectByKey>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: key !== null && key !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProjectByKey>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProjectByKey>>, TError> }
 }
 
 export type GetProjectByKeyQueryResult = NonNullable<Awaited<ReturnType<typeof getProjectByKey>>>
@@ -490,7 +492,7 @@ export function useGetProjectByKey<TData = Awaited<ReturnType<typeof getProjectB
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProjectByKey>>, TError> }
 /** @summary Get Project By Key */
 export function useGetProjectByKey<TData = Awaited<ReturnType<typeof getProjectByKey>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectByKey>>, TError, TData>> & Pick<
@@ -501,21 +503,21 @@ export function useGetProjectByKey<TData = Awaited<ReturnType<typeof getProjectB
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProjectByKey>>, TError> }
 /** @summary Get Project By Key */
 export function useGetProjectByKey<TData = Awaited<ReturnType<typeof getProjectByKey>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectByKey>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProjectByKey>>, TError> }
 /** @summary Get Project By Key */
 export function useGetProjectByKey<TData = Awaited<ReturnType<typeof getProjectByKey>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProjectByKey>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProjectByKey>>, TError> } {
 
   const queryOptions = getGetProjectByKeyQueryOptions(key,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProjectByKey>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -552,9 +554,10 @@ export const getProject = async (projectId: string, options?: Parameters<typeof 
 
 
 export const getGetProjectQueryKey = (projectId: string,) => {
-    return [
+    const queryKey = [
     `/api/projects/${projectId}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getProject>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -573,7 +576,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProject>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProject>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProject>>, TError> }
 }
 
 export type GetProjectQueryResult = NonNullable<Awaited<ReturnType<typeof getProject>>>
@@ -590,7 +593,7 @@ export function useGetProject<TData = Awaited<ReturnType<typeof getProject>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProject>>, TError> }
 /** @summary Get Project */
 export function useGetProject<TData = Awaited<ReturnType<typeof getProject>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProject>>, TError, TData>> & Pick<
@@ -601,21 +604,21 @@ export function useGetProject<TData = Awaited<ReturnType<typeof getProject>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProject>>, TError> }
 /** @summary Get Project */
 export function useGetProject<TData = Awaited<ReturnType<typeof getProject>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProject>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProject>>, TError> }
 /** @summary Get Project */
 export function useGetProject<TData = Awaited<ReturnType<typeof getProject>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProject>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProject>>, TError> } {
 
   const queryOptions = getGetProjectQueryOptions(projectId,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getProject>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

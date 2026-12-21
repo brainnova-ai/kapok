@@ -87,9 +87,10 @@ export const searchEverything = async (params: SearchEverythingParams, options?:
 
 
 export const getSearchEverythingQueryKey = (params?: SearchEverythingParams,) => {
-    return [
+    const queryKey = [
     `/api/search`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof searchEverything>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -108,7 +109,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchEverything>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchEverything>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof searchEverything>>, TError> }
 }
 
 export type SearchEverythingQueryResult = NonNullable<Awaited<ReturnType<typeof searchEverything>>>
@@ -131,7 +132,7 @@ export function useSearchEverything<TData = Awaited<ReturnType<typeof searchEver
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof searchEverything>>, TError> }
 /**
  * Tasks (by key, title, description and comments), projects and customers; archived
  * ones are left out. Words match from their start, and all of them must match.
@@ -148,7 +149,7 @@ export function useSearchEverything<TData = Awaited<ReturnType<typeof searchEver
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof searchEverything>>, TError> }
 /**
  * Tasks (by key, title, description and comments), projects and customers; archived
  * ones are left out. Words match from their start, and all of them must match.
@@ -159,7 +160,7 @@ export function useSearchEverything<TData = Awaited<ReturnType<typeof searchEver
 export function useSearchEverything<TData = Awaited<ReturnType<typeof searchEverything>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: SearchEverythingParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchEverything>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof searchEverything>>, TError> }
 /**
  * Tasks (by key, title, description and comments), projects and customers; archived
  * ones are left out. Words match from their start, and all of them must match.
@@ -170,11 +171,11 @@ export function useSearchEverything<TData = Awaited<ReturnType<typeof searchEver
 export function useSearchEverything<TData = Awaited<ReturnType<typeof searchEverything>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: SearchEverythingParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchEverything>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof searchEverything>>, TError> } {
 
   const queryOptions = getSearchEverythingQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof searchEverything>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
