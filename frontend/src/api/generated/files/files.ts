@@ -201,9 +201,10 @@ export const listAttachments = async (params?: ListAttachmentsParams, options?: 
 
 
 export const getListAttachmentsQueryKey = (params?: ListAttachmentsParams,) => {
-    return [
+    const queryKey = [
     `/api/files`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listAttachments>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -222,7 +223,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttachments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttachments>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAttachments>>, TError> }
 }
 
 export type ListAttachmentsQueryResult = NonNullable<Awaited<ReturnType<typeof listAttachments>>>
@@ -244,7 +245,7 @@ export function useListAttachments<TData = Awaited<ReturnType<typeof listAttachm
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAttachments>>, TError> }
 /**
  * The files attached to a task, or a project's own files and links together with
  * those of its active tasks; newest first.
@@ -260,7 +261,7 @@ export function useListAttachments<TData = Awaited<ReturnType<typeof listAttachm
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAttachments>>, TError> }
 /**
  * The files attached to a task, or a project's own files and links together with
  * those of its active tasks; newest first.
@@ -270,7 +271,7 @@ export function useListAttachments<TData = Awaited<ReturnType<typeof listAttachm
 export function useListAttachments<TData = Awaited<ReturnType<typeof listAttachments>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAttachmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttachments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAttachments>>, TError> }
 /**
  * The files attached to a task, or a project's own files and links together with
  * those of its active tasks; newest first.
@@ -280,11 +281,11 @@ export function useListAttachments<TData = Awaited<ReturnType<typeof listAttachm
 export function useListAttachments<TData = Awaited<ReturnType<typeof listAttachments>>, TError = ErrorType<ErrorResponse>>(
  params?: ListAttachmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttachments>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAttachments>>, TError> } {
 
   const queryOptions = getListAttachmentsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAttachments>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

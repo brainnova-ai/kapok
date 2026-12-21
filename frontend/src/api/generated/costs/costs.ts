@@ -110,9 +110,10 @@ export const listCostRates = async (params?: ListCostRatesParams, options?: Para
 
 
 export const getListCostRatesQueryKey = (params?: ListCostRatesParams,) => {
-    return [
+    const queryKey = [
     `/api/cost-rates`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listCostRates>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -131,7 +132,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCostRates>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCostRates>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCostRates>>, TError> }
 }
 
 export type ListCostRatesQueryResult = NonNullable<Awaited<ReturnType<typeof listCostRates>>>
@@ -151,7 +152,7 @@ export function useListCostRates<TData = Awaited<ReturnType<typeof listCostRates
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCostRates>>, TError> }
 /**
  * Internal hourly costs per person, newest version first. Admins only.
  * @summary List Cost Rates
@@ -165,7 +166,7 @@ export function useListCostRates<TData = Awaited<ReturnType<typeof listCostRates
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCostRates>>, TError> }
 /**
  * Internal hourly costs per person, newest version first. Admins only.
  * @summary List Cost Rates
@@ -173,7 +174,7 @@ export function useListCostRates<TData = Awaited<ReturnType<typeof listCostRates
 export function useListCostRates<TData = Awaited<ReturnType<typeof listCostRates>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListCostRatesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCostRates>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCostRates>>, TError> }
 /**
  * Internal hourly costs per person, newest version first. Admins only.
  * @summary List Cost Rates
@@ -181,11 +182,11 @@ export function useListCostRates<TData = Awaited<ReturnType<typeof listCostRates
 export function useListCostRates<TData = Awaited<ReturnType<typeof listCostRates>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListCostRatesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCostRates>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCostRates>>, TError> } {
 
   const queryOptions = getListCostRatesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCostRates>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

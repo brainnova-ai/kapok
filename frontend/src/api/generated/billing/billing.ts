@@ -119,9 +119,10 @@ export const listBilledPeriods = async (params?: ListBilledPeriodsParams, option
 
 
 export const getListBilledPeriodsQueryKey = (params?: ListBilledPeriodsParams,) => {
-    return [
+    const queryKey = [
     `/api/billed-periods`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listBilledPeriods>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -140,7 +141,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listBilledPeriods>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listBilledPeriods>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listBilledPeriods>>, TError> }
 }
 
 export type ListBilledPeriodsQueryResult = NonNullable<Awaited<ReturnType<typeof listBilledPeriods>>>
@@ -160,7 +161,7 @@ export function useListBilledPeriods<TData = Awaited<ReturnType<typeof listBille
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listBilledPeriods>>, TError> }
 /**
  * Locked (invoiced) months that touch the range; repeat `customer_id` for several.
  * @summary List Billed Periods
@@ -174,7 +175,7 @@ export function useListBilledPeriods<TData = Awaited<ReturnType<typeof listBille
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listBilledPeriods>>, TError> }
 /**
  * Locked (invoiced) months that touch the range; repeat `customer_id` for several.
  * @summary List Billed Periods
@@ -182,7 +183,7 @@ export function useListBilledPeriods<TData = Awaited<ReturnType<typeof listBille
 export function useListBilledPeriods<TData = Awaited<ReturnType<typeof listBilledPeriods>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListBilledPeriodsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBilledPeriods>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listBilledPeriods>>, TError> }
 /**
  * Locked (invoiced) months that touch the range; repeat `customer_id` for several.
  * @summary List Billed Periods
@@ -190,11 +191,11 @@ export function useListBilledPeriods<TData = Awaited<ReturnType<typeof listBille
 export function useListBilledPeriods<TData = Awaited<ReturnType<typeof listBilledPeriods>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListBilledPeriodsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listBilledPeriods>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listBilledPeriods>>, TError> } {
 
   const queryOptions = getListBilledPeriodsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listBilledPeriods>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -318,9 +319,10 @@ export const findBilledPeriodForTask = async (params: FindBilledPeriodForTaskPar
 
 
 export const getFindBilledPeriodForTaskQueryKey = (params?: FindBilledPeriodForTaskParams,) => {
-    return [
+    const queryKey = [
     `/api/billed-periods/for-task`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -339,7 +341,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError> }
 }
 
 export type FindBilledPeriodForTaskQueryResult = NonNullable<Awaited<ReturnType<typeof findBilledPeriodForTask>>>
@@ -359,7 +361,7 @@ export function useFindBilledPeriodForTask<TData = Awaited<ReturnType<typeof fin
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError> }
 /**
  * The lock on the task's customer's month of `work_date`, or null when it's open.
  * @summary Find Billed Period For Task
@@ -373,7 +375,7 @@ export function useFindBilledPeriodForTask<TData = Awaited<ReturnType<typeof fin
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError> }
 /**
  * The lock on the task's customer's month of `work_date`, or null when it's open.
  * @summary Find Billed Period For Task
@@ -381,7 +383,7 @@ export function useFindBilledPeriodForTask<TData = Awaited<ReturnType<typeof fin
 export function useFindBilledPeriodForTask<TData = Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: FindBilledPeriodForTaskParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError> }
 /**
  * The lock on the task's customer's month of `work_date`, or null when it's open.
  * @summary Find Billed Period For Task
@@ -389,11 +391,11 @@ export function useFindBilledPeriodForTask<TData = Awaited<ReturnType<typeof fin
 export function useFindBilledPeriodForTask<TData = Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: FindBilledPeriodForTaskParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError> } {
 
   const queryOptions = getFindBilledPeriodForTaskQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof findBilledPeriodForTask>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

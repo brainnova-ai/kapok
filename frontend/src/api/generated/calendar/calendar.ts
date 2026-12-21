@@ -81,9 +81,10 @@ export const getCalendarConnection = async ( options?: Parameters<typeof apiFetc
 
 
 export const getGetCalendarConnectionQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/calendar/connection`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getCalendarConnection>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -102,7 +103,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCalendarConnection>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCalendarConnection>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCalendarConnection>>, TError> }
 }
 
 export type GetCalendarConnectionQueryResult = NonNullable<Awaited<ReturnType<typeof getCalendarConnection>>>
@@ -122,7 +123,7 @@ export function useGetCalendarConnection<TData = Awaited<ReturnType<typeof getCa
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCalendarConnection>>, TError> }
 /**
  * Your calendar connection.
  * @summary Get Calendar Connection
@@ -136,7 +137,7 @@ export function useGetCalendarConnection<TData = Awaited<ReturnType<typeof getCa
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCalendarConnection>>, TError> }
 /**
  * Your calendar connection.
  * @summary Get Calendar Connection
@@ -144,7 +145,7 @@ export function useGetCalendarConnection<TData = Awaited<ReturnType<typeof getCa
 export function useGetCalendarConnection<TData = Awaited<ReturnType<typeof getCalendarConnection>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCalendarConnection>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCalendarConnection>>, TError> }
 /**
  * Your calendar connection.
  * @summary Get Calendar Connection
@@ -152,11 +153,11 @@ export function useGetCalendarConnection<TData = Awaited<ReturnType<typeof getCa
 export function useGetCalendarConnection<TData = Awaited<ReturnType<typeof getCalendarConnection>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCalendarConnection>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCalendarConnection>>, TError> } {
 
   const queryOptions = getGetCalendarConnectionQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCalendarConnection>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -277,9 +278,10 @@ export const listCalendarEvents = async (params: ListCalendarEventsParams, optio
 
 
 export const getListCalendarEventsQueryKey = (params?: ListCalendarEventsParams,) => {
-    return [
+    const queryKey = [
     `/api/calendar/events`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listCalendarEvents>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -298,7 +300,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCalendarEvents>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listCalendarEvents>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCalendarEvents>>, TError> }
 }
 
 export type ListCalendarEventsQueryResult = NonNullable<Awaited<ReturnType<typeof listCalendarEvents>>>
@@ -319,7 +321,7 @@ export function useListCalendarEvents<TData = Awaited<ReturnType<typeof listCale
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCalendarEvents>>, TError> }
 /**
  * Your appointments on these days (at most MAX_DAYS), from your Google Calendar:
  * timed ones you were at, not absences. Read from Google each time, never stored.
@@ -334,7 +336,7 @@ export function useListCalendarEvents<TData = Awaited<ReturnType<typeof listCale
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCalendarEvents>>, TError> }
 /**
  * Your appointments on these days (at most MAX_DAYS), from your Google Calendar:
  * timed ones you were at, not absences. Read from Google each time, never stored.
@@ -343,7 +345,7 @@ export function useListCalendarEvents<TData = Awaited<ReturnType<typeof listCale
 export function useListCalendarEvents<TData = Awaited<ReturnType<typeof listCalendarEvents>>, TError = ErrorType<ErrorResponse>>(
  params: ListCalendarEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCalendarEvents>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCalendarEvents>>, TError> }
 /**
  * Your appointments on these days (at most MAX_DAYS), from your Google Calendar:
  * timed ones you were at, not absences. Read from Google each time, never stored.
@@ -352,11 +354,11 @@ export function useListCalendarEvents<TData = Awaited<ReturnType<typeof listCale
 export function useListCalendarEvents<TData = Awaited<ReturnType<typeof listCalendarEvents>>, TError = ErrorType<ErrorResponse>>(
  params: ListCalendarEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listCalendarEvents>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCalendarEvents>>, TError> } {
 
   const queryOptions = getListCalendarEventsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listCalendarEvents>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

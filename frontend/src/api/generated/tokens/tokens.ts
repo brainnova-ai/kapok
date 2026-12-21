@@ -102,9 +102,10 @@ export const listTokens = async ( options?: Parameters<typeof apiFetch>[1]): Pro
 
 
 export const getListTokensQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/tokens`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listTokens>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -123,7 +124,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTokens>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTokens>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTokens>>, TError> }
 }
 
 export type ListTokensQueryResult = NonNullable<Awaited<ReturnType<typeof listTokens>>>
@@ -143,7 +144,7 @@ export function useListTokens<TData = Awaited<ReturnType<typeof listTokens>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTokens>>, TError> }
 /**
  * Your personal access tokens (for Claude) that still work.
  * @summary List Tokens
@@ -157,7 +158,7 @@ export function useListTokens<TData = Awaited<ReturnType<typeof listTokens>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTokens>>, TError> }
 /**
  * Your personal access tokens (for Claude) that still work.
  * @summary List Tokens
@@ -165,7 +166,7 @@ export function useListTokens<TData = Awaited<ReturnType<typeof listTokens>>, TE
 export function useListTokens<TData = Awaited<ReturnType<typeof listTokens>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTokens>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTokens>>, TError> }
 /**
  * Your personal access tokens (for Claude) that still work.
  * @summary List Tokens
@@ -173,11 +174,11 @@ export function useListTokens<TData = Awaited<ReturnType<typeof listTokens>>, TE
 export function useListTokens<TData = Awaited<ReturnType<typeof listTokens>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTokens>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTokens>>, TError> } {
 
   const queryOptions = getListTokensQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTokens>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

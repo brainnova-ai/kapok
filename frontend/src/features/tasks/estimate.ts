@@ -4,8 +4,7 @@ import { parseDuration } from "@/lib/format"
 export { ESTIMATE_MAX }
 
 export type EstimateInput =
-  | { minutes: number | null }
-  | { error: "invalid" | "tooLarge" }
+  { minutes: number | null } | { error: "invalid" | "tooLarge" }
 
 /** A duration as typed ("4", "1:30", "1,5", "45m", like time entries; empty clears
  *  the estimate) into whole minutes. */

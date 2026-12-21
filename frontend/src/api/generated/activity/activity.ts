@@ -76,9 +76,10 @@ export const listTaskActivity = async (taskId: string, options?: Parameters<type
 
 
 export const getListTaskActivityQueryKey = (taskId: string,) => {
-    return [
+    const queryKey = [
     `/api/tasks/${taskId}/activity`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listTaskActivity>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -97,7 +98,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: taskId !== null && taskId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTaskActivity>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: taskId !== null && taskId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTaskActivity>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTaskActivity>>, TError> }
 }
 
 export type ListTaskActivityQueryResult = NonNullable<Awaited<ReturnType<typeof listTaskActivity>>>
@@ -117,7 +118,7 @@ export function useListTaskActivity<TData = Awaited<ReturnType<typeof listTaskAc
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTaskActivity>>, TError> }
 /**
  * A task's history, oldest first.
  * @summary List Task Activity
@@ -131,7 +132,7 @@ export function useListTaskActivity<TData = Awaited<ReturnType<typeof listTaskAc
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTaskActivity>>, TError> }
 /**
  * A task's history, oldest first.
  * @summary List Task Activity
@@ -139,7 +140,7 @@ export function useListTaskActivity<TData = Awaited<ReturnType<typeof listTaskAc
 export function useListTaskActivity<TData = Awaited<ReturnType<typeof listTaskActivity>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  taskId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTaskActivity>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTaskActivity>>, TError> }
 /**
  * A task's history, oldest first.
  * @summary List Task Activity
@@ -147,11 +148,11 @@ export function useListTaskActivity<TData = Awaited<ReturnType<typeof listTaskAc
 export function useListTaskActivity<TData = Awaited<ReturnType<typeof listTaskActivity>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  taskId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listTaskActivity>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTaskActivity>>, TError> } {
 
   const queryOptions = getListTaskActivityQueryOptions(taskId,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listTaskActivity>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

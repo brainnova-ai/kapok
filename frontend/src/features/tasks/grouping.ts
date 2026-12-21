@@ -35,12 +35,7 @@ export const myWorkGroups: MyWorkGroup[] = [
  *  you got lately, what you're working on, what hasn't started; finished ones (when the
  *  filter shows them) and paused ones at the end. */
 export type UrgencyGroup =
-  | "soon"
-  | "new"
-  | "inProgress"
-  | "notStarted"
-  | "finished"
-  | "paused"
+  "soon" | "new" | "inProgress" | "notStarted" | "finished" | "paused"
 
 export const urgencyGroups: UrgencyGroup[] = [
   "soon",

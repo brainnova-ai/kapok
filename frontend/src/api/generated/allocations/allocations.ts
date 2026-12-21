@@ -110,9 +110,10 @@ export const listAllocations = async (params: ListAllocationsParams, options?: P
 
 
 export const getListAllocationsQueryKey = (params?: ListAllocationsParams,) => {
-    return [
+    const queryKey = [
     `/api/allocations`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listAllocations>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -131,7 +132,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAllocations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAllocations>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAllocations>>, TError> }
 }
 
 export type ListAllocationsQueryResult = NonNullable<Awaited<ReturnType<typeof listAllocations>>>
@@ -151,7 +152,7 @@ export function useListAllocations<TData = Awaited<ReturnType<typeof listAllocat
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAllocations>>, TError> }
 /**
  * A project's reservations (not the deleted ones), earliest first.
  * @summary List Allocations
@@ -165,7 +166,7 @@ export function useListAllocations<TData = Awaited<ReturnType<typeof listAllocat
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAllocations>>, TError> }
 /**
  * A project's reservations (not the deleted ones), earliest first.
  * @summary List Allocations
@@ -173,7 +174,7 @@ export function useListAllocations<TData = Awaited<ReturnType<typeof listAllocat
 export function useListAllocations<TData = Awaited<ReturnType<typeof listAllocations>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListAllocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAllocations>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAllocations>>, TError> }
 /**
  * A project's reservations (not the deleted ones), earliest first.
  * @summary List Allocations
@@ -181,11 +182,11 @@ export function useListAllocations<TData = Awaited<ReturnType<typeof listAllocat
 export function useListAllocations<TData = Awaited<ReturnType<typeof listAllocations>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListAllocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAllocations>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAllocations>>, TError> } {
 
   const queryOptions = getListAllocationsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listAllocations>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

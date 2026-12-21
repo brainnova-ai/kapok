@@ -111,9 +111,10 @@ export const checkAuthorizationRequest = async (params: CheckAuthorizationReques
 
 
 export const getCheckAuthorizationRequestQueryKey = (params?: CheckAuthorizationRequestParams,) => {
-    return [
+    const queryKey = [
     `/api/oauth/authorize`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -132,7 +133,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError> }
 }
 
 export type CheckAuthorizationRequestQueryResult = NonNullable<Awaited<ReturnType<typeof checkAuthorizationRequest>>>
@@ -154,7 +155,7 @@ export function useCheckAuthorizationRequest<TData = Awaited<ReturnType<typeof c
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError> }
 /**
  * Who asks for access (the authorization page). 422 `oauth_client_unknown`,
  * `oauth_redirect_invalid` or `oauth_request_invalid` for a request the page must not
@@ -170,7 +171,7 @@ export function useCheckAuthorizationRequest<TData = Awaited<ReturnType<typeof c
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError> }
 /**
  * Who asks for access (the authorization page). 422 `oauth_client_unknown`,
  * `oauth_redirect_invalid` or `oauth_request_invalid` for a request the page must not
@@ -180,7 +181,7 @@ export function useCheckAuthorizationRequest<TData = Awaited<ReturnType<typeof c
 export function useCheckAuthorizationRequest<TData = Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError = ErrorType<ErrorResponse>>(
  params: CheckAuthorizationRequestParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError> }
 /**
  * Who asks for access (the authorization page). 422 `oauth_client_unknown`,
  * `oauth_redirect_invalid` or `oauth_request_invalid` for a request the page must not
@@ -190,11 +191,11 @@ export function useCheckAuthorizationRequest<TData = Awaited<ReturnType<typeof c
 export function useCheckAuthorizationRequest<TData = Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError = ErrorType<ErrorResponse>>(
  params: CheckAuthorizationRequestParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError> } {
 
   const queryOptions = getCheckAuthorizationRequestQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof checkAuthorizationRequest>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

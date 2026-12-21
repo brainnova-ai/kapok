@@ -110,9 +110,10 @@ export const listProjectNotes = async (params: ListProjectNotesParams, options?:
 
 
 export const getListProjectNotesQueryKey = (params?: ListProjectNotesParams,) => {
-    return [
+    const queryKey = [
     `/api/project-notes`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listProjectNotes>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -131,7 +132,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjectNotes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjectNotes>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjectNotes>>, TError> }
 }
 
 export type ListProjectNotesQueryResult = NonNullable<Awaited<ReturnType<typeof listProjectNotes>>>
@@ -151,7 +152,7 @@ export function useListProjectNotes<TData = Awaited<ReturnType<typeof listProjec
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjectNotes>>, TError> }
 /**
  * A project's notes ("Notizen" tab): pinned ones first, then the newest.
  * @summary List Project Notes
@@ -165,7 +166,7 @@ export function useListProjectNotes<TData = Awaited<ReturnType<typeof listProjec
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjectNotes>>, TError> }
 /**
  * A project's notes ("Notizen" tab): pinned ones first, then the newest.
  * @summary List Project Notes
@@ -173,7 +174,7 @@ export function useListProjectNotes<TData = Awaited<ReturnType<typeof listProjec
 export function useListProjectNotes<TData = Awaited<ReturnType<typeof listProjectNotes>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListProjectNotesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjectNotes>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjectNotes>>, TError> }
 /**
  * A project's notes ("Notizen" tab): pinned ones first, then the newest.
  * @summary List Project Notes
@@ -181,11 +182,11 @@ export function useListProjectNotes<TData = Awaited<ReturnType<typeof listProjec
 export function useListProjectNotes<TData = Awaited<ReturnType<typeof listProjectNotes>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: ListProjectNotesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProjectNotes>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjectNotes>>, TError> } {
 
   const queryOptions = getListProjectNotesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listProjectNotes>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

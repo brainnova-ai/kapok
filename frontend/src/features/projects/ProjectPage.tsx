@@ -75,12 +75,7 @@ import { SaveAsTemplateDialog } from "./SaveAsTemplateDialog"
 import { TaskFromTemplateDialog } from "./TaskFromTemplateDialog"
 
 export type ProjectView =
-  | "list"
-  | "board"
-  | "chat"
-  | "gantt"
-  | "notes"
-  | "files"
+  "list" | "board" | "chat" | "gantt" | "notes" | "files"
 
 /** The Gantt chart's scale; week when unset. */
 export type GanttZoom = "week" | "month"

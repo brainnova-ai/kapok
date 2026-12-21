@@ -99,9 +99,10 @@ export const getTimeReport = async (params: GetTimeReportParams, options?: Param
 
 
 export const getGetTimeReportQueryKey = (params?: GetTimeReportParams,) => {
-    return [
+    const queryKey = [
     `/api/reports/time`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getTimeReport>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -120,7 +121,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTimeReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTimeReport>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeReport>>, TError> }
 }
 
 export type GetTimeReportQueryResult = NonNullable<Awaited<ReturnType<typeof getTimeReport>>>
@@ -141,7 +142,7 @@ export function useGetTimeReport<TData = Awaited<ReturnType<typeof getTimeReport
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeReport>>, TError> }
 /**
  * Hours and billable value in a date range (both days included); for admins also
  * the internal costs.
@@ -156,7 +157,7 @@ export function useGetTimeReport<TData = Awaited<ReturnType<typeof getTimeReport
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeReport>>, TError> }
 /**
  * Hours and billable value in a date range (both days included); for admins also
  * the internal costs.
@@ -165,7 +166,7 @@ export function useGetTimeReport<TData = Awaited<ReturnType<typeof getTimeReport
 export function useGetTimeReport<TData = Awaited<ReturnType<typeof getTimeReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: GetTimeReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTimeReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeReport>>, TError> }
 /**
  * Hours and billable value in a date range (both days included); for admins also
  * the internal costs.
@@ -174,11 +175,11 @@ export function useGetTimeReport<TData = Awaited<ReturnType<typeof getTimeReport
 export function useGetTimeReport<TData = Awaited<ReturnType<typeof getTimeReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: GetTimeReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTimeReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeReport>>, TError> } {
 
   const queryOptions = getGetTimeReportQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTimeReport>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -232,9 +233,10 @@ export const getTaskTimeReport = async (params: GetTaskTimeReportParams, options
 
 
 export const getGetTaskTimeReportQueryKey = (params?: GetTaskTimeReportParams,) => {
-    return [
+    const queryKey = [
     `/api/reports/tasks`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -253,7 +255,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTaskTimeReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTaskTimeReport>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, TError> }
 }
 
 export type GetTaskTimeReportQueryResult = NonNullable<Awaited<ReturnType<typeof getTaskTimeReport>>>
@@ -274,7 +276,7 @@ export function useGetTaskTimeReport<TData = Awaited<ReturnType<typeof getTaskTi
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, TError> }
 /**
  * The tasks worked on in a date range (both days included), most time first, with
  * the same entries as the time report; for admins also the internal costs.
@@ -289,7 +291,7 @@ export function useGetTaskTimeReport<TData = Awaited<ReturnType<typeof getTaskTi
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, TError> }
 /**
  * The tasks worked on in a date range (both days included), most time first, with
  * the same entries as the time report; for admins also the internal costs.
@@ -298,7 +300,7 @@ export function useGetTaskTimeReport<TData = Awaited<ReturnType<typeof getTaskTi
 export function useGetTaskTimeReport<TData = Awaited<ReturnType<typeof getTaskTimeReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: GetTaskTimeReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTaskTimeReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, TError> }
 /**
  * The tasks worked on in a date range (both days included), most time first, with
  * the same entries as the time report; for admins also the internal costs.
@@ -307,11 +309,11 @@ export function useGetTaskTimeReport<TData = Awaited<ReturnType<typeof getTaskTi
 export function useGetTaskTimeReport<TData = Awaited<ReturnType<typeof getTaskTimeReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: GetTaskTimeReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTaskTimeReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, TError> } {
 
   const queryOptions = getGetTaskTimeReportQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getTaskTimeReport>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -366,9 +368,10 @@ export const getEstimateAccuracyReport = async (params: GetEstimateAccuracyRepor
 
 
 export const getGetEstimateAccuracyReportQueryKey = (params?: GetEstimateAccuracyReportParams,) => {
-    return [
+    const queryKey = [
     `/api/reports/estimate-accuracy`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -387,7 +390,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError> }
 }
 
 export type GetEstimateAccuracyReportQueryResult = NonNullable<Awaited<ReturnType<typeof getEstimateAccuracyReport>>>
@@ -409,7 +412,7 @@ export function useGetEstimateAccuracyReport<TData = Awaited<ReturnType<typeof g
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError> }
 /**
  * Logged time against the estimate of tasks done in a date range (both days
  * included), per person (the tasks they're assigned to, also for the person filter)
@@ -425,7 +428,7 @@ export function useGetEstimateAccuracyReport<TData = Awaited<ReturnType<typeof g
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError> }
 /**
  * Logged time against the estimate of tasks done in a date range (both days
  * included), per person (the tasks they're assigned to, also for the person filter)
@@ -435,7 +438,7 @@ export function useGetEstimateAccuracyReport<TData = Awaited<ReturnType<typeof g
 export function useGetEstimateAccuracyReport<TData = Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: GetEstimateAccuracyReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError> }
 /**
  * Logged time against the estimate of tasks done in a date range (both days
  * included), per person (the tasks they're assigned to, also for the person filter)
@@ -445,11 +448,11 @@ export function useGetEstimateAccuracyReport<TData = Awaited<ReturnType<typeof g
 export function useGetEstimateAccuracyReport<TData = Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params: GetEstimateAccuracyReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError> } {
 
   const queryOptions = getGetEstimateAccuracyReportQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getEstimateAccuracyReport>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -502,9 +505,10 @@ export const getPausedReport = async (params?: GetPausedReportParams, options?: 
 
 
 export const getGetPausedReportQueryKey = (params?: GetPausedReportParams,) => {
-    return [
+    const queryKey = [
     `/api/reports/paused`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getPausedReport>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -523,7 +527,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPausedReport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPausedReport>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getPausedReport>>, TError> }
 }
 
 export type GetPausedReportQueryResult = NonNullable<Awaited<ReturnType<typeof getPausedReport>>>
@@ -543,7 +547,7 @@ export function useGetPausedReport<TData = Awaited<ReturnType<typeof getPausedRe
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getPausedReport>>, TError> }
 /**
  * What's paused, per customer: tasks (not archived) in active projects.
  * @summary Get Paused Report
@@ -557,7 +561,7 @@ export function useGetPausedReport<TData = Awaited<ReturnType<typeof getPausedRe
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getPausedReport>>, TError> }
 /**
  * What's paused, per customer: tasks (not archived) in active projects.
  * @summary Get Paused Report
@@ -565,7 +569,7 @@ export function useGetPausedReport<TData = Awaited<ReturnType<typeof getPausedRe
 export function useGetPausedReport<TData = Awaited<ReturnType<typeof getPausedReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: GetPausedReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPausedReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getPausedReport>>, TError> }
 /**
  * What's paused, per customer: tasks (not archived) in active projects.
  * @summary Get Paused Report
@@ -573,11 +577,11 @@ export function useGetPausedReport<TData = Awaited<ReturnType<typeof getPausedRe
 export function useGetPausedReport<TData = Awaited<ReturnType<typeof getPausedReport>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: GetPausedReportParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPausedReport>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getPausedReport>>, TError> } {
 
   const queryOptions = getGetPausedReportQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getPausedReport>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

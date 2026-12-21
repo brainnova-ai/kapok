@@ -112,9 +112,10 @@ export const listViews = async (params?: ListViewsParams, options?: Parameters<t
 
 
 export const getListViewsQueryKey = (params?: ListViewsParams,) => {
-    return [
+    const queryKey = [
     `/api/views`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listViews>>, ErrorType<ErrorResponse | HTTPValidationError>>;
     }
 
 
@@ -133,7 +134,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listViews>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listViews>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listViews>>, TError> }
 }
 
 export type ListViewsQueryResult = NonNullable<Awaited<ReturnType<typeof listViews>>>
@@ -154,7 +155,7 @@ export function useListViews<TData = Awaited<ReturnType<typeof listViews>>, TErr
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listViews>>, TError> }
 /**
  * Your saved views ("Favoriten"): Meine Arbeit's first, then by project and name.
  * `page` and `project_id` narrow them to one list.
@@ -169,7 +170,7 @@ export function useListViews<TData = Awaited<ReturnType<typeof listViews>>, TErr
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listViews>>, TError> }
 /**
  * Your saved views ("Favoriten"): Meine Arbeit's first, then by project and name.
  * `page` and `project_id` narrow them to one list.
@@ -178,7 +179,7 @@ export function useListViews<TData = Awaited<ReturnType<typeof listViews>>, TErr
 export function useListViews<TData = Awaited<ReturnType<typeof listViews>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListViewsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listViews>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listViews>>, TError> }
 /**
  * Your saved views ("Favoriten"): Meine Arbeit's first, then by project and name.
  * `page` and `project_id` narrow them to one list.
@@ -187,11 +188,11 @@ export function useListViews<TData = Awaited<ReturnType<typeof listViews>>, TErr
 export function useListViews<TData = Awaited<ReturnType<typeof listViews>>, TError = ErrorType<ErrorResponse | HTTPValidationError>>(
  params?: ListViewsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listViews>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listViews>>, TError> } {
 
   const queryOptions = getListViewsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listViews>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -380,9 +381,10 @@ export const listFavoriteTasks = async ( options?: Parameters<typeof apiFetch>[1
 
 
 export const getListFavoriteTasksQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/favorite-tasks`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -401,7 +403,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listFavoriteTasks>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listFavoriteTasks>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, TError> }
 }
 
 export type ListFavoriteTasksQueryResult = NonNullable<Awaited<ReturnType<typeof listFavoriteTasks>>>
@@ -421,7 +423,7 @@ export function useListFavoriteTasks<TData = Awaited<ReturnType<typeof listFavor
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, TError> }
 /**
  * The tasks and subtasks you starred, by project and number.
  * @summary List Favorite Tasks
@@ -435,7 +437,7 @@ export function useListFavoriteTasks<TData = Awaited<ReturnType<typeof listFavor
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, TError> }
 /**
  * The tasks and subtasks you starred, by project and number.
  * @summary List Favorite Tasks
@@ -443,7 +445,7 @@ export function useListFavoriteTasks<TData = Awaited<ReturnType<typeof listFavor
 export function useListFavoriteTasks<TData = Awaited<ReturnType<typeof listFavoriteTasks>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavoriteTasks>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, TError> }
 /**
  * The tasks and subtasks you starred, by project and number.
  * @summary List Favorite Tasks
@@ -451,11 +453,11 @@ export function useListFavoriteTasks<TData = Awaited<ReturnType<typeof listFavor
 export function useListFavoriteTasks<TData = Awaited<ReturnType<typeof listFavoriteTasks>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavoriteTasks>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, TError> } {
 
   const queryOptions = getListFavoriteTasksQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listFavoriteTasks>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

@@ -114,9 +114,10 @@ export const getWorkload = async (params: GetWorkloadParams, options?: Parameter
 
 
 export const getGetWorkloadQueryKey = (params?: GetWorkloadParams,) => {
-    return [
+    const queryKey = [
     `/api/workload`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getWorkload>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -135,7 +136,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkload>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkload>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkload>>, TError> }
 }
 
 export type GetWorkloadQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkload>>>
@@ -156,7 +157,7 @@ export function useGetWorkload<TData = Awaited<ReturnType<typeof getWorkload>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkload>>, TError> }
 /**
  * The plan for `weeks` weeks (at most 26) from the week of `date_from` (its Monday):
  * the open tasks' remaining work spread over everyone's capacity, from today on.
@@ -171,7 +172,7 @@ export function useGetWorkload<TData = Awaited<ReturnType<typeof getWorkload>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkload>>, TError> }
 /**
  * The plan for `weeks` weeks (at most 26) from the week of `date_from` (its Monday):
  * the open tasks' remaining work spread over everyone's capacity, from today on.
@@ -180,7 +181,7 @@ export function useGetWorkload<TData = Awaited<ReturnType<typeof getWorkload>>, 
 export function useGetWorkload<TData = Awaited<ReturnType<typeof getWorkload>>, TError = ErrorType<ErrorResponse>>(
  params: GetWorkloadParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkload>>, TError> }
 /**
  * The plan for `weeks` weeks (at most 26) from the week of `date_from` (its Monday):
  * the open tasks' remaining work spread over everyone's capacity, from today on.
@@ -189,11 +190,11 @@ export function useGetWorkload<TData = Awaited<ReturnType<typeof getWorkload>>, 
 export function useGetWorkload<TData = Awaited<ReturnType<typeof getWorkload>>, TError = ErrorType<ErrorResponse>>(
  params: GetWorkloadParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkload>>, TError> } {
 
   const queryOptions = getGetWorkloadQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkload>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -248,9 +249,10 @@ export const getDayPlan = async (params: GetDayPlanParams, options?: Parameters<
 
 
 export const getGetDayPlanQueryKey = (params?: GetDayPlanParams,) => {
-    return [
+    const queryKey = [
     `/api/workload/days`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getDayPlan>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -269,7 +271,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDayPlan>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDayPlan>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDayPlan>>, TError> }
 }
 
 export type GetDayPlanQueryResult = NonNullable<Awaited<ReturnType<typeof getDayPlan>>>
@@ -291,7 +293,7 @@ export function useGetDayPlan<TData = Awaited<ReturnType<typeof getDayPlan>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDayPlan>>, TError> }
 /**
  * Which tasks each person (or these, by `user_id`) works on which of these days (at
  * most 42): their capacity without calendar appointments filled from today on, earliest
@@ -307,7 +309,7 @@ export function useGetDayPlan<TData = Awaited<ReturnType<typeof getDayPlan>>, TE
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDayPlan>>, TError> }
 /**
  * Which tasks each person (or these, by `user_id`) works on which of these days (at
  * most 42): their capacity without calendar appointments filled from today on, earliest
@@ -317,7 +319,7 @@ export function useGetDayPlan<TData = Awaited<ReturnType<typeof getDayPlan>>, TE
 export function useGetDayPlan<TData = Awaited<ReturnType<typeof getDayPlan>>, TError = ErrorType<ErrorResponse>>(
  params: GetDayPlanParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDayPlan>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDayPlan>>, TError> }
 /**
  * Which tasks each person (or these, by `user_id`) works on which of these days (at
  * most 42): their capacity without calendar appointments filled from today on, earliest
@@ -327,11 +329,11 @@ export function useGetDayPlan<TData = Awaited<ReturnType<typeof getDayPlan>>, TE
 export function useGetDayPlan<TData = Awaited<ReturnType<typeof getDayPlan>>, TError = ErrorType<ErrorResponse>>(
  params: GetDayPlanParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDayPlan>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDayPlan>>, TError> } {
 
   const queryOptions = getGetDayPlanQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getDayPlan>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -370,9 +372,10 @@ export const getWorkloadForecast = async ( options?: Parameters<typeof apiFetch>
 
 
 export const getGetWorkloadForecastQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/workload/forecast`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -391,7 +394,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkloadForecast>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkloadForecast>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, TError> }
 }
 
 export type GetWorkloadForecastQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkloadForecast>>>
@@ -412,7 +415,7 @@ export function useGetWorkloadForecast<TData = Awaited<ReturnType<typeof getWork
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, TError> }
 /**
  * Which open tasks won't be done by their due date and when each project's open work
  * would be: everyone's capacity filled from today on, earliest due date first.
@@ -427,7 +430,7 @@ export function useGetWorkloadForecast<TData = Awaited<ReturnType<typeof getWork
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, TError> }
 /**
  * Which open tasks won't be done by their due date and when each project's open work
  * would be: everyone's capacity filled from today on, earliest due date first.
@@ -436,7 +439,7 @@ export function useGetWorkloadForecast<TData = Awaited<ReturnType<typeof getWork
 export function useGetWorkloadForecast<TData = Awaited<ReturnType<typeof getWorkloadForecast>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkloadForecast>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, TError> }
 /**
  * Which open tasks won't be done by their due date and when each project's open work
  * would be: everyone's capacity filled from today on, earliest due date first.
@@ -445,11 +448,11 @@ export function useGetWorkloadForecast<TData = Awaited<ReturnType<typeof getWork
 export function useGetWorkloadForecast<TData = Awaited<ReturnType<typeof getWorkloadForecast>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkloadForecast>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, TError> } {
 
   const queryOptions = getGetWorkloadForecastQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadForecast>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -496,9 +499,10 @@ export const getWorkloadConflicts = async (params: GetWorkloadConflictsParams, o
 
 
 export const getGetWorkloadConflictsQueryKey = (params?: GetWorkloadConflictsParams,) => {
-    return [
+    const queryKey = [
     `/api/workload/conflicts`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, ErrorType<ErrorResponse>>;
     }
 
 
@@ -517,7 +521,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkloadConflicts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkloadConflicts>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, TError> }
 }
 
 export type GetWorkloadConflictsQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkloadConflicts>>>
@@ -539,7 +543,7 @@ export function useGetWorkloadConflicts<TData = Awaited<ReturnType<typeof getWor
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, TError> }
 /**
  * The same plan's conflicts (over-planned person-weeks, unassigned work the team has
  * no room for, budgets the plan goes over), with suggestions to apply through PATCH
@@ -555,7 +559,7 @@ export function useGetWorkloadConflicts<TData = Awaited<ReturnType<typeof getWor
         > , 'initialData'
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, TError> }
 /**
  * The same plan's conflicts (over-planned person-weeks, unassigned work the team has
  * no room for, budgets the plan goes over), with suggestions to apply through PATCH
@@ -565,7 +569,7 @@ export function useGetWorkloadConflicts<TData = Awaited<ReturnType<typeof getWor
 export function useGetWorkloadConflicts<TData = Awaited<ReturnType<typeof getWorkloadConflicts>>, TError = ErrorType<ErrorResponse>>(
  params: GetWorkloadConflictsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkloadConflicts>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, TError> }
 /**
  * The same plan's conflicts (over-planned person-weeks, unassigned work the team has
  * no room for, budgets the plan goes over), with suggestions to apply through PATCH
@@ -575,11 +579,11 @@ export function useGetWorkloadConflicts<TData = Awaited<ReturnType<typeof getWor
 export function useGetWorkloadConflicts<TData = Awaited<ReturnType<typeof getWorkloadConflicts>>, TError = ErrorType<ErrorResponse>>(
  params: GetWorkloadConflictsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkloadConflicts>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, TError> } {
 
   const queryOptions = getGetWorkloadConflictsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkloadConflicts>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
