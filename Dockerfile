@@ -18,7 +18,7 @@ ARG BRAND=""
 RUN BRAND="$BRAND" bun run build
 
 # Backend: install dependencies and the app into /app/.venv with uv.
-FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 FROM python:3.14.10-slim-trixie AS backend
 
 COPY --from=uv /uv /bin/uv
