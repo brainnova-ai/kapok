@@ -13,12 +13,12 @@ dependencies = [
     "fastapi[standard-no-fastapi-cloud-cli]>=0.168.3",
     "google-cloud-storage>=3.18.2",
     "holidays>=0.111",
-    "httpx2>=2.18.1",
-    "mcp>=2.3.0",
+    "httpx2>=2.18.2",
+    "mcp>=2.4.1",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
     "pyjwt[crypto]>=2.15.1",
-    "python-multipart>=0.0.36",
+    "python-multipart>=0.0.37",
     "sqlalchemy[asyncio]>=2.1.10",
     "tzdata>=2026.4",
 ]
@@ -29,7 +29,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "basedpyright>=1.40.1",
+    "basedpyright>=1.40.3",
     "pytest>=9.1.1",
     "ruff>=0.17.8",
 ]
