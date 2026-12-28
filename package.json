@@ -14,7 +14,7 @@
     "check:contract": "cd frontend && bun run api:generate && bun run i18n:types && bun ../scripts/check-clean.ts openapi.json src/api/generated src/i18n/resources.d.ts"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "concurrently": "^10.1.0",
     "lefthook": "^2.3.3",
     "playwright": "^1.66.1"
