@@ -19,7 +19,7 @@ RUN BRAND="$BRAND" bun run build
 
 # Backend: install dependencies and the app into /app/.venv with uv.
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
-FROM python:3.14.10-slim-trixie AS backend
+FROM python:3.14.11-slim-trixie AS backend
 
 COPY --from=uv /uv /bin/uv
 
@@ -42,7 +42,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Runtime: the virtualenv, what `alembic upgrade head` reads ([tool.alembic] in
 # pyproject.toml, migrations/) and the frontend. No uv, no Bun; files belong to root, so
 # the app (a non-root user) can't change its own code.
-FROM python:3.14.10-slim-trixie
+FROM python:3.14.11-slim-trixie
 
 RUN useradd --system --uid 1001 --no-create-home app
 WORKDIR /app
