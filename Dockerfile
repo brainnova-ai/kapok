@@ -3,7 +3,7 @@
 # Build from the repo root: docker build -t kapok .
 
 # Frontend: static files from `bun run build` (frontend/dist). Same Bun as package.json.
-FROM oven/bun:1.4.5-slim AS frontend
+FROM oven/bun:1.5.0-slim AS frontend
 WORKDIR /app/frontend
 
 # Dependencies first, so they are cached separately from app code.
